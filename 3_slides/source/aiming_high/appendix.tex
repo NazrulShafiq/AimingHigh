@@ -1,0 +1,174 @@
+% These frames are for discussion and are outside the timed presentation.
+\begin{frame}{Appendix. The two application decisions}
+A researcher knows merit $\theta$ and can submit one application at cost $c$.
+The reviewer sees $x=\theta+\sigma_i\varepsilon$. Let $p_i^P(\theta)$ denote the
+chance that $x$ exceeds program $P$'s score cutoff in field $i$.
+\[
+  p_i^P(\theta)=1-F\!\left(\frac{\hat x_i^P-\theta}{\sigma_i}\right),
+  \qquad c<v^R<v^T.
+\]
+\textbf{Entry}\quad $v^R p_i^R(\hat\theta_i^R)=c$.\par
+\medskip
+\textbf{Program choice}\quad
+$v^T p_i^T(\hat\theta_i^T)=v^R p_i^R(\hat\theta_i^T)=OC_i$.\par
+\medskip
+The opportunity cost $OC_i$ is the gross expected value of the regular
+award at the switching point. Both options carry the same cost.
+\end{frame}
+
+\begin{frame}{Appendix. Why a larger top share implies overrepresentation}
+Write $a_i^P$ for applications and $B_i^P$ for awards in program $P$.
+The fraction of field $i$'s applicants who aim high is $s_i=a_i^T/(a_i^T+a_i^R)$.
+\[
+ s_2\ge s_1
+ \iff a_2^T a_1^R\ge a_1^T a_2^R
+ \iff \frac{a_2^T}{a^T}\ge\frac{a_2^R}{a^R},
+ \qquad a^P=a_1^P+a_2^P .
+\]
+Under proportional allocation, $B_i^P/B^P=a_i^P/a^P$. The pooled
+applicant share is a weighted average of the two award shares.
+\[
+\underbrace{\frac{B_2^T}{B^T}}_{\text{Top awards}}
+\ \ge\
+\underbrace{\frac{a_2^T+a_2^R}{a^T+a^R}}_{\text{All applicants}}
+\ \ge\
+\underbrace{\frac{B_2^R}{B^R}}_{\text{Regular awards}}
+\]
+The inequalities reverse for field 1. Both bind when $s_1=s_2$.
+\end{frame}
+
+\begin{frame}{Appendix. The Mills ratio and the direction of sorting}
+For merit distribution $G$ with density $g$, the Mills ratio is
+$\displaystyle r(\theta)=\frac{1-G(\theta)}{g(\theta)}$.
+\par\medskip
+{\small\centering
+\renewcommand{\arraystretch}{1.36}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Shape of $r$ & Example & Fallback $OC_2$ vs.\ $OC_1$ & Top share $s_2$ vs.\ $s_1$\\
+\midrule
+Convex & Normal, logistic & Weakly lower & Weakly higher\\
+Linear & Uniform & Equal & Equal\\
+Concave & Upper-truncated exponential & Weakly higher & Weakly lower\\
+\bottomrule
+\end{tabular}\par}
+\medskip
+\small
+Field 2 has more noise. Assume a log-concave merit density, strictly
+decreasing $r$, log-concave noise density and the stable interior equilibria
+and continuity conditions of Proposition 1, Section 6.
+\end{frame}
+
+\begin{frame}{Appendix. Convexity and the shape of the selected pool}
+\begin{columns}[onlytextwidth,c]
+\begin{column}{.525\linewidth}
+\textbf{Theorem 1}\par\smallskip
+Let $H_t$ be the distribution of excess merit
+$\theta-t$ conditional on $\theta>t$.
+\par\medskip
+The Mills ratio is convex if and only if, for every $a<b$, the quantile map
+\[
+             Q(u)=H_b^{-1}\!\left(H_a(u)\right)
+\]
+is convex. Concavity reverses the ordering.
+\end{column}
+\begin{column}{.46\linewidth}
+\centering\resizebox{\linewidth}{!}{\input{aiming_high/curvature.tex}}
+\end{column}
+\end{columns}
+\medskip
+\quiet{Higher cutoffs make the selected pool more right-skewed in the convex transform order when the Mills ratio is convex.}
+\end{frame}
+
+\begin{frame}{Appendix. Why the two curvatures coincide}
+Write $\bar G=1-G$ and $Q=H_b^{-1}\circ H_a$ for $a<b$.
+Matching conditional survival probabilities gives
+\[
+    \frac{\bar G(b+Q(u))}{\bar G(b)}
+    =\frac{\bar G(a+u)}{\bar G(a)},\qquad
+    Q'(u)=\frac{r(b+Q(u))}{r(a+u)}>0.
+\]
+Differentiating again yields
+\[
+ Q''(u)=\frac{Q'(u)}{r(a+u)}
+ \big[ r'(b+Q(u))-r'(a+u)\big].
+\]
+Since $b+Q(u)>a+u$, convex $r$ implies convex $Q$.
+Conversely, letting $u$ decrease to zero gives $r'(b)\ge r'(a)$ for every
+$a<b$. The inequalities reverse for concavity.
+\end{frame}
+
+% Figure 11. This holds the top payline and the marginal fallback fixed.
+\begin{frame}{Appendix. Why regular applicants gain under convexity}
+\begin{columns}[onlytextwidth,c]
+\begin{column}{.47\linewidth}
+\centering
+\resizebox{.94\linewidth}{!}{\input{aiming_high/ranks.tex}}
+\end{column}
+\begin{column}{.51\linewidth}
+Hold the fallback and top success rate fixed. Compare winning chances at
+the same percentile in each program.
+\par\medskip
+\textbf{Horizontal} shows chances with more noise. \textbf{Vertical} shows
+chances with less noise. Points below the diagonal are gains.
+\par\medskip
+Top applicants at lower ranks gain and those at higher ranks lose.
+Under a convex Mills ratio, gains extend across the regular pool.
+Its mean success rate weakly rises.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Appendix. What a stable crossing tells us}
+Fix the top success rate. Let $\mathcal R(OC,\sigma)$ denote the regular
+success rate when the marginal top applicant gives up $OC$.
+\[
+\mathcal R(OC^*,\sigma)=\lambda^R,\qquad
+\mathcal R_{OC}(OC^*,\sigma)>0 \quad\text{at a stable interior equilibrium.}
+\]
+Along the local equilibrium branch,
+\[
+ \frac{dOC^*}{d\sigma}=-\frac{\mathcal R_\sigma}{\mathcal R_{OC}}.
+\]
+For convex $r$, $\mathcal R_\sigma\ge0$ and the top application share
+weakly rises even at fixed $OC$. Restoring the regular target reinforces
+that shift. Concavity reverses both effects.
+\end{frame}
+
+\begin{frame}{Appendix. What the eight panels can tell us}
+\textbf{Reviewer disagreement}\par
+\smallskip
+Three scores per proposal, 2014--2018. We use one minus Gwet's
+agreement coefficient on six grades. Larger values mean less agreement.
+\par\medskip
+\textbf{Applications and awards}\par
+\smallskip
+We pool eligible proposals and initial award lists over 2016--2020.
+Each dot is one panel. Bars show 90\% confidence intervals.
+\par\medskip
+\textbf{Sensitivity}\par
+\smallskip
+The association with the Global application share weakens without
+social sciences and humanities ($R^2$ falls from 0.52 to 0.23).
+The panels also differ in eligibility and mobility constraints.
+\end{frame}
+
+\begin{frame}{Appendix. Policy and data sources}
+\small
+\textbf{Allocation rules}\par
+\mscasource{European Commission, \emph{MSCA Work Programme 2023--2025}, pp.\ 131--133.}
+\par
+\ercsource{European Research Council, \emph{Advanced Grants 2025 statistics}, p.\ 5.}
+\par\medskip
+\textbf{Fellowship data}\par
+\eligiblecounts{European Commission, \emph{2025 panel percentiles}, eligible proposals.}
+\par
+\mainlist{FECYT, \emph{MSCA Postdoctoral Fellowships 2025 results}, slide 10, main lists.}
+\par
+\pinadata{Pina et al.\ (2021), \emph{eLife} 10:e59338, reviewer scores, supplementary file 1.}
+\par\medskip
+\textbf{Model and figures}\par
+Ottaviani and Shafiq, \emph{Aiming High under Noisy Evaluation}, Sections 3--6,
+Theorem 1 and Appendix A.1. The empirical figures use the introduction's
+2016--2025 panel series. Our model builds on Adda and Ottaviani (2024).
+\end{frame}
