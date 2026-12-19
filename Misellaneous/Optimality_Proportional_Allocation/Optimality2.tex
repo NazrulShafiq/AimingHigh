@@ -1,0 +1,197 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
+\usepackage{indentfirst,csquotes}
+\usepackage{etoolbox}
+\usepackage{amssymb,amsthm,amsmath}
+\usepackage{xcolor,paralist,hyperref,titlesec,fancyhdr,etoolbox}
+% define a dark green used across figures
+\definecolor{darkgreen}{rgb}{0.0,0.45,0.13}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{bbm}
+\usepackage{etoolbox}
+\usepackage{thmtools}
+\usepackage{stmaryrd} % for \bigtimes
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{decorations.markings}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\usepackage{marginnote}
+\usepackage{enumitem}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+
+%%%%%%%%%%%%%%%%%%%%%%% Margins
+\usepackage[a4paper, top = 1cm, bottom = 2cm, left = 2cm, right = 2cm]{geometry}
+
+%%%%%%%%%%%%%%%%%%%%%%% Environments
+\newtheorem{theorem}{Theorem}[]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+%%%%%%%%%%%%%%%%%%%%%%% Footnotes
+\hypersetup{colorlinks=true, linkcolor=blue, filecolor=black, urlcolor=black }
+
+%%%%%%%%%%%%%%%%%%%%%%% Line-Spacing + Spacing Between Paragraphs
+\linespread{1.0}
+\setlength{\parskip}{0.5em}
+\newcommand{\Hquad}{\hspace{0.5em}}
+
+%%%%%%%%%%%%%%%%%%%%%%% Equation Spacing
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+%%%%%%%%%%%%%%%%%%%%%%% Sections
+\makeatletter
+\providecommand{\@secnumpunct}{\quad} % Section title formatting
+\renewcommand{\l@section}{\@tocline{1}{0pt}{1.5em}{2.3em}{}} % Table of Content Formatting
+\renewcommand{\@secnumfont}{\bfseries} % Force amsart to display section numbers
+\makeatother
+\titleformat{\section}
+  [block]
+  {\normalfont\Large\bfseries}
+  {\thesection}
+  {1em}
+  {}
+\titleformat{\subsection}
+  [block]
+  {\normalfont\large\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+%%%%%%%%%%%%%%%%%%%%%%% Page Number Formatting
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}  % Page number at bottom center
+\renewcommand{\headrulewidth}{0pt}  % Remove header rule line
+\setlength{\footskip}{13.0pt}
+
+\begin{document}
+\tableofcontents
+\newpage
+
+\section{Miscellaneous Results}
+
+
+\begin{assumption}\label{assumption2}
+Henceforth, let $G$ be a distribution where we assume that it admits a lebesgue density $g$ with connected support $(\underline{\theta},\bar{\theta})$. Moreover, assume that $g$ is continuous and has strictly increasing hazard rate on this connected support. Let $f$ be a density with connected support $(-\infty,\bar{\varepsilon})$ that is log-concave on this connected support. Let $0<c<v$. 
+\end{assumption}
+
+
+\begin{proposition}\label{}
+Suppose that assumption \ref{assumption2} holds. Define the map:
+\begin{align*}
+    V(t,\sigma) := \int_{t}^{\bar{\theta}}[G(\theta) - \mu]\bar{F}\left(-\dfrac{\theta - t}{\sigma} + F^{-1}(1-c/v)\right)g(\theta) \,d\theta
+\end{align*}
+For $\mu\in(0,1)$. Define $T^*(\sigma):=\argmax_{t\in (\underline{\theta},\bar{\theta})} V(t,\sigma)$. We have the following:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item Without loss of generality, we may write:
+   \begin{align*}
+        T^*(\sigma):=\argmax_{t\in (\underline{\theta},G^{-1}(\mu)]} V(t,\sigma)
+   \end{align*}
+   \item There exists a $\underline{t}_{\sigma}\in (\infty,G^{-1}(\mu)]$ such that $V(\underline{t}_{\sigma},\sigma) = 0$ and $V(\underline{t},\sigma) \geq 0$ for all $t\geq\underline{t}_{\sigma}$ since $t=G^{-1}(\mu)$ yields strictly positive payoffs, it follows that we may write:
+    \begin{align*}
+        T^*(\sigma):=\argmax_{t\in [\underline{t}_{\sigma},G^{-1}(\mu)]} V(t,\sigma)
+   \end{align*}
+   \item Thus, $T^*(\sigma)\neq \emptyset$ for all $\sigma\in (0,\infty)$. 
+\end{enumerate}
+\end{proposition}
+
+\begin{lemma}\label{lemma:important_inequality}
+Suppose that assumption \ref{assumption2} holds. Fix any $t\leq G^{-1}(\mu)$. Define the map $(z,t)\mapsto \Phi(z,t)$ by:
+\begin{align*}
+  \Phi(z,t) = [G^{-1}(\mu)-t]\int_{t}^{\bar{\theta}}[G(\theta)-\mu]\bar{F}\left(-\dfrac{\theta-t}{\sigma}+z\right)g(\theta) \,d\theta - \int_{t}^{\bar{\theta}}[G(\theta)-\mu][\theta-t]\bar{F}\left(-\dfrac{\theta-t}{\sigma}+z\right)g(\theta) \,d\theta
+\end{align*}
+For all $z\in (-\infty,\bar{\varepsilon})$. We have the following:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item The map $z\mapsto \Phi(z,t)$ is weakly increasing on $(-\infty,\bar{\varepsilon})$. 
+   \item Consequently, for all $z\in(-\infty,\bar{\varepsilon})$, we have that:
+   \begin{align*}
+    \int_{t}^{\bar{\theta}}[G(\theta)-\mu][\theta-t]f\left(-\dfrac{\theta-t}{\sigma}+z \right) g(\theta)\,d\theta \geq [G^{-1}(\mu)-t]\int_{t}^{\bar{\theta}}[G(\theta)-\mu]f\left(-\dfrac{\theta-t}{\sigma} + z\right)g(\theta) \,d\theta
+   \end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proposition}[Value of Information]\label{prop:value_information}
+Suppose that assumption \ref{assumption2} holds. Define $V^*(\sigma):= \max_{t\in (\underline{\theta},\bar{\theta})}V(t,\sigma)$. We have that for all $\sigma_L,\sigma_H\in I$ with $\sigma_H>\sigma_L$:
+\begin{align*}
+    V^*(\sigma_L) \geq V^*(\sigma_H)
+\end{align*}
+\end{proposition}
+
+\begin{remark} Two items of interest:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item Can we establish natural conditions on the primitives $F,G$ (e.g. on the mills ratio of $f$) under which $T^*(\sigma)$ is singleton for all $\sigma>0$?
+   \item Assume for the moment that there exists some interval $I$ such that $T^*(\sigma)$ is singleton for all $\sigma\in I$. Denote $t^*(\sigma)$ this singleton value. Numerically, what I observe consistently is that $t^*(\sigma)$ is decreasing then increasing (i.e., it is quasiconvex). Can we prove this rigorously? (at least if $t^*(\sigma)$ is an interior solution for each $\sigma\in I$)
+\end{enumerate}
+\end{remark}
+
+\newpage
+\subsection{Proofs}
+
+\begin{proof}{[\textbf{Lemma} ~\ref{lemma:important_inequality}]}
+First, note that:
+\begin{align*}
+  \Phi(z,t) = -\int_{t}^{\bar{\theta}}\bar{F}\left(-\dfrac{\theta-t}{\sigma} + z\right)[\mu-G(\theta)][G^{-1}(\mu)-\theta]g(\theta) \,d\theta 
+\end{align*}
+Note that $[\mu-G(\theta)][G^{-1}(\mu)-\theta]\geq 0$ for all $\theta\in(t,\bar{\theta})$. Moreover, since $z\mapsto \bar{F}\left(-\dfrac{\theta-t}{\sigma} + z\right)$ is weakly decreasing in $z$, we have that $z\mapsto \Phi(z,t)$ is weakly increasing. Next, (2) follows immediately from noticing that:
+\begin{align*}
+  \dfrac{\partial \Phi(z,t)}{\partial z} = \int_{t}^{\bar{\theta}}[G(\theta)-\mu][\theta-t]f\left(-\dfrac{\theta-t}{\sigma}+z \right) g(\theta)\,d\theta - [G^{-1}(\mu)-t]\int_{t}^{\bar{\theta}}[G(\theta)-\mu]f\left(-\dfrac{\theta-t}{\sigma} + z\right)g(\theta) \,d\theta
+\end{align*}
+\end{proof}
+
+\begin{proof}{[\textbf{Proposition} ~\ref{prop:value_information}]} Let $0<\sigma_L<\sigma_H$. Fix $\sigma\in[\sigma_L,\sigma_H]$. Let $t^*(\sigma)\in T^*(\sigma)$ be an arbitrary selection for $\sigma\in[\sigma_L,\sigma_H]$. First, recall that:
+\begin{align*}
+  T^*(\sigma) := \argmax_{t\in[\underline{t}_{\sigma}, G^{-1}(\mu)]}V(t,\sigma)
+\end{align*}
+First, note that $t^*(\sigma)\neq \underline{t}_{\sigma}$ as $V(\bar{t}_{\sigma},\sigma)=0$ and we can do better by choosing $t = G^{-1}(\mu)$, earning strictly positive payoff. First, note that:
+\begin{align*}
+  \dfrac{\partial V(t^*(\sigma),\sigma)}{\partial \sigma} &= -\dfrac{1}{\sigma^2}\int_{t^*(\sigma)}^{\bar{\theta}}[G(\theta)-\mu][\theta-t]f\left(-\dfrac{\theta - t^*(\sigma)}{\sigma} + F^{-1}(1-c/v)\right)g(\theta) \,d\theta
+\end{align*}
+There are two cases:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item Suppose that $t^*(\sigma) = G^{-1}(\mu)$. Then we have that:
+   \begin{align*}
+    \dfrac{\partial V(t^*(\sigma),\sigma)}{\partial \sigma}\leq0
+   \end{align*}
+   \item Suppose that $t^*(\sigma)\in(\underline{t}_{\sigma}, G^{-1}(\mu))$. It is an interior solution to the optimization problem and thus satisfies the FOC:
+   \begin{align*}
+      \dfrac{1}{\sigma}\int_{t^*(\sigma)}^{\bar{\theta}}[G(\theta)-\mu]f\left(-\dfrac{\theta-t^*(\sigma)}{\sigma} + z\right)g(\theta) \,d\theta  = [\mu - G(t^*(\sigma))]\dfrac{c}{v}g(t^*(\sigma))
+   \end{align*}
+   We have:
+  \begin{align*}
+    \dfrac{\partial V(t^*(\sigma),\sigma)}{\partial \sigma} &= -\dfrac{1}{\sigma^2}\int_{t^*(\sigma)}^{\bar{\theta}}[G(\theta)-\mu][\theta-t]f\left(-\dfrac{\theta - t^*(\sigma)}{\sigma} + F^{-1}(1-c/v)\right)g(\theta) \,d\theta \\
+    &\leq -\dfrac{1}{\sigma^2}[G^{-1}(\mu)-t^*(\sigma)]\int_{t^*(\sigma)}^{\bar{\theta}}[G(\theta)-\mu]f\left(-\dfrac{\theta-t^*(\sigma)}{\sigma} + z\right)g(\theta) \,d\theta \\
+    &= -\dfrac{1}{\sigma^2}[G^{-1}(\mu)-t^*(\sigma)][\mu - G(t^*(\sigma))]\dfrac{c}{v}g(t^*(\sigma)) \\
+    &\leq 0
+  \end{align*}
+  The first inequality follows by lemma \ref{lemma:important_inequality}. The last inequality follows since $t^*(\sigma)<G^{-1}(\mu)$ implies that $[G^{-1}(\mu)-t^*(\sigma)][\mu - G(t^*(\sigma))]\geq 0$. 
+\end{enumerate}
+Since this holds for all $\sigma\in[\sigma_L,\sigma_H]$, an application of the integrated envelope theorem yields:
+\begin{align*}
+  V^*(\sigma_H) - V^*(\sigma_L) = \int_{\sigma_L}^{\sigma_H}\dfrac{\partial V(t^*(\sigma),\sigma)}{\partial \sigma} \,d\sigma \leq 0
+\end{align*}
+This obtains the result.
+\end{proof}
+
+\end{document}

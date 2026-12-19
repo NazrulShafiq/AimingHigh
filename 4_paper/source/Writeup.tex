@@ -1,4 +1,6 @@
 % !LW recipe = latexmk (Output folder)
+% Saving this file in VS Code builds Writeup_format.pdf; delete the next line to build Writeup.pdf instead
+% !TEX root = Writeup_format.tex
 \documentclass[12pt,reqno]{amsart}
 \usepackage{graphicx}
 \usepackage{indentfirst,csquotes}
@@ -103,6 +105,12 @@
 \renewcommand{\headrulewidth}{0pt}  % Remove header rule line
 \setlength{\footskip}{13.0pt}
 
+% Figure cache for local builds (see 4_paper/latexmkrc); without it, e.g. on Overleaf, nothing changes
+\ifdefined\figurecache
+  \usepackage[extract=tex, no memo dir]{memoize}
+  \mmzset{context={\figurecache, \pdfmdfivesum file {\CurrentFilePath/\CurrentFile}}}
+\fi
+
 \begin{document}
 \title{Aiming High Under Noisy Evaluation: Sorting into Programs Across Fields in Grantmaking}
 \author{Marco Ottaviani}
@@ -169,7 +177,7 @@ Public funding agencies routinely face the challenge of allocating scarce resour
 
 There are three reasons why PA is appealing: First, it is a simple rule with minimal informational requirements. The administrator only needs to observe application counts by field, and does not need to elicit the underlying distribution of scientific merit, or the exact value that applicants place on receiving a grant. Second, PA is responsive to changes in demand for research funding. As a field attracts a growing share of applications, it automatically receives a larger share of the available budget, without requiring the administrator to periodically reassess the relative funding needs of different scientific disciplines. Finally, PA satisfies a natural notion of fairness across scientific fields. It is the unique rule that equalizes average acceptance rates across fields (henceforth let this common acceptance rate be the payline), thereby ensuring that no field is systematically favored over another in its access to funding.
 
-In the presence of a single funding program, equalizing average acceptance rates across fields is mechanically equivalent to requiring that each field receives a share of the available grants equal to its share of the total application pool. For instance, a field accounting for 20\% of all incoming applicants is entitled to exactly 20\% of all grants. In this sense, single program PA guarantees that no scientific field enjoys a disproportionate advantage in its access to scarce research funding. However, many funding institutions operate multiple vertically ranked programs, involving a program specific budget that is split across fields by applying PA separately within each program. Does the extension of PA to such environments cause certain fields to gain a disproportionate advantage in its access to the most valuable grants? 
+In the presence of a single funding program, equalizing average acceptance rates across fields is mechanically equivalent to requiring that each field receives a share of the available grants equal to its share of the total application pool. For instance, a field accounting for 20\% of all incoming applicants is entitled to exactly 20\% of all grants. In this sense, single program PA guarantees that no scientific field enjoys a disproportionate advantage in its access to scarce research funding. However, many funding institutions operate multiple vertically ranked programs, involving a program specific budget that is split across fields by applying PA separately within each program. Does the extension of PA to such environments cause certain fields to be a disproportionately over-represented in their access to the most valuable grants? 
 
 To motivate this question, let us consider a case study. The EU's flagship funding initiative for researcher training, the Marie Sk\l{}odowska-Curie Actions (MSCA), offered two postdoctoral fellowship programs with a combined budget of \texteuro 404 million in 2025 \citep[p.~39]{ec2025mscawp}: the regular European Fellowship (EF), which funds 12 to 24 months of research at a host institution in an EU Member State or an associated country, and the top Global Fellowship (GF), which adds an outgoing phase of 12 to 24 months at an institution in a non-associated third country before a 12-month return phase in Europe \citep[p.~131]{ec2025mscawp}. Importantly, the MSCA allocates each program's budget using PA. Two empirical patterns stand out.
 \begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
@@ -186,42 +194,30 @@ To motivate this question, let us consider a case study. The EU's flagship fundi
 \label{fig:msca_award_shares}
 \end{figure}
 
-These patterns provide suggestive evidence that certain fields enjoy a disproportionate advantage in its access to the top program's funding, while other fields instead face a disadvantage. A natural question is which field specific characteristics determine whether it faces an advantage or disadvantage in access to the most valuable grants?
+These patterns provide suggestive evidence that certain fields are disproportionately over-represented amongst GF grant recipients, while other fields are instead disproportionately under-represented in their access to these valuable grants. A natural question is which field specific characteristics explain this observed pattern?
 
-To answer this question, we build on the model of grantmaking in \citet{adda2024grantmaking} to allow researchers to choose between a regular program $R$ and a top program $T$. Candidates are privately informed of their merit and must choose whether to make a costly application knowing that their merit will be evaluated with noise. As in the MSCA, each candidate submits at most one application, and, within each program, grants are allocated across different scientific fields according to PA. Within this framework, our headline result is the following:
+To answer this question, we build on the model of grantmaking in \citet{adda2024grantmaking} to allow researchers to choose between a regular program $R$ and a top program $T$. Candidates are privately informed of their merit and must choose whether to make a costly application knowing that their merit will be evaluated with noise. As in the MSCA, each candidate submits at most one application and, within each program, grants are allocated across different scientific fields according to PA. Within this framework, our headline result is that cross-field differences in the \textit{evaluation noise with which applicants are evaluated} explains why certain fields are over/under represented in their access to the most valuable grants.
 
 \begin{proposition}[Cross-Field Sorting to the Top Program]\label{prop:intro}
-Suppose that each program allocates its budget across fields by PA, that fields differ only in their evaluation noise, and that the latent distribution of researcher merit has a log-concave density and a strictly decreasing, convex (concave) Mills ratio. Then, under regularity conditions stated in Section~\ref{paper-section:multifield}, the following holds for stable equilibria:
+Suppose that each program allocates its budget across fields by PA, that fields differ only in their evaluation noise, and that the latent distribution of researcher merit has a log-concave density and a strictly decreasing, convex (concave) Mills ratio. Then, under regularity conditions stated in Section~\ref{section:multifield}, the following holds for stable equilibria:
 \vspace{-5pt}
 \begin{enumerate}[label=(\arabic*),ref=(\arabic*)]
-  \item \label{prop:1} The share of applicants who apply to the top program rather than the regular program is weakly larger (smaller) in the field with higher evaluation noise.
-  \item \label{prop:2} The opportunity cost of the marginal top applicant is weakly smaller (larger) in the field with higher evaluation noise.
-  \item \label{prop:3} Together, \ref{prop:1} and \ref{prop:2} imply that, in equilibrium, the field with higher evaluation noise receives a disproportionately large (small) share of top awards and a disproportionately small (large) share of regular awards relative to its share of applicants across both programs. The reverse holds for the field with lower evaluation noise. 
+  \item \label{prop:1} The opportunity cost of the marginal top applicant in a field is decreasing in the field's evaluation noise. 
+  \item \label{prop:2} Fields with higher evaluation noise are overrepresented among \textit{top} program grant recipients relative to their representation in the overall application pool. Conversely, fields with lower evaluation noise are overrepresented among \textit{regular} program grant recipients. 
+  \item The composition of grant recipients shifts systematically towards fields with noisier evaluation as we move from the regular to the top program. In other words, higher noise fields sort into the top program, while lower noise fields sort into the regular program. 
 \end{enumerate}
+All implications above are reversed when the mills ratio is concave. 
 \end{proposition}
 
-We now present some suggestive empirical evidence for this assertion. Using data from \cite{pina2021retrospective} on reviewer scores for each MSCA submission between 2014 and 2018, we compute a chance-corrected measure of evaluation noise in each field based on the disagreement in scores among different reviewers ($1-{}$Gwet's AC). Figure \ref{fig:msca_noise_share} plots, for each field, the computed measure of evaluation noise against the percent of total applicants who applied to the GF program rather than the EF program averaged across the years 2016-2020\footnote{Application counts by program are missing for the years 2014/2015. Moreover, in 2021, the EF/GF programs underwent two major reforms: (1) The MSCA made major changes to the eligibility criteria for the EF/GF programs (e.g., imposing a new rule limiting applicants to at most 8 years post PhD) \citep[p.~86]{ec2021mscawp}, and (2) the total budget allocated to the EF/GF programs was substantially reduced from \texteuro 328 million in 2020 to \texteuro 242 million in 2021 (\citealp[p.~5]{ec2020ifguide}; \citealp[p.~21]{ec2021mscawp}). The UK was the largest beneficiary of the MSCA, and its exit from the EU in 2020 contributed towards a funding shortfall for the MSCA that had to be resolved through budget cuts across all the programs it offered \citep{rpn2021msca}. For these reasons, we focus on GF/EF application counts in the years 2016-2020 in the construction of Figure \ref{fig:msca_noise_share}.}. We observe that, as predicted by \ref{prop:1} above, panels whose reviewers disagree more send a larger share of their total applicants to the GF rather than the EF. Moreover, in Figure \ref{fig:msca_noise_awards}, we also plot the share of GF awards relative to the share of eligible applicants against the field's measure of reviewer disagreement. Indeed, fields with more reliable peer evaluation are disproportionately underrepresented in terms of the most valuable GF awards relative to their representation in the aggregate applicant pool, which aligns with what is predicted by \ref{prop:3}. 
+The intuition for the main result is as follows: Take a low noise field (chemistry) and a high noise field (social sciences). Within each field, there is a marginal top applicant that is indifferent between applying to the regular and top program. His opportunity cost is exactly his expected payoff if he applied to the regular program instead. Suppose by contradiction that, at some stable equilibrium, the opportunity cost of the marginal top applicant is larger in the Social Sciences than in Chemistry\footnote{for the concave mills ratio case, assume it is smaller}.
 
-\input{../../2_analysis/2.2_descriptives/output/msca_noise_share}
+First, note that evaluation noise is higher in the social sciences than in chemistry. This has two conflicting effects on the average acceptance rate in the regular program: On the \textit{extensive margin}, higher noise in social sciences induces convinces individuals to switch from the regular to the top program, and induces non-applicants to instead apply to the regular program. Consequently, the quality of the regular applicant pool in Social sciences is lower than in Chemistry. On the \textit{intensive margin}, the marginal top applicant is precisely the strongest applicant who could have applied to the regular program. Noisier evaluation erodes the advantage that this applicant enjoys over other regular applicants. Consequently, for his opportunity cost to be at least as large in the social sciences as in chemistry, the regular program must adopt a more lenient score cutoff in the social sciences. This benefits inframarginal regular applicants by giving them a higher chance of obtaining a grant. The extensive margin effect contributes towards a lower regular success rate in social sciences relative to chemistry, while the intensive margin effect instead contributes towards a higher regular success rate. It is unclear which field has a higher regular success rate. 
 
-\begin{figure}
-\centering
-\input{../../2_analysis/2.2_descriptives/output/msca_noise_awards}
-\caption{\footnotesize Share of Global Fellowship awards relative to share of eligible applicants to either fellowship, pooled over 2016--2020, against reviewer disagreement ($1-{}$Gwet's AC), by MSCA panel, with 90 percent confidence intervals.}
-\label{fig:msca_noise_awards}
-\end{figure}
-
-The intuition for the main result is as follows: Since chemistry and the humanities face the payline in equilibrium under PA and differ in their evaluation noise, comparing them amounts to raising the evaluation noise in chemistry to that of humanities while holding both paylines fixed, the comparative static that we study in Section \ref{section:increase_noise}. We trace this change in two steps, starting from the equilibrium of chemistry. In the first step, noise rises and the top program still funds its payline share of applicants, but the regular program sets its score cutoff to hold fixed the opportunity cost of the marginal top applicant, allowing its regular program success rate to move above/below the equilibrium payline. In the second step, the regular program adjusts its score cutoff to restore a success rate equal to the equilibrium payline. 
-
-
-\noindent As we will show, the curvature of the merit distribution's mills ratio resolves this ambiguity: The intensive margin effect dominates when the mills ratio is convex, while the effect on the extensive margin dominates when the mills ratio is concave. The key idea lies in our central theoretical contribution (Theorem \ref{lemma:millsratio_curvature}): The mills ratio of the merit distribution is convex (concave) if and only if its left truncations are ordered in the convex transform order of \cite{vanzwet1964convex}, so that merit above a threshold becomes more (less) right-skewed as the left truncation rises:
+As we will show, the curvature of the merit distribution's mills ratio resolves this ambiguity: The intensive margin effect dominates when the mills ratio is convex (while the effect on the extensive margin dominates when the mills ratio is concave). The key idea lies in our central theoretical contribution (Theorem \ref{lemma:millsratio_curvature}): The mills ratio of the merit distribution is convex (concave) if and only if its left truncations are ordered in the convex transform order of \cite{vanzwet1964convex}, so that merit above a threshold becomes more (less) right-skewed as the left truncation rises:
 \begin{align*}
     \forall \hat{\theta}_1<\hat{\theta}_2 \quad \theta|\theta>\hat{\theta}_1 \,\substack{\leq_{ct}\\ (\geq_{ct})}\,\theta|\theta>\hat{\theta}_2
 \end{align*}
-Under a convex mills ratio, the regular program ends the first step funding a larger share of its applicants than the equilibrium payline. Restoring the payline in the second step requires a more stringent score cutoff, thereby reducing the marginal top applicant's chance at a regular award (and thus his opportunity cost). Thus, in equilibrium, the marginal top applicant in the higher-noise field (sociology) has a lower opportunity cost than in the lower-noise field (chemistry). 
-
-\noindent It is precisely this fall in the opportunity cost of the marginal top applicant that encourages individuals to apply to the top rather than the regular program. The consequence is that the field with higher noise (sociology) will have a higher share of its total applicants applying to the more desirable top program than the field with lower evaluation noise (chemistry). Hence, the share of funded researchers who receive an award from the GF rather than the EF is higher in sociology than in chemistry because, within each program, the MSCA allocates budget to a field in proportion to the number of applicants from that field (PA). 
-
+Under a convex mills ratio, the regular program's success rate will be higher in the Social Sciences than in Chemistry, which yields a contradiction because PA in the regular program ensures success rate equalization across fields. It must thus be that, in a stable equilibrium, the opportunity cost of the marginal top applicant in the Social Sciences is \textit{lower} than in Chemistry. Consequently, this encourages social science researchers to apply to the top rather than the regular program. This additional incentive to aim \textit{high} therefore causes the top program to be skewed towards Social Science researchers rather than Chemistry researchers. 
 
 \noindent Although our headline result is motivated by the MSCA, our framework is applicable to any funding institution that runs a top and regular program, and where each program's budget is allocated across fields according to PA. Apart from the MSCA, there are many national scientific funding institutions that admit two programs with overlapping eligibility, where each program commits to PA as its budget allocation mechanism\footnote{Success rate equalization is appealing because it is perceived as fair from the perspective of the individual scientific fields, and spares the funder from the need to compare merit across potentially incommensurable fields.}. For instance, the European Research Council and the National Natural Science Foundation of China both run pairs of programs that mechanically divide their budgets according to PA\footnote{For the ERC, there is overlapping eligibility between the Consolidator (regular) and Advanced (top) programs. The National Natural Science Foundation of China offers multiple programs with overlapping eligibility: For instance, the Young Scientists Fund A, B, and C, with program A offering more funding over a longer time period. For each program, budget is first administratively allocated to institutes representing different fields of STEM research (e.g., Physics I, Mechanics, Physics II, Chemistry, Engineering, Earth Sciences).  Within each institute and for each program, budget is allocated across subfields using PA.}. There are also funding institutions that have no explicitly stated allocation rule but nonetheless implement success rate equalization in practice. Examples include Japan's flagship scientific funding program (KAKENHI) and Canada's Social Sciences and Humanities Research Council\footnote{Japan's KAKENHI offers multiple programs with overlapping eligibility: Scientific Research A/B/C, with program A offering more grant funding per project. Canada's SSHRC offers two programs: The Insight Grants program and the Insight Development Grants program. The former offers more funding over a longer time period.}. Neither states a formal commitment to using PA, yet recorded success rates across fields remain practically identical each year. 
 
@@ -640,13 +636,13 @@ Suppose that $g$ is log-concave with strictly decreasing mills ratio, and we are
 
 \section{Multiple Fields: Equilibria and stability}
 
-\noindent We now turn to the problem of vertical choice with multiple fields. We may focus on 2 scientific fields without loss of generality\footnote{All our results naturally extend to the case of more than 2 fields.}. To emphasize the role of evaluation noise, let us assume for convenience that both fields are identical\footnote{That is, let us assume that both fields have an identical distribution of applicant merit $G$, the same screening technology $f$, identical application costs $c$, and each researcher earns the same benefit $v^P$ from applying to program $P\in \{R,T\}$.} except for the fact that field 2 has higher evaluation noise than field 1 $\sigma_2>\sigma_1$. For a given program $P\in\{R,T\}$, let $B^P$ denote the total budget of grants and suppose that this budget is distributed across scientific fields according to the following proportional allocation rule:
+\noindent We now turn to the problem of vertical choice with multiple fields. Suppose there are $N$ fields. To emphasize the role of evaluation noise, let us assume for convenience that all fields are identical\footnote{That is, let us assume that all fields have an identical distribution of applicant merit $G$, the same screening technology $f$, identical application costs $c$, and each researcher earns the same benefit $v^P$ from applying to program $P\in \{R,T\}$.} except for the fact that the fields have different evaluation noise $\sigma_1<\sigma_2<...<\sigma_N$. For a given program $P\in\{R,T\}$, let $B^P$ denote the total budget of grants and suppose that this budget is distributed across scientific fields according to the following proportional allocation rule:
 \begin{align*}
-    B_i^P = \dfrac{a_i^P}{a_1^P+a_2^P}B^P
+    B_i^P = \dfrac{a_i^P}{\sum_{i=1}^N a_i^P}B^P
 \end{align*}
 That is, the budget of grants allocated to field $i$ is proportional to the number of applicants $a_i^P$ from that field. Proportional allocation can be equivalently understood as a budget rule that equalizes the average acceptance rate across different fields, while fully exhausting each program's budget:
 \begin{align*}
-    \dfrac{B_1^P}{a_1^P} = \dfrac{B_2^P}{a_2^P} \quad B_1^P + B_2^P = B^P
+    \dfrac{B_1^P}{a_1^P} = \dfrac{B_2^P}{a_2^P} = ... = \dfrac{B_n^P}{a_n^P} \qquad \sum_{i=1}^NB_i^P = B^P
 \end{align*}
 We are particularly interested in an equilibrium that arises from the following iterative process:
 \vspace{-5pt}
@@ -665,7 +661,7 @@ We are particularly interested in an equilibrium that arises from the following 
 This process repeats until the total demand for grants equals the budget for both the top and regular program. This motivates the following definition of a stable equilibrium under proportional budget allocation:
 
 \begin{definition}\label{def:multifieldequilibrium}
-A stable proportional allocation equilibrium is a tuple of target paylines $\lambda^* = (\lambda^{R,*}, \lambda^{T,*})$ and field-specific marginal types $(\hat{\theta}^{R,*}_i, \hat{\theta}^{T,*}_i),i=1,2$ such that, for each program $P\in \{R,T\}$:
+A stable proportional allocation equilibrium is a tuple of target paylines $\lambda^* = (\lambda^{R,*}, \lambda^{T,*})$ and field-specific marginal types $(\hat{\theta}^{R,*}_i, \hat{\theta}^{T,*}_i),i=1,...,N$ such that, for each program $P\in \{R,T\}$:
 \vspace{-5pt}
 \begin{enumerate}[label=(\arabic*),ref=\thedefinition(\arabic*)]
    \item For each field $i$, the equilibrium marginal types $(\hat{\theta}^{R,*}_i,\hat{\theta}^{T,*}_i )$ constitute a stable fixed payline equilibrium in the sense of Definition \ref{def:equilibrium} given target paylines $\lambda^{R,*},\lambda^{T,*}$.  
@@ -677,21 +673,37 @@ A stable proportional allocation equilibrium is a tuple of target paylines $\lam
 
 \section{Do fields sort in equilibrium?}\label{section:multifield}
 
-\subsubsection{The Multifield Headline Result}: In a (stable) proportional allocation equilibrium, will the higher-noise field sort into the more desirable top program or the less desirable regular program? We have the following result:
+\subsubsection{The Multifield Headline Result}: In a (stable) proportional allocation equilibrium, will the higher-noise field sort into the more desirable top program or the less desirable regular program? Before we answer this question, we note that noise orders the equilibrium opportunity cost across fields:
 
-\begin{customprop}{1}
-Suppose that $g$ is log-concave with strictly decreasing mills ratio. Consider some stable proportional allocation equilibrium. Under some technical regularity conditions\footnote{Formally, let $\lambda^{R,*}$ denote the common equilibrium regular program payline faced by both fields, and let $OC_i^*$ be the equilibrium opportunity cost of the marginal top applicant in field $i$. We assume that there exists a continuous map $OC^*:[\sigma_1,\sigma_2]\rightarrow (0,\infty)$ such that, for each $\sigma\in[\sigma_1,\sigma_2]$, we have that $(OC^*(\sigma),\sigma)\in \mathcal{D}$, $\mathcal{R}(OC^*(\sigma),\sigma) = \lambda^{R,*}$, and $OC^*(\sigma_i) = OC_i^*$ for $i=1,2$, where $\mathcal{D}$ is defined with top payline $\lambda^{T,*}$. We also assume that $(OC_1^*,\sigma)\in\mathcal{D}$ for all $\sigma\in[\sigma_1,\sigma_2]$, so that both marginal applicants remain interior when noise rises from $\sigma_1$ to $\sigma_2$ at field 1's opportunity cost.}, if the mills ratio of the merit distribution is convex (concave), we have that:
-\vspace{-5pt}
-\begin{enumerate}[label=(\arabic*),ref=\theinnercustomprop(\arabic*)]
-   \item The opportunity cost of the marginal top applicant is weakly lower (higher) in the field with larger noise. 
-   \item The percent of total applicants who apply to the top rather than regular program $a^T/(a^T+a^R)$ will be weakly larger (smaller) in the field with higher noise. 
-   \item The ratio of grants awarded in the top to regular program $B_i^T/B_i^R$ will be weakly larger (smaller) in the field with higher noise. 
+\begin{proposition}\label{prop:OC_ordering}
+Suppose that $g$ is log-concave with strictly decreasing mills ratio. Consider some stable proportional allocation equilibrium. Under some technical regularity conditions\footnote{Formally, let $\lambda^{R,*}$ denote the common equilibrium regular program payline faced by both fields, and let $OC_i^*$ be the equilibrium opportunity cost of the marginal top applicant in field $i$. We assume that there exists a continuous map $OC^*:[\sigma_1,\sigma_2]\rightarrow (0,\infty)$ such that, for each $\sigma\in[\sigma_1,\sigma_2]$, we have that $(OC^*(\sigma),\sigma)\in \mathcal{D}$, $\mathcal{R}(OC^*(\sigma),\sigma) = \lambda^{R,*}$, and $OC^*(\sigma_i) = OC_i^*$ for $i=1,2$, where $\mathcal{D}$ is defined with top payline $\lambda^{T,*}$. We also assume that $(OC_1^*,\sigma)\in\mathcal{D}$ for all $\sigma\in[\sigma_1,\sigma_2]$, so that both marginal applicants remain interior when noise rises from $\sigma_1$ to $\sigma_2$ at field 1's opportunity cost.}, if the mills ratio of the merit distribution is convex, we have that the equilibrium opportunity cost of the marginal top applicant is decreasing in the evaluation noise of the field:
+\begin{align*}
+  OC_1 \geq OC_2 \geq ... \geq OC_N
+\end{align*}
+When the mills ratio is concave, all inequalities above are reversed.
+\end{proposition}
+
+Now, let $s_i = (a_i^T+a_i^R)/\sum_{i=1}^N(a_i^T+a_i^R)$ denote the share of total applications composed of those from field $i$. When field $i$ is allocated budget $B_i^P$ in program $P$, we denote $Q^P(\cdot|\{B_i^P\}_{i=1}^N)$ the distribution with support $\{\sigma_i\}_{i=1}^N$ that assigns probability $B_i^P/B^P$ to $\sigma_i$. That is, it represents the composition of program $P$'s grant recipients in terms of the evaluation noise of their respective fields. Similarly, let $Q^A(\cdot|\{B_i^P\}_{i=1}^N)$ represent the composition of applicants in terms of the evaluation noise of their respective fields (it assign probability $s_i$ to $\sigma_i$). Armed with this new notation, we can finally state our headline result:
+
+\begin{customprop}{1}\label{prop:headline_result}
+Suppose that $g$ is log-concave with strictly decreasing mills ratio. Consider some stable proportional allocation equilibrium. Suppose that the technical regularity conditions of proposition \ref{prop:OC_ordering} hold. Let $\{B_i^P\}_{i=1}^N$ be the program $P$ budget allocated to field $i$ at some stable equilibrium. Similarly, let $s_i$ be the application share of field $i$ at the same stable equilibrium. If the mills ratio is convex, we have that the following hold:
+\begin{enumerate}[label=(\arabic*),ref=(\arabic*)]
+  \item\label{prop:representation} The fraction of the top program's budget captured by field $i$, divided by its application share $s_i$, is increasing in the evaluation noise of the field:
+  \begin{align*}
+    \dfrac{B_1^T/B^T}{s_1} \leq \dfrac{B_2^T/B^T}{s_2} \leq ...\leq \dfrac{B_N^T/B^T}{s_N} 
+  \end{align*}
+  The inequalities are reversed for the regular program. 
+  \item\label{prop:sorting} The evaluation noise distributions are stochastically ordered:
+  \begin{align*}
+    Q^{T}(\cdot|\{B_i^P\}_{i=1}^N)\geq_{lr} Q^A(\cdot|\{B_i^P\}_{i=1}^N) \geq_{lr} Q^R(\cdot|\{B_i^P\}_{i=1}^N)
+  \end{align*}
 \end{enumerate}
+All inequalities are reversed when the mills ratio is concave. 
 \end{customprop}
 
-\noindent That is, convexity of the mills ratio guarantees that the higher-noise field sorts into the top program, while the lower-noise field sorts into the regular program. As we will see, this outcome is a straightforward implication of the results we obtained in the single field environment. 
+Proposition 1(2) is our headline result. We make two remarks: First, $Q^{T}(\cdot|\{B_i^P\}_{i=1}^N)\geq_{lr} Q^A(\cdot|\{B_i^P\}_{i=1}^N)$ implies that high noise fields are \textit{overrepresented} among top program grant receipients relative to their representation in the overall application pool. Conversely, $Q^{A}(\cdot|\{B_i^P\}_{i=1}^N)\geq_{lr} Q^R(\cdot|\{B_i^P\}_{i=1}^N)$ implies that low noise fields are \textit{overrepresented} among regular grant receipents relative to their representation in the aggregate application pool. Second, $Q^{T}(\cdot|\{B_i^P\}_{i=1}^N)\geq_{lr} Q^R(\cdot|\{B_i^P\}_{i=1}^N)$ implies that the composition of grant recipients shifts systematically towards fields with noisier evaluation as we move from the regular to the top program. 
 
-\noindent First, fix some stable proportional allocation equilibrium consisting of target paylines $\lambda^{R,*},\lambda^{T,*}$ and field-specific marginal types in both programs $(\hat{\theta}^{R,*}_i,\hat{\theta}^{T,*}_i)$. By definition, for each field $i$, the marginal types $(\hat{\theta}^{R,*}_i,\hat{\theta}^{T,*}_i)$ are stable fixed payline equilibria given target paylines $\lambda^{R,*},\lambda^{T,*}$. Now, plot the regular acceptance rate curves for both fields $OC\mapsto \mathcal{R}(OC,\sigma_i), i=1,2$. As discussed in Proposition \ref{prop:reg_acceptance_stable_frombelow}, for each field $i$, the opportunity cost $OC_i^*$ at which the field's regular acceptance rate curve intersects the horizontal line $\lambda^{R,*}$ exactly coincides with the equilibrium opportunity cost in that field. Moreover, we know from Proposition \ref{prop:reg_acceptance_stable_frombelow} that, in both fields, the regular acceptance rate curve $OC\mapsto \mathcal{R}(OC,\sigma_i)$ crosses the horizontal line from below because the equilibria in both fields were assumed to be stable. 
+\noindent We now import the machinery developed in the single field environment to prove this proposition. Fix some stable proportional allocation equilibrium consisting of target paylines $\lambda^{R,*},\lambda^{T,*}$ and field-specific marginal types in both programs $(\hat{\theta}^{R,*}_i,\hat{\theta}^{T,*}_i)$. By definition, for each field $i$, the marginal types $(\hat{\theta}^{R,*}_i,\hat{\theta}^{T,*}_i)$ are stable fixed payline equilibria given target paylines $\lambda^{R,*},\lambda^{T,*}$. Now, plot the regular acceptance rate curves for both fields $OC\mapsto \mathcal{R}(OC,\sigma_i), i=1,2$. As discussed in Proposition \ref{prop:reg_acceptance_stable_frombelow}, for each field $i$, the opportunity cost $OC_i^*$ at which the field's regular acceptance rate curve intersects the horizontal line $\lambda^{R,*}$ exactly coincides with the equilibrium opportunity cost in that field. Moreover, we know from Proposition \ref{prop:reg_acceptance_stable_frombelow} that, in both fields, the regular acceptance rate curve $OC\mapsto \mathcal{R}(OC,\sigma_i)$ crosses the horizontal line from below because the equilibria in both fields were assumed to be stable. 
 
 \noindent A natural next step is to determine whether the regular acceptance rate curve in the high-noise field lies above or below the corresponding curve in the low-noise field. Suppose that the mills ratio of the common merit distribution is convex. As discussed in Proposition \ref{prop:reg_noise}, the regular acceptance rate curve in the high-noise field $OC\mapsto \mathcal{R}(OC,\sigma_2)$ must lie above the corresponding curve in the low-noise field $OC\mapsto \mathcal{R}(OC,\sigma_1)$. This is depicted in Figure \ref{fig:field_convex}. It follows that (under the maintained regularity conditions) the equilibrium opportunity cost in field 1 is larger than that in field 2 $OC_1^*\geq OC_2^*$. Conversely, under a concave mills ratio, the regular acceptance rate curve in the high-noise field $OC\mapsto \mathcal{R}(OC,\sigma_2)$ must lie \textit{below} the corresponding curve in the low-noise field $OC\mapsto \mathcal{R}(OC,\sigma_1)$, as depicted in Figure \ref{fig:field_concave}. It then follows that the equilibrium opportunity cost in the high-noise field is \textit{larger} than in the low-noise field. 
 
@@ -708,6 +720,35 @@ Graphically, we are at the orange dot in Figure \ref{fig:field_convex}, with a h
 The converse result holds for the case where the mills ratio is concave. 
 
 \newpage
+\section{Empirical Validation}
+
+We now present some suggestive empirical evidence for proposition \ref{prop:headline_result}. Using data from \citet{pina2021retrospective} on reviewer scores for each MCSA submission between 2014 and 2018, we compute a chance corrected measure of evaluation noise in each field based on the disagreement in scores among different reviewers assigned to the same project (1-Gwet's AC). We pool the 2016--2020 calls, which comprise 42,412 eligible applications, 852 Global Fellowship awards, and 4,985 European Fellowship awards\footnote{Application counts by program are missing for the years 2014/2015. Moreover, in 2021, the EF/GF programs underwent two major reforms: (1) The MSCA made major changes to the eligibility criteria for the EF/GF programs (e.g., imposing a new rule limiting applicants to at most 8 years post PhD) \citep[p.~86]{ec2021mscawp}, and (2) the total budget allocated to the EF/GF programs was substantially reduced from \texteuro 328 million in 2020 to \texteuro 242 million in 2021 (\citealp[p.~5]{ec2020ifguide}; \citealp[p.~21]{ec2021mscawp}). The UK was the largest beneficiary of the MSCA, and its exit from the EU in 2020 contributed towards a funding shortfall for the MSCA that had to be resolved through budget cuts across all the programs it offered \citep{rpn2021msca}. For these reasons, we focus on applications and awards in the 2016--2020 calls.}.
+
+Figure~\ref{fig:msca_noise} plots each field's share of awards in a given program divided by its share of eligible applicants across both programs, against our estimate of the field's evaluation noise. A ratio above one indicates that the share of grant receipients in the program exceeds their share in the overall application pool. As reviewer disagreement rises, this ratio tends to rise for Global Fellowships (Figure~\ref{fig:msca_noise_gf}) and fall for European Fellowships (Figure~\ref{fig:msca_noise_ef}). These trends are consistent with the convex Mills ratio case of Proposition~\ref{prop:headline_result}\ref{prop:representation}. 
+
+Figure \ref{fig:msca_upper_tail} plots the survival functions of the distributions $Q^T,Q^A,Q^R$ representing the composition of grant recipients/applicants in terms of their respective field's evaluation noise. We immediately observe that $Q^T \geq_{st} Q^A\geq_{st}Q^R$, which is consistent with Proposition \ref{prop:headline_result}\ref{prop:sorting}'s assertion that evaluation noise causes high noise fields to sort in the top program, and low noise fields to sort into the regular program. 
+
+
+\begin{figure}[p] % on a page of its own
+\centering
+\input{../../2_analysis/2.2_descriptives/output/msca_noise_pair}
+{\phantomsubcaption\label{fig:msca_noise_gf}}% panel (a)
+{\phantomsubcaption\label{fig:msca_noise_ef}}% panel (b)
+\caption{\footnotesize Each MSCA panel's share of (a) Global Fellowship awards and (b) European Fellowship awards relative to its share of eligible applicants across both programs, plotted against reviewer disagreement. Applications and awards are pooled over 2016--2020. Bars show 90 percent confidence intervals.}
+\label{fig:msca_noise}
+\vspace{4pt}
+\parbox{\textwidth}{\footnotesize \textit{Note:} Disagreement is computed from the three reviewer scores of each submission in 2014--2018, grouped into the six grades of the 0--5 scale used to evaluate application proposals in the GF/EF program. CHE: chemistry; ECO: economics; ENG: information science and engineering; ENV: environment and geosciences; LIF: life sciences; MAT: mathematics; PHY: physics; SOC: social sciences and humanities.}
+\end{figure}
+
+\clearpage
+\begin{figure}[!ht]
+\centering
+\input{../../2_analysis/2.2_descriptives/output/msca_upper_tail}
+\caption{\footnotesize Shares of Global Fellowship awards, eligible applicants to either fellowship, and European Fellowship awards in fields with reviewer disagreement at or above $x$, pooled over 2016--2020. Each step corresponds to one of the eight MSCA panels.}
+\label{fig:msca_upper_tail}
+\end{figure}
+
+\clearpage
 \section{Conclusion}
 
 The allocation of research funding depends on how researchers choose among the programs available to them. With one application per researcher, the expected return from the regular program is the opportunity cost of applying to the top program. Proportional allocation links these choices to the distribution of funding across fields, while evaluation thresholds adjust to the resulting applicant pools.

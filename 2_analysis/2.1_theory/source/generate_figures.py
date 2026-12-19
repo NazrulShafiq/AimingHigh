@@ -1685,6 +1685,45 @@ def figure_oc_noise_shift(m: Model, sigma_2=0.665, fname="oc_noise_shift.tex"):
               f"% sigma_2={sigma_2:g}: OC_2={oc_2:.4f} (dR/dOC={s2[0]:+.4f}), "
               f"Definition 3 conditions (regular {st_2[0]}, top {st_2[1]})\n")
     write(fname, header + env)
+    # Build both frames from Figure 12. The field labels are illustrative.
+    # Overlay the end labels so their different widths never move the axes.
+    social = rf"""  \draw[regprog,dashed,thick] (axis cs:{oc_2:.5f},{ylo:.4f}) -- (axis cs:{oc_2:.5f},{lam:.5f});
+  \addplot[regprog,line width=1.8pt,smooth] coordinates {{{coords(x2, y2)}}};
+  \node[overlay,anchor=west,font=\small,text=regprog] at (axis cs:{lx:.4f},{y2[-1]:.4f}) {{Social Sciences}};
+  \draw[black!75,thick,-Stealth,shorten <=4pt,shorten >=4pt]
+    (axis cs:{oc_1:.5f},{lam:.5f}) -- (axis cs:{oc_1:.5f},{top_1:.5f});
+  \addplot[only marks,mark=*,mark size=2.8pt,mark options={{fill=white,draw=regprog,very thick}}]
+    coordinates {{({oc_1:.5f},{top_1:.5f})}};
+  \addplot[only marks,mark=*,mark size=3.5pt,mark options={{fill=regprog,draw=white,thick}}]
+    coordinates {{({oc_2:.5f},{lam:.5f})}};
+"""
+    for name, both in (("oc_noise_shift_slide", False), ("oc_both_fields_slide", True)):
+        extra_tick = f"{oc_2:.5f}," if both else ""
+        extra_label = r"\textcolor{regprog}{$OC_2$}," if both else ""
+        slide = rf"""{PAYOFF_BEFORE}
+\begin{{tikzpicture}}
+\begin{{axis}}[
+  scale only axis, width=11.6cm, height=4.65cm, clip=false,
+  xmin={xmin:.4f}, xmax={xmax:.4f}, ymin={ylo:.4f}, ymax={yhi:.4f},
+  axis lines=left, axis on top, axis line style={{black!75,-Stealth}},
+  tick style={{black!65}}, tick align=outside, ticklabel style={{font=\small}},
+  xtick={{{cost:.5f},{extra_tick}{oc_1:.5f}}},
+  xticklabels={{$c$,{extra_label}\textcolor{{payoffbefore}}{{$OC$}}}},
+  ytick={{{lam:.5f}}}, yticklabels={{$\lambda^R$}}
+]
+  \node[anchor=south west,inner sep=2pt,font=\small] at (rel axis cs:0,1)
+    {{$\mathcal{{R}}(OC,\sigma)$}};
+  \node[anchor=north east,inner sep=0pt,yshift=-5pt,font=\small] at (rel axis cs:1,0) {{$OC$}};
+  \draw[black!60,dashed] (axis cs:{xmin:.4f},{lam:.5f}) -- (axis cs:{xmax:.4f},{lam:.5f});
+  \draw[payoffbefore,dashed,thick] (axis cs:{oc_1:.5f},{ylo:.4f}) -- (axis cs:{oc_1:.5f},{lam:.5f});
+  \addplot[payoffbefore,line width=1.8pt,smooth] coordinates {{{coords(x1, y1)}}};
+  \node[overlay,anchor=west,font=\small,text=payoffbefore!80!black] at (axis cs:{lx:.4f},{y1[-1]:.4f}) {{Chemistry}};
+{social if both else ""}  \addplot[only marks,mark=*,mark size=3.5pt,mark options={{fill=payoffbefore,draw=white,thick}}]
+    coordinates {{({oc_1:.5f},{lam:.5f})}};
+\end{{axis}}
+\end{{tikzpicture}}%
+"""
+        write(f"{name}.tex", header + slide)
     print(f"    OC_1={oc_1:.4f} (stable) -> OC_2={oc_2:.4f}")
     return oc_1, oc_2, oc_unstable
 
@@ -1873,6 +1912,149 @@ def stack_labels(ends, gap):
     for i in range(1, len(ys)):
         ys[i] = min(ys[i], ys[i - 1] - gap)
     return ys
+
+
+# The regular payoff curve before the rise in noise, on all four slides: a blue that stays clear of
+# topprog (violet) and regprog (red) in normal and in simulated colour-blind vision.  Defined in each
+# file, so that every deck that inputs one has it.
+PAYOFF_BEFORE = r"\providecolor{payoffbefore}{HTML}{409AD6}"
+
+
+def regular_probability_slide(reg, top, v_R, theta_R, theta_T, lo, hi):
+    """The initial equilibrium, before the noise experiment: the expected payoff by merit, gross of
+    the cost c, from applying to the regular program, v^R p^R(theta), in blue (PAYOFF_BEFORE), and
+    to the top program, v^T p^T(theta), in topprog.  Each is thick where its program is the one
+    chosen: the regular program from theta^R, where it pays c, to theta^T, where the top curve
+    crosses it at OC, and the top program above.  The marginal top applicant, its OC and its
+    theta^T are in the regular curve's blue.  Each is named by its payoff right of its end.  The y axis reaches the top curve's end, so it is
+    taller than on the slides after, which draw the regular program alone.
+    With top None, the regular program alone, on the axes of those slides (regular_noise_slide),
+    without the names, which they do not have either: the slide between them."""
+    entry, switch = reg(theta_R), reg(theta_T)    # c, and the marginal top applicant's payoff
+    merit = np.linspace(lo, hi, 120)
+    applicants = np.linspace(theta_R, theta_T, 50)
+    top_curves = curve_names = ""
+    if top is None:
+        ymax = 1.05 * v_R                         # as in regular_noise_slide
+    else:
+        assert abs(top(theta_T) - switch) < 1e-9, "the curves must cross at the marginal top applicant"
+        assert np.all(top(np.linspace(theta_T, hi, 50)[1:]) > reg(np.linspace(theta_T, hi, 50)[1:])), \
+            "above theta^T the top program must pay more"
+        top_applicants = np.linspace(theta_T, hi, 40)
+        ymax = 1.08 * max(top(hi), v_R)
+        top_curves = (
+            rf"  \addplot[topprog!45,thick,smooth] coordinates {{{coords(merit, top(merit))}}};" "\n"
+            rf"  \addplot[topprog,line width=1.8pt,smooth] coordinates {{{coords(top_applicants, top(top_applicants))}}};" "\n")
+        curve_names = (
+            "  % each curve named by its payoff, v^P [1 - F_sigma(x^P | theta)], right of its end\n"
+            rf"  \node[anchor=west,inner sep=2pt,font=\small,text=topprog!85!black] at (axis cs:{hi},{top(hi):.4f})" "\n"
+            r"    {$v^T[1-F_\sigma(\hat{x}^T|\theta)]$};" "\n"
+            rf"  \node[anchor=west,inner sep=2pt,font=\small,text=payoffbefore!80!black] at (axis cs:{hi},{reg(hi):.4f})" "\n"
+            r"    {$v^R[1-F_\sigma(\hat{x}^R|\theta)]$};" "\n")
+    band = 0.13 / 1.05 * ymax                     # the bands keep their height in cm
+    regions = [
+        (lo, theta_R, "black!5", "black!70", "Non-applicants"),
+        (theta_R, theta_T, "regprog!10", "regprog!80!black", "Regular applicants"),
+        (theta_T, hi, "topprog!10", "topprog!85!black", "Top applicants"),
+    ]
+    choices = "\n".join(
+        rf"  \fill[{shade}] (axis cs:{a},0) rectangle (axis cs:{b},{band:.4f});"
+        for a, b, shade, color, label in regions
+    )
+    # the names go on top of the curves, on their band's colour: the top curve runs low through
+    # the non-applicants' band
+    names = "\n".join(
+        rf"  \node[fill={shade},inner sep=1pt,font=\small\bfseries,text={color}]"
+        rf" at (axis cs:{(a + b) / 2},{band / 2:.4f}) {{{label}}};"
+        for a, b, shade, color, label in regions
+    )
+    return rf"""{PAYOFF_BEFORE}
+\begin{{tikzpicture}}
+\begin{{axis}}[
+    scale only axis, width=11.6cm, height=5.1cm, clip=false,
+    xmin={lo}, xmax={hi}, ymin=0, ymax={ymax:.4f},
+    axis lines=left, axis on top, axis line style={{black!75,-Stealth}},
+    tick style={{black!65}}, tick align=outside, ticklabel style={{font=\small}},
+    xtick={{{theta_R},{theta_T}}},
+    xticklabels={{$\hat{{\theta}}^R$,\textcolor{{payoffbefore}}{{$\hat{{\theta}}^T$}}}},
+    ytick={{0,{entry:.4f},{switch:.4f},{v_R}}},
+    yticklabels={{$0$,$c$,\textcolor{{payoffbefore}}{{$OC$}},$v^R$}}
+]
+  \node[anchor=north east,inner sep=0pt,yshift=-5pt] at (rel axis cs:1,0) {{Merit $\theta$}};
+{choices}
+  \draw[black!40,dashed] (axis cs:{lo},{entry:.4f}) -| (axis cs:{theta_R},0);
+  \draw[payoffbefore,dashed,thick] (axis cs:{lo},{switch:.4f}) -| (axis cs:{theta_T},0);
+{top_curves}  \addplot[payoffbefore!60,thick,smooth] coordinates {{{coords(merit, reg(merit))}}};
+  \addplot[payoffbefore,line width=1.8pt,smooth] coordinates {{{coords(applicants, reg(applicants))}}};
+{curve_names}{names}
+  \addplot[only marks,mark=*,mark size=2pt,payoffbefore] coordinates {{({theta_R},{entry:.4f})}};
+  \addplot[only marks,mark=*,mark size=3.5pt,mark options={{fill=payoffbefore,draw=white,thick}}]
+    coordinates {{({theta_T},{switch:.4f})}};
+  \node[payoffbefore,anchor=north,yshift=-16pt] at (axis cs:{theta_T},0)
+    {{\textbf{{Marginal top applicant}}}};
+\end{{axis}}
+\end{{tikzpicture}}% no space after the picture, which would shift it off centre on some slides
+"""
+
+
+def regular_noise_slide(before, after, v_R, cost, OC, old, new, lo, hi, shaded=None):
+    """regular_probability_slide after a rise in noise that holds OC fixed, on the same axes: the
+    curve before in blue, as on the slide before, the curve after in red.  Each marginal top
+    applicant is in the colour of the regular curve it lies on: the new one, its OC and its
+    theta^T' in red, the old one and its theta^T in blue.  old, new: (theta^R, theta^T) of each.
+    shaded: instead of naming the curves, shade and name the groups of panel (c) of
+    figure_noise_rotation, in the colour of their new program: "switchers", those who change
+    program, or "inframarginal", those who apply to the regular program before and after."""
+    merit = np.linspace(lo, hi, 120)
+    curve = lambda f, pair: (coords(merit, f(merit)), coords(np.linspace(*pair, 50), f(np.linspace(*pair, 50))))
+    (thin_0, thick_0), (thin_1, thick_1) = curve(before, old), curve(after, new)
+    (r_0, t_0), (r_1, t_1) = old, new
+    shade = names = ""
+    if shaded:
+        groups = {"switchers": ((r_1, r_0, "regprog", "Non-applicants $\\to$ regular"),
+                                (t_1, t_0, "topprog", "Regular $\\to$ top")),
+                  "inframarginal": ((r_0, t_1, "regprog", "Inframarginal applicants"),)}[shaded]
+        shade = "".join(
+            f"  \\fill[{color}!15] (axis cs:{a:.4f},0) rectangle (axis cs:{b:.4f},{v_R});\n"
+            for a, b, color, _ in groups)
+        # overlays above the columns, so that the axes stay where they are on the slides before
+        names = "".join(
+            f"  \\node[overlay,anchor=south,inner sep=3pt,font=\\footnotesize\\bfseries,text={color}!80!black]"
+            f" at (axis cs:{(a + b) / 2:.4f},{v_R}) {{{name}}};\n" for a, b, color, name in groups)
+    else:
+        names = rf"""  \node[anchor=south west,inner sep=1pt,font=\small,text=regprog] at (axis cs:{lo + 0.06},{cost + 0.008:.4f}) {{After}};
+  \node[anchor=north west,inner sep=1pt,font=\small,text=payoffbefore!80!black] at (axis cs:-1.0,{before(-1.0) - 0.004:.4f}) {{Before}};
+"""
+    return rf"""{PAYOFF_BEFORE}
+\begin{{tikzpicture}}
+\begin{{axis}}[
+    scale only axis, width=11.6cm, height=5.1cm, clip=false,
+    xmin={lo}, xmax={hi}, ymin=0, ymax={1.05 * v_R:.4f},
+    axis lines=left, axis on top, axis line style={{black!75,-Stealth}},
+    tick style={{black!65}}, tick align=outside, ticklabel style={{font=\small}},
+    xtick={{{r_1:.4f},{r_0},{t_1:.4f},{t_0}}},
+    xticklabels={{$\hat{{\theta}}^{{R\prime}}$,\textcolor{{payoffbefore!80!black}}{{$\hat{{\theta}}^R$}},\textcolor{{regprog}}{{$\hat{{\theta}}^{{T\prime}}$}},\textcolor{{payoffbefore!80!black}}{{$\hat{{\theta}}^T$}}}},
+    ytick={{0,{cost},{OC:.4f},{v_R}}},
+    yticklabels={{$0$,$c$,\textcolor{{regprog}}{{$OC$}},$v^R$}}
+]
+  \node[anchor=north east,inner sep=0pt,yshift=-5pt] at (rel axis cs:1,0) {{Merit $\theta$}};
+{shade}  \draw[black!30,dashed] (axis cs:{lo},{cost}) -| (axis cs:{r_0},0);
+  \draw[black!30,dashed] (axis cs:{t_1:.4f},{OC:.4f}) -| (axis cs:{t_0},0);
+  \draw[black!50,dashed] (axis cs:{r_1:.4f},{cost}) -- (axis cs:{r_1:.4f},0);
+  \draw[regprog,dashed,thick] (axis cs:{lo},{OC:.4f}) -| (axis cs:{t_1:.4f},0);
+  \addplot[payoffbefore!60,thick,smooth] coordinates {{{thin_0}}};
+  \addplot[payoffbefore,line width=1.8pt,smooth] coordinates {{{thick_0}}};
+  \addplot[regprog!60,thick,smooth] coordinates {{{thin_1}}};
+  \addplot[regprog,line width=1.8pt,smooth] coordinates {{{thick_1}}};
+  \addplot[only marks,mark=*,mark size=2pt,payoffbefore] coordinates {{({r_0},{cost}) ({t_0},{OC:.4f})}};
+  \addplot[only marks,mark=*,mark size=2pt,regprog] coordinates {{({r_1:.4f},{cost})}};
+  \addplot[only marks,mark=*,mark size=3.5pt,mark options={{fill=regprog,draw=white,thick}}]
+    coordinates {{({t_1:.4f},{OC:.4f})}};
+{names}  \node[anchor=north,yshift=-16pt] at (axis cs:{t_0},0)
+    {{\phantom{{\textbf{{Marginal top applicant}}}}}}; % the label of the slide before: keeps the axes in place
+\end{{axis}}
+\end{{tikzpicture}}% no space after the picture, which would shift it off centre on some slides
+"""
 
 
 def figure_noise_rotation(stem="noise_rotation", sigma=1.50, sigma_hi=2.70,
@@ -2158,6 +2340,25 @@ def figure_noise_rotation(stem="noise_rotation", sigma=1.50, sigma_hi=2.70,
     for key, panel in (("a", panel_a), ("b", panel_b), ("c", panel_c)):
         write(f"{stem}_{key}.tex", headers[key] + style + "\n\n"
               + figure(panel, f"fig:noise_rot_{key}"))
+    write("regular_probability_slide.tex",
+          gen + regular_probability_slide(reg0, top, v_R, theta_R, theta_T, lo, hi))
+    # the regular program alone, on the axes of the slides after it
+    write("regular_only_slide.tex",
+          gen + regular_probability_slide(reg0, None, v_R, theta_R, theta_T, lo, hi))
+    # the slide after it: panel (c)'s experiment, for a smaller rise in noise (2.0, not sigma_hi),
+    # which keeps the new theta^R well inside the axes
+    s = 2.0
+    t_s = optimize.brentq(lambda t: top_rate(t, s) - lambda_T, theta_T - 4.0, theta_T, xtol=1e-13)
+    x_s = t_s + s * Finv(1 - OC / v_R)
+    reg_s = lambda t: v_R * Fbar((x_s - t) / s)
+    r_s = x_s - s * z_c
+    assert abs(reg_s(t_s) - OC) < 1e-12 and abs(reg_s(r_s) - cost) < 1e-12
+    assert lo < r_s < theta_R < t_s < theta_T
+    for name, shaded in (("regular_noise_slide", None), ("regular_switchers_slide", "switchers"),
+                         ("regular_inframarginal_slide", "inframarginal")):
+        write(f"{name}.tex",
+              gen + regular_noise_slide(reg0, reg_s, v_R, cost, OC, (theta_R, theta_T), (r_s, t_s),
+                                        lo, hi, shaded))
     print(f"    (a) OC {OC:.4f}->{OC1:.4f}; theta^T {theta_T:.4f}->{theta_T1:.4f}; "
           f"theta^R {theta_R:.4f}->{theta_R2:.4f}")
     print(f"    (b) OC {OC:.4f}->{OC2:.4f}; crossing {theta_T:.4f}->{t_b:.4f}->{t_c:.4f}; "
@@ -2583,7 +2784,7 @@ def figure_qq_top(fname="qq_top.tex", OC=0.08, lambda_T=0.40, v_T=1.0,
 def figure_qq_transfer(fname="qq_transfer.tex", OC=0.08, lambda_T=0.40, v_T=1.0,
                        sigma_1=0.4, sigma_2=1.20, exp_rate=0.6, exp_upper=5.0,
                        v_R=0.40, cost=0.03, v_R_concave=0.12, cost_concave=0.01,
-                       qq_diagonal_concave=False):
+                       qq_diagonal_concave=False, slide_unit=0.55):
     """Panels (a) the fall in the marginal top applicant, (b)/(c) the QQ plots.
 
     Only the merit distribution differs between (b) and (c): OC, lambda^T and
@@ -2591,7 +2792,8 @@ def figure_qq_transfer(fname="qq_transfer.tex", OC=0.08, lambda_T=0.40, v_T=1.0,
     attributable to the curvature of the mills ratio alone.
 
     qq_diagonal.tex shows only the convex staircase unless qq_diagonal_concave
-    is set, which adds the concave one below it.
+    is set, which adds the concave one below it.  qq_diagonal_slide.tex is the
+    convex picture alone for the slides, at slide_unit cm to the unit.
     """
     Fbar, Finv = stats.norm.sf, stats.norm.ppf
     z = Finv(1 - OC / v_T)          # every marginal applicant wins with prob OC/v^T
@@ -2982,6 +3184,16 @@ def figure_qq_transfer(fname="qq_transfer.tex", OC=0.08, lambda_T=0.40, v_T=1.0,
                     f"largest move {g[np.argmax(np.abs(g))]:+.4f}\n"
                     for nm, (a, b, g) in (("convex ", st_cx), ("concave", st_cc)))
           + env_d)
+    # the slides: the convex picture alone, drawn at a smaller unit so that it fits under a
+    # frame title with its labels at full size
+    assert body_cx.startswith("\\begin{tikzpicture}[x=1cm,y=1cm]")
+    write("qq_diagonal_slide.tex",
+          "% Figure qq_diagonal (convex mills ratio) for the slides: the picture only, at\n"
+          f"% {slide_unit:g}cm to the unit.  darkgreen as in the paper's preamble.\n"
+          "% GENERATED BY generate_figures.py - edit that file, not this one.\n"
+          "\\providecolor{darkgreen}{rgb}{0.0,0.45,0.13}\n"
+          + body_cx.replace("[x=1cm,y=1cm]", f"[x={slide_unit:g}cm,y={slide_unit:g}cm]", 1)
+          + "\n")
 
     for d, lab in zip(info, ("convex ", "concave")):
         print(f"    {lab}: theta^T {d['t1']:+.4f} -> {d['t2']:+.4f};  q* = {d['qs']:.4f}"
@@ -4216,6 +4428,286 @@ def figure_qq_proof12(fname="qq_proof12.tex", OC=0.15, lambda_T=0.50, v_T=1.0,
           + env)
 
 
+# --------------------------------------------------------------------------
+# Slides - parametric distributions satisfying the Psi property (Appendix,
+# "Relaxing Log-Concavity"): Psi(theta) = -(theta_bar - theta) (log g)'(theta)
+# non-decreasing with a convex Mills ratio, non-increasing with a concave one.
+# --------------------------------------------------------------------------
+def psi_family(kind, *p):
+    """(lo, hi, log survival, log density, l = (log g)', l') of a merit distribution with
+    bounded upper support hi.  A normalising constant is dropped only from both the survival
+    function and the density (a truncation's), so r = Gbar/g is exact."""
+    if kind == "beta":                    # Beta(a, b), right-truncated at hi (hi = 1: none)
+        a, b, hi = p
+        d = stats.beta(a, b)
+        return (0.0, hi, lambda t: np.log(d.sf(t) - d.sf(hi)), d.logpdf,
+                lambda t: (a - 1) / t - (b - 1) / (1 - t),
+                lambda t: -(a - 1) / t**2 - (b - 1) / (1 - t)**2)
+    if kind == "kumaraswamy":             # g = ab t^(a-1) (1 - t^a)^(b-1) on (0, 1)
+        a, b = p
+        return (0.0, 1.0, lambda t: b * np.log1p(-t**a),
+                lambda t: np.log(a * b) + (a - 1) * np.log(t) + (b - 1) * np.log1p(-t**a),
+                lambda t: (a - 1) / t - (b - 1) * a * t**(a - 1) / (1 - t**a),
+                lambda t: -(a - 1) / t**2 - (b - 1) * a * ((a - 1) * t**(a - 2) * (1 - t**a)
+                                                           + a * t**(2 * a - 2)) / (1 - t**a)**2)
+    if kind == "normal":                  # N(0, 1) right-truncated at hi; grid on (hi - 12, hi)
+        (hi,) = p
+        lh = stats.norm.logcdf(hi)
+        return (hi - 12.0, hi, lambda t: lh + np.log1p(-np.exp(stats.norm.logcdf(t) - lh)),
+                stats.norm.logpdf, lambda t: -t, lambda t: -np.ones_like(t))
+    if kind == "exponential":             # Exp(lam) right-truncated at hi
+        lam, hi = p
+        return (0.0, hi, lambda t: np.log(-np.expm1(-lam * (hi - t))) - lam * t,
+                lambda t: np.log(lam) - lam * t, lambda t: -lam + 0 * t, lambda t: 0 * t)
+    if kind == "pareto":                  # Pareto(al) on [1, hi]
+        al, hi = p
+        return (1.0, hi, lambda t: np.log(t**-al - hi**-al), lambda t: np.log(al) - (al + 1) * np.log(t),
+                lambda t: -(al + 1) / t, lambda t: (al + 1) / t**2)
+    if kind == "power":                   # Beta(al, 1) left-truncated at lo
+        al, lo = p
+        return (lo, 1.0, lambda t: np.log1p(-t**al), lambda t: np.log(al) + (al - 1) * np.log(t),
+                lambda t: (al - 1) / t, lambda t: -(al - 1) / t**2)
+    # unbounded upper support, standard location and scale, checked on a wide window (lo, hi)
+    if kind == "normal_full":             # N(0, 1)
+        return (-10.0, 30.0, stats.norm.logsf, stats.norm.logpdf, lambda t: -t,
+                lambda t: -np.ones_like(t))
+    # Logistic and Gumbel: r - 1 ~ e^-t, so their windows stop at 25, where r' is still far
+    # above rounding error
+    if kind == "logistic":                # Logistic(0, 1)
+        return (-25.0, 25.0, lambda t: -np.logaddexp(0, t), lambda t: -t - 2 * np.logaddexp(0, -t),
+                lambda t: -np.tanh(t / 2), lambda t: -0.5 / np.cosh(t / 2)**2)
+    if kind == "gumbel":                  # Gumbel(0, 1): G = exp(-e^-t)
+        return (-4.0, 25.0, lambda t: np.log(-np.expm1(-np.exp(-t))), lambda t: -t - np.exp(-t),
+                lambda t: np.exp(-t) - 1, lambda t: -np.exp(-t))
+    if kind == "gamma":                   # Gamma(k, 1)
+        (k,) = p
+        return (0.0, k + 40 * np.sqrt(k) + 40, lambda t: stats.gamma.logsf(t, k),
+                lambda t: stats.gamma.logpdf(t, k), lambda t: (k - 1) / t - 1,
+                lambda t: -(k - 1) / t**2)
+    if kind == "weibull":                 # Weibull(k, 1): Gbar = exp(-t^k)
+        (k,) = p
+        return (0.0, 300.0**(1 / k), lambda t: -t**k,
+                lambda t: np.log(k) + (k - 1) * np.log(t) - t**k,
+                lambda t: (k - 1) / t - k * t**(k - 1),
+                lambda t: -(k - 1) / t**2 - k * (k - 1) * t**(k - 2))
+    if kind == "gompertz":                # Gompertz(b, c): Gbar = exp(-(b/c)(e^(ct) - 1))
+        b, c = p
+        lsf = lambda t: -(b / c) * np.expm1(c * t)
+        return (0.0, np.log1p(300 * c / b) / c, lsf, lambda t: np.log(b) + c * t + lsf(t),
+                lambda t: c - b * np.exp(c * t), lambda t: -b * c * np.exp(c * t))
+    raise ValueError(kind)
+
+
+def mills_shape(family, n=4000):
+    """On a grid dense near both ends: (max r', min and max of r'', min and max of Psi', max of
+    (log g)''), r'' and Psi' relative to the size of their terms (Psi only means something
+    when hi is the upper end of the support).  With l = (log g)', r' = -1 - r l and
+    r'' = l (1 + r l) - r l'; Psi = -(hi - theta) l, so Psi' = l - (hi - theta) l'."""
+    lo, hi, logsf, logpdf, l, dl = family
+    t = lo + (hi - lo) * (1 - np.cos(np.linspace(0, np.pi, n + 2)[1:-1])) / 2
+    r, L, dL = np.exp(logsf(t) - logpdf(t)), l(t), dl(t)
+    r2 = (L * (1 + r * L) - r * dL) / (1 + np.abs(L * (1 + r * L)) + np.abs(r * dL))
+    psi1 = (L - (hi - t) * dL) / (1 + np.abs(L) + np.abs((hi - t) * dL))
+    return np.max(-1 - r * L), r2.min(), r2.max(), psi1.min(), psi1.max(), dL.max()
+
+
+def mills_curvature(r2_lo, r2_hi, tol=1e-9):
+    return ("linear" if max(-r2_lo, r2_hi) < tol else "convex" if r2_lo > -tol
+            else "concave" if r2_hi < tol else None)
+
+
+def psi_classify(family, tol=1e-9):
+    """(Mills ratio strictly decreasing, its curvature, the monotonicity of Psi): curvature
+    convex / linear / concave / None, Psi strictly increasing / constant / strictly decreasing
+    / None, on the grid of mills_shape."""
+    r1, r2_lo, r2_hi, p_lo, p_hi, _ = mills_shape(family)
+    curve = mills_curvature(r2_lo, r2_hi, tol)
+    psi = ("constant" if max(-p_lo, p_hi) < tol else "increasing" if p_lo > 0
+           else "decreasing" if p_hi < 0 else None)
+    return r1 < 0, curve, psi
+
+
+# (distribution, parameters, Mills-ratio curvature, Psi, grid of families): psi_classify must
+# give exactly this curvature and Psi, and a strictly decreasing Mills ratio, on every family.
+PSI_ROWS = [
+    (r"Beta$(\alpha,\beta)$", r"$\alpha>1,\ \beta>0$", "convex", "increasing",
+     [("beta", a, b, 1.0) for a in (1.05, 1.5, 2, 5, 25) for b in (0.05, 0.5, 0.95, 1, 2, 25)]),
+    (r"Kumaraswamy$(a,b)$", r"$a>1,\ b>0$", "convex", "increasing",
+     [("kumaraswamy", a, b) for a in (1.05, 1.5, 2, 5, 25) for b in (0.05, 0.5, 0.95, 1, 2, 25)]),
+    (r"Beta$(1,\beta)$, RT at $\bar\theta<1$", r"$0<\beta<1$", "convex", "increasing",
+     [("beta", 1, b, h) for b in (0.05, 0.5, 0.95) for h in (0.1, 0.5, 0.99)]),
+    (r"Normal$(\mu,s^2)$, RT at $\bar\theta$", r"$\bar\theta\leq\mu$", "convex", "increasing",
+     [("normal", h) for h in (-3, -1, -0.3, 0)]),
+    (r"Beta$(1,\beta)$ (GPD, $\xi=-1/\beta$)", r"$\beta>0$", "linear", "constant",
+     [("beta", 1, b, 1.0) for b in (0.05, 0.5, 1, 2, 25)]),
+    (r"Beta$(1,\beta)$, RT at $\bar\theta<1$", r"$\beta>1$", "concave", "decreasing",
+     [("beta", 1, b, h) for b in (1.05, 2, 25) for h in (0.1, 0.5, 0.99)]),
+    (r"Exponential$(\lambda)$, RT at $\bar\theta$", r"$\lambda>0$", "concave", "decreasing",
+     [("exponential", lam, h) for lam in (0.1, 1, 5) for h in (0.5, 1, 5)]),
+    (r"Pareto$(\alpha)$ on $[1,\bar\theta]$", r"$\alpha>0,\ \bar\theta<(1+\alpha)^{1/\alpha}$",
+     "concave", "decreasing",
+     [("pareto", al, 1 + f * ((1 + al)**(1 / al) - 1)) for al in (0.2, 1, 5)
+      for f in (0.1, 0.5, 0.999)]),
+    (r"Beta$(\alpha,1)$, LT at $\underline\theta$",
+     r"$\alpha<1,\ \underline\theta\geq(1-\alpha)^{1/\alpha}$", "concave", "decreasing",
+     [("power", al, (1 - al)**(1 / al) + f * (1 - (1 - al)**(1 / al)))
+      for al in (0.1, 0.5, 0.95) for f in (0, 0.3, 0.8)]),
+]
+# just outside the stated parameters, the row's classification fails (the conditions bind)
+PSI_BOUNDS = [(("pareto", 1, 2.05), "concave", "decreasing"),
+              (("power", 0.5, 0.2), "concave", "decreasing"),
+              (("normal", 0.3), "convex", "increasing")]
+
+
+def table_dists_psi_slide(fname="dists_psi_slide.tex"):
+    for name, _, curve, psi, grid in PSI_ROWS:
+        for fam in grid:
+            got = psi_classify(psi_family(*fam))
+            assert got == (True, curve, psi), (name, fam, got)
+    for fam, curve, psi in PSI_BOUNDS:
+        assert psi_classify(psi_family(*fam)) != (True, curve, psi), fam
+    lines = [r"\begin{tabular}{@{}llll@{}}", r"\toprule",
+             r"Distribution & Parameters & Mills ratio curvature & $\Psi$ monotonicity \\",
+             r"\midrule"]
+    lines += [rf"{name} & {par} & {curve} & {psi} \\" for name, par, curve, psi, _ in PSI_ROWS]
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    n = sum(len(g) for *_, g in PSI_ROWS)
+    write(fname,
+          "% Parametric merit distributions with bounded upper support and a strictly decreasing\n"
+          "% Mills ratio r = Gbar/g: the curvature of r and the monotonicity of\n"
+          "% Psi(theta) = -(theta_bar - theta) (log g)'(theta) (Appendix, Relaxing Log-Concavity).\n"
+          "% Increasing and decreasing are strict.  RT = right-truncated, LT = left-truncated.\n"
+          "% GPD: generalized Pareto.  Every row checked on a parameter grid\n"
+          f"% ({n} distributions, 4000 points each), and {len(PSI_BOUNDS)} cases just outside the\n"
+          "% stated parameters checked to fail.\n"
+          "% GENERATED BY generate_figures.py - edit that file, not this one. Only the tabular\n"
+          "% (booktabs).\n" + "\n".join(lines))
+
+
+# Unbounded upper support: Psi is not defined, so the results assume a log-concave density.
+# A strictly decreasing Mills ratio r > 0 cannot be linear or concave there (it would reach 0).
+# (distribution, parameters, Mills-ratio curvature, log-concave density, grid of families);
+# location and scale change neither, so the location-scale families are checked at (0, 1).
+TAIL_ROWS = [
+    (r"Normal$(\mu,s^2)$", r"$\mu\in\mathbb{R},\ s>0$", "convex", "yes", [("normal_full",)]),
+    (r"Logistic$(\mu,s)$", r"$\mu\in\mathbb{R},\ s>0$", "convex", "yes", [("logistic",)]),
+    (r"Gumbel$(\mu,\beta)$", r"$\mu\in\mathbb{R},\ \beta>0$", "convex", "yes", [("gumbel",)]),
+    (r"Gamma$(k,\vartheta)$", r"$k>1,\ \vartheta>0$", "convex", "yes",
+     [("gamma", k) for k in (1.05, 1.5, 2, 5, 25)]),
+    (r"Weibull$(k,\lambda)$", r"$k>1,\ \lambda>0$", "convex", "yes",
+     [("weibull", k) for k in (1.05, 1.5, 2, 5, 25)]),
+    (r"Gompertz$(b,c)$", r"$b>0,\ c>0$", "convex", "yes",
+     [("gompertz", b, c) for b in (0.1, 1, 10) for c in (0.1, 1, 10)]),
+]
+# with shape below 1 the Mills ratio is no longer strictly decreasing
+TAIL_BOUNDS = [("gamma", 0.95), ("weibull", 0.95)]
+
+
+def tail_classify(family):
+    """(Mills ratio strictly decreasing, its curvature, log-concave density)."""
+    r1, r2_lo, r2_hi, _, _, dl_hi = mills_shape(family)
+    return r1 < 0, mills_curvature(r2_lo, r2_hi), "yes" if dl_hi <= 0 else "no"
+
+
+def table_dists_unbounded_slide(fname="dists_unbounded_slide.tex"):
+    for name, _, curve, lc, grid in TAIL_ROWS:
+        for fam in grid:
+            got = tail_classify(psi_family(*fam))
+            assert got == (True, curve, lc), (name, fam, got)
+    for fam in TAIL_BOUNDS:
+        assert not tail_classify(psi_family(*fam))[0], fam
+    lines = [r"\begin{tabular}{@{}llll@{}}", r"\toprule",
+             r"Distribution & Parameters & Mills ratio curvature & Log-concave density \\",
+             r"\midrule"]
+    lines += [rf"{name} & {par} & {curve} & {lc} \\" for name, par, curve, lc, _ in TAIL_ROWS]
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    n = sum(len(g) for *_, g in TAIL_ROWS)
+    write(fname,
+          "% Parametric merit distributions with unbounded upper support and a strictly decreasing\n"
+          "% Mills ratio r = Gbar/g: the curvature of r and log-concavity of the density.\n"
+          f"% Every row checked on a parameter grid ({n} distributions, 4000 points each, on a wide\n"
+          f"% window), and {len(TAIL_BOUNDS)} cases with shape below 1 checked to fail.\n"
+          "% GENERATED BY generate_figures.py - edit that file, not this one. Only the tabular\n"
+          "% (booktabs).\n" + "\n".join(lines))
+
+
+# --------------------------------------------------------------------------
+# Slides - Theorem 1 (Mills ratio curvature) as one QQ plot
+# --------------------------------------------------------------------------
+def figure_qq_mills_slide(fname="qq_mills_slide.tex", kappa=4.0, th=(0.05, 0.45)):
+    """The QQ plot Q(theta) = U_2^{-1}(U_1(theta)), U_i ~ theta | theta > th_i (the slide's
+    notation), for merit on [0, 1] with density proportional to exp(-k theta): a convex Mills
+    ratio at k = -kappa (blue), a linear one at k = 0 (the uniform, dashed) and a concave one at
+    k = +kappa (grey, the colour of the slides' \\concave).  The distributions and truncation
+    points of panel (a) of qq_orders, whose residual-life curves are these shifted by (th_1, th_2).
+    All three run from (th_1, th_2) to (1, 1); the linear one is the chord between them.
+    """
+    t1, t2 = th
+    theta = np.linspace(t1, 1.0, 121)
+    m = np.linspace(0.02, 0.98, 400)
+
+    def sf(k, x):
+        """Survival function, up to the constant that also scales the density exp(-k x)."""
+        return 1.0 - x if k == 0 else (np.exp(-k * x) - np.exp(-k)) / k
+
+    def sf_inv(k, s):
+        return 1.0 - s if k == 0 else -np.log(k * s + np.exp(-k)) / k
+
+    chord = t2 + (theta - t1) * (1 - t2) / (1 - t1)
+    curves, meta = {}, []
+    for k, shape in ((-kappa, "convex"), (0.0, "linear"), (kappa, "concave")):
+        r = sf(k, m) / np.exp(-k * m)                     # Mills ratio Gbar/g
+        d2 = np.diff(r, 2)
+        assert np.all(np.diff(r) < 0), f"k = {k:g}: Mills ratio not strictly decreasing"
+        assert {"convex": np.all(d2 > 0), "linear": np.all(np.abs(d2) < 1e-12),
+                "concave": np.all(d2 < 0)}[shape], f"k = {k:g}: Mills ratio not {shape}"
+        q = sf_inv(k, sf(k, theta) * sf(k, t2) / sf(k, t1))
+        assert abs(q[0] - t2) < 1e-12 and abs(q[-1] - 1) < 1e-12, f"k = {k:g}: QQ plot ends"
+        q[0], q[-1] = t2, 1.0                             # exact ends, free of rounding
+        dsl = np.diff(np.diff(q) / np.diff(theta))
+        gap = (q - chord)[1:-1]
+        assert {"convex": np.all(dsl > 0) and np.all(gap < 0),
+                "linear": np.all(np.abs(dsl) < 1e-9) and np.all(np.abs(gap) < 1e-12),
+                "concave": np.all(dsl < 0) and np.all(gap > 0)}[shape], \
+            f"Theorem 1: the QQ plot at k = {k:g} is not {shape}"
+        curves[shape] = q
+        meta.append((shape, k, (q[1] - q[0]) / (theta[1] - theta[0]),
+                     (q[-1] - q[-2]) / (theta[-1] - theta[-2])))
+
+    xlo, ylo = t1 - 0.06, t2 - 0.04
+    body = rf"""\begin{{tikzpicture}}
+\begin{{axis}}[
+    scale only axis, width=4.6cm, height=4.0cm, clip=false,
+    xmin={xlo:.4f}, xmax=1.0600, ymin={ylo:.4f}, ymax=1.0400,
+    axis lines=left, axis line style={{black!75,-Stealth}},
+    tick style={{black!65}}, tick align=outside, ticklabel style={{font=\small}},
+    xtick={{{t1:g},1}}, xticklabels={{$\hat{{\theta}}_1$,$\bar{{\theta}}$}},
+    ytick={{{t2:g},1}}, yticklabels={{$\hat{{\theta}}_2$,$\bar{{\theta}}$}}
+]
+  \node[anchor=west,inner sep=0pt,xshift=6pt] at (rel axis cs:1,0) {{$\theta$}};
+  \node[anchor=south west,inner sep=0pt,xshift=4pt] at (rel axis cs:0,1) {{$Q(\theta)$}};
+  \draw[black!30,dashed] (axis cs:{t1:g},{ylo:.4f}) |- (axis cs:{xlo:.4f},{t2:g});
+  \draw[black!30,dashed] (axis cs:1,{ylo:.4f}) |- (axis cs:{xlo:.4f},1);
+  \addplot[gray!60,very thick,smooth] coordinates {{{coords(theta, curves["concave"])}}}
+    node[pos=0.22,sloped,above,font=\small] {{concave}};
+  \addplot[black!70,dashed,thick] coordinates {{({t1:g},{t2:g}) (1,1)}}
+    node[pos=0.5,sloped,above,font=\small,fill=white,inner sep=1pt] {{linear}};
+  \addplot[blue,very thick,smooth] coordinates {{{coords(theta, curves["convex"])}}}
+    node[pos=0.78,sloped,below,font=\small] {{convex}};
+  \addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {{({t1:g},{t2:g}) (1,1)}};
+\end{{axis}}
+\end{{tikzpicture}}
+"""
+    write(fname,
+          "% Slides - Theorem 1 (Mills ratio curvature): the QQ plot Q(theta) = U_2^{-1}(U_1(theta)),\n"
+          "% U_i ~ theta | theta > theta-hat_i, for merit on [0, 1] with density prop. to exp(-k theta).\n"
+          f"% theta-hat_1 = {t1:g}, theta-hat_2 = {t2:g}; every curve and its shape checked.\n"
+          + "".join(f"% {s}: k = {k:+g}, slope {a:.3f} at theta-hat_1 and {b:.3f} at the top\n"
+                    for s, k, a, b in meta)
+          + "% GENERATED BY generate_figures.py - edit that file, not this one. Only the picture.\n"
+          + body)
+
+
 # name -> (what it is, a thunk that writes it).  Add a figure by adding a line.
 TARGETS = {
     "partial_eq": (
@@ -4292,6 +4784,15 @@ TARGETS = {
         "Miscellaneous - three diagrams at the second equilibrium",
         lambda: figure_misc_triptych(MISC, MISC.delta_equilibria(), 1,
                                      "misc_eq2.tex")),
+    "dists_psi_slide": (
+        "Slides - parametric distributions with the Psi property, by Mills-ratio curvature (table)",
+        table_dists_psi_slide),
+    "dists_unbounded_slide": (
+        "Slides - parametric distributions with unbounded upper support: Mills ratio, log-concavity (table)",
+        table_dists_unbounded_slide),
+    "qq_mills_slide": (
+        "Slides - Theorem 1 as one QQ plot: convex, linear and (grey) concave Mills ratio",
+        figure_qq_mills_slide),
 }
 
 

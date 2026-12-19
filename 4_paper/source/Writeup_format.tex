@@ -137,6 +137,12 @@
 \let\origbibliographystyle\bibliographystyle
 \renewcommand{\bibliographystyle}[1]{\origbibliographystyle{ecta}}
 
+% Figure cache for local builds (see 4_paper/latexmkrc); without it, e.g. on Overleaf, nothing changes
+\ifdefined\figurecache
+  \usepackage[extract=tex, no memo dir]{memoize}
+  \mmzset{context={\figurecache, \pdfmdfivesum file {\CurrentFilePath/\CurrentFile}}}
+\fi
+
 \begin{document}
 \input{Writeup}
 \end{document}

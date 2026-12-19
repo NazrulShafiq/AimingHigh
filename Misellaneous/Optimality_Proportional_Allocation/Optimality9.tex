@@ -1,0 +1,500 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
+\usepackage{indentfirst,csquotes}
+\usepackage{etoolbox}
+\usepackage{amssymb,amsthm,amsmath}
+\usepackage{xcolor,paralist,hyperref,titlesec,fancyhdr,etoolbox}
+% define a dark green used across figures
+\definecolor{darkgreen}{rgb}{0.0,0.45,0.13}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{bbm}
+\usepackage{etoolbox}
+\usepackage{thmtools}
+\usepackage{stmaryrd} % for \bigtimes
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{decorations.markings}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\usepackage{marginnote}
+\usepackage{enumitem}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+
+%%%%%%%%%%%%%%%%%%%%%%% Margins
+\usepackage[a4paper, top = 1cm, bottom = 2cm, left = 2cm, right = 2cm]{geometry}
+
+%%%%%%%%%%%%%%%%%%%%%%% Environments
+\newtheorem{theorem}{Theorem}[]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+%%%%%%%%%%%%%%%%%%%%%%% Footnotes
+\hypersetup{colorlinks=true, linkcolor=blue, filecolor=black, urlcolor=black }
+
+%%%%%%%%%%%%%%%%%%%%%%% Line-Spacing + Spacing Between Paragraphs
+\linespread{1.0}
+\setlength{\parskip}{0.5em}
+\newcommand{\Hquad}{\hspace{0.5em}}
+
+%%%%%%%%%%%%%%%%%%%%%%% Equation Spacing
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+%%%%%%%%%%%%%%%%%%%%%%% Sections
+\makeatletter
+\providecommand{\@secnumpunct}{\quad} % Section title formatting
+\renewcommand{\l@section}{\@tocline{1}{0pt}{1.5em}{2.3em}{}} % Table of Content Formatting
+\renewcommand{\@secnumfont}{\bfseries} % Force amsart to display section numbers
+\makeatother
+\titleformat{\section}
+  [block]
+  {\normalfont\Large\bfseries}
+  {\thesection}
+  {1em}
+  {}
+\titleformat{\subsection}
+  [block]
+  {\normalfont\large\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+%%%%%%%%%%%%%%%%%%%%%%% Page Number Formatting
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}  % Page number at bottom center
+\fancyfoot[R]{\footnotesize Nazrul Shafiq bin Shahril Effendi \; \today}
+\renewcommand{\headrulewidth}{0pt}  % Remove header rule line
+\setlength{\footskip}{13.0pt}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \fancyfoot[R]{\footnotesize Nazrul Shafiq bin Shahril Effendi \; \today}
+    \renewcommand{\headrulewidth}{0pt}%
+}
+
+\begin{document}
+\tableofcontents
+\newpage
+
+
+\section{Basic Setup}
+
+
+\begin{assumption}\label{assumption2}
+Henceforth, let $f_i, i=1,2$ denote a density with connected support $(-\infty,\bar{\varepsilon}_i)$ that is log-concave on this connected support. Let $c/v\in(0,1)$ be the common cost benefit ratio faced by applicants in both fields. Suppose that both fields have the same evaluation noise $\sigma_1=\sigma_2$ and signal distribution $f_1=f_2$. Let $N_1,N_2$ denote the size of field 1 and 2 respectively and suppose that $N_L \leq N_i \leq N_H$ for $i=1,2$. 
+\end{assumption}
+
+\subsubsection{ERC Budget Allocation Rules}: An evaluator has a budget of $B$ grants and must allocate this budget across two scientific fields $i=1,2$. Specifically, the evaluator can commit to a budget allocation rule $\mathcal{B}=(\mathcal{B}_1,\mathcal{B}_2):[0,N_H]^2\backslash\{(0,0)\} \rightarrow [0,B]^2$ with $\mathcal{B}_1 + \mathcal{B}_2 = B$ that automatically allocates a budget to each field based on the observed number of applicants $(x_1,x_2)$ in each field. Denote $\Sigma$ the collection of all such allocation rules. A special class of budget allocation rules are the subproportional allocation rules, defined below.
+
+\begin{definition}[Subproportional Budget Allocation Rule]\label{}
+A budget allocation rule $\mathcal{B}=(\mathcal{B}_1,\mathcal{B}_2):[0,N_H]^2\backslash\{(0,0)\} \rightarrow [0,B]^2$ with $\mathcal{B}_1 + \mathcal{B}_2 = B$ is said to be subproportional iff the following are satisfied:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item The map $(x_1,x_2)\mapsto \mathcal{B}(x_1,x_2)$ is continuous on $[0,N_H]^2\backslash \{(0,0)\}$. 
+   \item Budget per applicant in field $i$ is strictly decreasing in the number of applicants to field $i$:
+   \begin{align*}
+        \dfrac{\partial }{\partial x_i}\left(\dfrac{\mathcal{B}_i(x_1,x_2)}{x_i}\right) < 0\quad \forall (x_1,x_2)\in(0,1)^2, i=1,2
+   \end{align*} 
+   \item Budget per applicant in field $i$ is non-increasing in the number of applicants to the other field $-i$:
+   \begin{align*}
+        \dfrac{\partial}{\partial x_{-i}}\left(\dfrac{\mathcal{B}_i(x_1,x_2)}{x_i}\right) \leq 0 \quad \forall (x_1,x_2)\in(0,1)^2, i=1,2
+   \end{align*}
+   \item Own field effects dominate cross-field effects:
+   \begin{align*}
+        \dfrac{\partial }{\partial x_1}\left(\dfrac{\mathcal{B}_1(x_1,x_2)}{x_1}\right)\dfrac{\partial }{\partial x_2}\left(\dfrac{\mathcal{B}_2(x_1,x_2)}{x_2}\right) - \dfrac{\partial }{\partial x_1}\left(\dfrac{\mathcal{B}_2(x_1,x_2)}{x_2}\right)\dfrac{\partial }{\partial x_2}\left(\dfrac{\mathcal{B}_1(x_1,x_2)}{x_1}\right) \geq 0 \quad \forall (x_1,x_2)\in(0,1)^2
+   \end{align*}
+\end{enumerate}
+Denote the collection of all subproportional budget allocation rules by $\Sigma^{SPA}\subseteq \Sigma$. 
+\end{definition}
+
+\begin{example} Some examples of SPA rules:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+    \item (Fixed Share Rule): For some $\lambda \in [0,1]$, define:
+    \begin{align*}
+        \mathcal{B}_1(x_1,x_2) = \lambda B\quad \mathcal{B}_1(x_1,x_2) = (1-\lambda)B
+    \end{align*}
+   \item (Shifted Quasi-Proportional Allocation): For $\rho\in [0,1]$ and $\delta\geq 0$, define:
+   \begin{align*}
+        \mathcal{B}_i(x_1,x_2) = \dfrac{(x_i + \delta)^{\rho}}{(x_1+\delta)^{\rho} + (x_2+\delta)^{\rho}}B \quad i=1,2
+   \end{align*}
+   For $\delta=0$, we obtain the class of quasiproportional allocation rules. For $\delta=0, \rho=1$ we obtain the proportional allocation rule. Henceforth, we refer to $\delta$ as the shift parameter, and $\rho$ as the tilt parameter. 
+   \item (Proportional Allocation with Floor): For $\lambda\in[0,1]$, define:
+   \begin{align*}
+    \mathcal{B}_i(x_1,x_2) = B\left[\dfrac{1-\lambda}{2} + \lambda \dfrac{x_i}{x_1+x_2}\right] \quad i=1,2
+   \end{align*}
+   \item (Linear Rule): For $\eta \in [0, B/4]$, define the linear allocation rule by:
+   \begin{align*}
+        \mathcal{B}_1(x_1,x_2) = \dfrac{B}{2} + \eta(x_1 - x_2) \quad \mathcal{B}_1(x_1,x_2) = \dfrac{B}{2} + \eta(x_2 - x_1)
+   \end{align*}
+   Whenever $\eta \leq B/4$, this allocation rule is subproportional. Henceforth, we refer to $\eta$ as the slope parameter. 
+\end{enumerate}
+\end{example}
+
+\subsubsection{Distribution of Applicant Merit and Equilibria}: Both fields are assumed to have a common merit distribution $G$ that is assumed to admit a continuous lebesgue density $g$ with connected support $(\underline{\theta},\bar{\theta})$, and that has strictly increasing hazard rate on this support. Denote $\Delta$ the collection of all such distributions satisfying the above assumptions. After the evaluator has committed to a budget allocation rule $\mathcal{B}\in \Sigma^{SPA}$ and for a given common merit distribution $G\in \Delta$, an equilibrium application rate profile is any $(a_1,a_2)\in[0,1]^2$ that equalizes total awards with allocated budget:
+\begin{align}\label{eq:equilibrium}
+    N_i\cdot A_i(a_1|G) = \mathcal{B}_1(N_1a_1,N_2a_2) \quad N_i\cdot A_i(a_2|G) = \mathcal{B}_2(N_1a_1,N_2a_2)
+\end{align}
+Where $N_i \cdot A_i(a|G)$ refers to the number of grants awarded to a field with an application rate of $a$ and type distribution $G\in \Delta$:
+\begin{align}\label{}
+    A(a|G) := \int_{G^{-1}(1-a)}^{\infty}\bar{F}\left(F^{-1}(1-c/v) - \dfrac{\theta-G^{-1}(1-a)}{\sigma}\right) \,dG(\theta)
+\end{align}
+There may exist merit distributions and subproportional rules such that there exists no equilibrium solution to \eqref{eq:equilibrium}. To rule out such cases, we consider the following assumption:
+\begin{assumption}\label{assumption3} The total budget is sufficiently small such that, under any subproportional rule, it would \textbf{not} be possible to induce a 100\% equilibrium application rate in a field. Formally, we impose the condition that:
+\begin{align*}
+    \dfrac{B}{N_L} < \dfrac{c}{v}
+\end{align*}
+\end{assumption}
+\noindent Under this condition, an equilibrium always exists and the application rate in both fields is always less than 1. Formally, we have:
+\begin{proposition}\label{prop:existence_equilibrium}
+Suppose that assumptions \ref{assumption2} and \ref{assumption3} hold. Then for all $G\in \Delta, \mathcal{B}\in \Sigma^{SPA}$, there exists an equilibrium solution $(a_1,a_2)\in [0,1]^2$ to \eqref{eq:equilibrium}. Moreover, we have that every equilibrium satisfies $0<\max\{a_1,a_2\}<1$. 
+\end{proposition}
+\noindent However, we may have multiplicity of equilibria. Fortunately, Adda and Ottaviani (2024) show that there is at most one interior equilibrium. 
+\begin{proposition}[Adda \& Ottaviani (2024)]\label{prop:adda_ottaviani}
+Suppose that assumption \ref{assumption3} holds. Fix some $\mathcal{B}\in \Sigma^{SPA}$ and $G\in \Delta$. If $(a_1,a_2),(a_1',a_2')\in (0,1)^2$ both satisfy \eqref{eq:equilibrium}, then we necessarily have that $a_i = a_i'$ for $i=1,2$. Moreover, it is globally stable within $(0,1)^2$\footnote{i.e., starting from any applicant rate profile in $(0,1)^2$, we have convergence to this unique interior profile (if it exists).}. 
+\end{proposition}
+\noindent Fix arbitrary $G\in \Delta$ and $\mathcal{B}\in \Sigma^{SPA}$. Thus there exists at least one equilibrium applicant profile $(a_1,a_2)$ with $0<\max\{a_1,a_2\}<1$. We adopt the following convention for equilibrium selection:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item If there exists an interior applicant profile $(a_1,a_2)\in(0,1)^2$, select this profile as the equilibrium.  
+   \item If no interior applicant profile exists, then either $(0,a_2)$ for $a_2>0$ or $(a_1,0)$ for $a_1>0$ is an equilibrium profile (or both). In this case, we select an arbitrary equilibrium.
+\end{enumerate}
+Let $\mathcal{A}(G,N_1,N_2,\mathcal{B})$ be the collection of equilibrium applicant profiles and let $(a_i^*(G,N_1,N_2, \mathcal{B}))_{i=1,2}\in \mathcal{A}(G,N_1,N_2,\mathcal{B})$ be the selected equilibrium applicant profile according to the rule above. 
+
+\subsubsection{Payoffs (Maxmin Payoff)}: If the evaluator chooses budget allocation rule $\mathcal{B}\in \Sigma^{SPA}$ and given type distributions $G\in \Delta$, the evaluator's payoff function is given by:
+\begin{align*}
+    V(\mathcal{B}, N_1,N_2,G) = \sum_{i=1,2}\left[\int_{t_i^*}^{\infty}N_i\cdot G(\theta)\cdot\bar{F}\left(F^{-1}(1-c/v) - \dfrac{\theta-t_i^*}{\sigma}\right) \,dG(\theta) + \lambda_1 vN_iA(t_i^*|G) - \lambda_2cN_it_i^* \right]
+\end{align*}
+Where $t_i^*= G^{-1}(1-a_i^*(N_1,N_2,G,\mathcal{B}))$ and $\lambda_1,\lambda_2\geq 0$. If the evaluator only cares about the (percentile normalized) quality of accepted applicants, then $\lambda_1=\lambda_2=0$. If $\lambda_1>0$, then the evaluator also cares about the benefit of accepted applicants. If $\lambda_2>0$, the evaluator wants to prevent deadweight loss from application costs. The evaluator knows that the distribution of applicant merit are elements of $\Delta$, but does not know the exact distributions of applicant merit within each field. The evaluator thus judges a subproportional rule according to its worst case payoff:
+\begin{align*}
+    V^*(\mathcal{B},N_1,N_2) = \inf_{G\in \Delta}V(N_1,N_2,G,\mathcal{B})
+\end{align*}
+However, suppose further that the evaluator knows that one field has a large field size $N_H$ and another field has a low field size $N_L<N_H$, but does not know exactly which field is which. Assume that the evaluator wants to choose a subproportional rule that minimizes his worst case regret. Denote $\bar{V}(\mathcal{B})$ the worst case regret associated with subproportional rule $\mathcal{B}$:
+\begin{align*}
+    \bar{V}(\mathcal{B}) := \max_{(N_1,N_2)\in K} \left[\sup_{\mathcal{B}'\in \Sigma^{SPA}}V^*(\mathcal{B}',N_1, N_2) - V^*(\mathcal{B},N_1, N_2)  \right]
+\end{align*}
+With $K = \{(N_L,N_H), (N_H, N_L)\}$. The evaluator's problem amounts to choosing a subproportional rule that minimizes $\bar{V}(\mathcal{B})$. 
+
+\subsubsection{Optimality of Proportional Allocation}: Our first result is that the proportional allocation rule minimizes maximum regret with respect to uncertainty over field size. In particular, the maximum regret associated with proportional allocation is exactly zero:
+
+\begin{proposition}[Proportional Allocation minimizes maximum regret]\label{}
+Suppose that assumptions \ref{assumption2} and \ref{assumption3} hold. Then we have that the maximum regret associated with the use of proportional allocation is exactly zero:
+\begin{align*}
+    \max_{(N_1,N_2)\in K}\left[\sup_{\mathcal{B}'\in \Sigma^{SPA}}V^*(\mathcal{B}',N_1, N_2) - V^*(\mathcal{B}^{prop},N_1, N_2)  \right] = 0
+\end{align*}
+It therefore follows that proportional allocation minimizes maximum regret. 
+\end{proposition}
+
+\noindent It is possible to find a fixed share rule that is maxmin optimal with respect to uncertainty about the common merit distribution. However, unlike proportional allocation, such optimal fixed share rules are always a function of the field sizes $N_1,N_2$. It therefore follows that every fixed share rules has positive maximum regret w.r.t. uncertainty about field sizes:
+
+\begin{proposition}\label{prop:suboptimality_fixedshare}
+Suppose that assumptions \ref{assumption2} and \ref{assumption3} hold. Let $\lambda\in [0,1]$ be arbitrary and define $\mathcal{B}^{\lambda}$ as the fixed share rule allocating fraction $\lambda$ of the total budget to field 1. Then we have that:
+\begin{align*}
+    \max_{(N_1,N_2)\in K}\left[\sup_{\mathcal{B}'\in \Sigma^{SPA}}V^*(\mathcal{B}',N_1, N_2) - V^*(\mathcal{B}^{\lambda},N_1, N_2)  \right] > 0 
+\end{align*}
+\end{proposition}
+
+\subsection{Extensions}
+
+\subsubsection{Extension \#1: Non SPA Rules}: Proportional allocation remains optimal even if we expand the constraint set to include non-SPA rules (but we still maintain the assumption that the rule must be continuous on $[0,N_H]^2\backslash \{0,0\}$, to ensure the existence of equilibria). Note that non-SPA rules may admit multiple interior equilibria (some of which may be unstable). Regardless, PA remains optimal in this case. In particular, we have that:
+
+\begin{proposition}\label{}
+Suppose that assumptions \ref{assumption2} and \ref{assumption3} hold. Then we have that the maximum regret associated with the use of proportional allocation is exactly zero:
+\begin{align*}
+    \max_{(N_1,N_2)\in K}\left[\sup_{\mathcal{B}'\in \Sigma}V^*(\mathcal{B}',N_1, N_2) - V^*(\mathcal{B}^{prop},N_1, N_2)  \right] = 0
+\end{align*}
+\end{proposition}
+
+\subsubsection{Extension \#2: Merit Distributions without IHR}: Suppose that the ambiguity set over merit distributions also includes distributions without IHR. In this case, SPA rules may admit multiple interior equilibria. Suppose we impose the assumption that, if multiple interior equilibria exist, we select the one that is best for the evaluator. Then PA remains optimal even with the expanded ambiguity set, both for the case where the constraint set is limited to SPA rules or for the case where it also includes non SPA rules.
+
+\noindent Formally, denote $\bar{\Delta}$ the collection of distributions that admit a continuous lebesgue density with connected support, but do not necessarily admit an increasing hazard rate. Thus, $\Delta\subseteq \bar{\Delta}$. We adopt the following assumption:
+
+\begin{assumption}\label{assumption4} Suppose assumption \ref{assumption2} and \ref{assumption3} hold. Fix arbitrary $G\in \bar{\Delta}$ and $\mathcal{B}\in \Sigma$. Then there exists at least one equilibrium applicant rate profile $(a_1,a_2)$ with $0<\max\{a_1,a_2\}<1$. We adopt the following convention for equilibrium selection:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item If there exists interior equilibrium applicant rate profiles, select the profile that is best for the evaluator. 
+   \item If no interior applicant profile exists, then either $(0,a_2)$ for $a_2>0$ or $(a_1,0)$ for $a_1>0$ is an equilibrium profile (or both). In this case, we select an arbitrary equilibrium. 
+\end{enumerate}
+\end{assumption}
+
+\noindent For a $\mathcal{B}\in \Sigma$, the evaluator judges an allocation rule according to its worst case payoff among all merit distributions in $\bar{\Delta}$:
+\begin{align*}
+    \bar{V}^*(\mathcal{B},N_1,N_2) := \inf_{G\in \bar{\Delta}} V(N_1,N_2,G,\mathcal{B})
+\end{align*}
+Our first result is that PA remains optimal if the choice set is still restricted to SPA rules:
+\begin{proposition}\label{}
+Suppose that assumptions \ref{assumption2}, \ref{assumption3}, and \ref{assumption4} hold. Then we have that the maximum regret associated with the use of proportional allocation is exactly zero:
+\begin{align*}
+    \max_{(N_1,N_2)\in K}\left[\sup_{\mathcal{B}'\in \Sigma^{SPA}}\bar{V}^*(\mathcal{B}',N_1, N_2) - \bar{V}^*(\mathcal{B}^{prop},N_1, N_2)  \right] = 0
+\end{align*}
+\end{proposition}
+\noindent Our second result is that PA remains optimal if we expand the choice set to non-SPA rules:
+\begin{proposition}\label{}
+Suppose that assumptions \ref{assumption2}, \ref{assumption3}, and \ref{assumption4} hold. Then we have that the maximum regret associated with the use of proportional allocation is exactly zero:
+\begin{align*}
+    \max_{(N_1,N_2)\in K}\left[\sup_{\mathcal{B}'\in \Sigma}\bar{V}^*(\mathcal{B}',N_1, N_2) - \bar{V}^*(\mathcal{B}^{prop},N_1, N_2)  \right] = 0
+\end{align*}
+\end{proposition}
+
+\subsubsection{Extension \#3: More than 2 fields}: All results extend naturally to the case of more than 2 fields. Let $I$ be a finite set that indexes the fields. In this case, the definition of a SPA rule is given in the appendix of Ottaviani \& Adda (2024). Proportional Allocation now takes the form:
+\begin{align*}
+    \mathcal{B}^{prop}_i(x) = \dfrac{x_i}{\sum_{j\in I}x_j}B \quad \forall x\in \mathbb{R}_+^{|I|}\backslash\{0\},\, i\in I
+\end{align*}
+
+
+
+\subsubsection{Extensions}: Potential extensions:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item Different ambiguity set over field sizes. 
+   \item A vertical model. 
+   \item Candidate selection between fields. 
+   \item Proportional allocation is not unique under the current ambiguity set over field size. But could we pick an ambiguity set that does this?
+   \item Different evaluation noise and/or evaluation technology.
+   \item Different cost benefit ratio.
+   \item Additional statistics to condition on apart from just application counts. Here is an idea: Conditioning on the observed distribution of scores (which is observed!). Used to obtain information on the distributions themselves (perhaps helps with heterogenous merit distributions). 
+   \item Different merit distrributions but restricted to some distance metric?
+\end{enumerate}
+
+
+
+\newpage
+\section{Lemmas and Propositions}
+
+
+\begin{proposition}[Upper Bound]\label{prop:upper_bound}
+Suppose that asumption \ref{assumption2} and \ref{assumption3} hold. Then we have that:
+\begin{align*}
+    \forall \mathcal{B}\in \Sigma^{SPA},\quad V^*(\mathcal{B},N_1,N_2) \leq B\left(1 + v[\lambda_1 - \lambda_2]\right) - \dfrac{B^2}{2(c/v)[N_1 + N_2]}
+\end{align*}
+\end{proposition}
+
+\begin{lemma}\label{}
+Suppose that assumption \ref{assumption2} and \ref{assumption3} hold. Fix arbitary $\mathcal{B}\in \Sigma^{SPA}$. Let $G_{\phi}\sim U(0,\phi)$. Let $a_i^{\mathcal{B},\phi} = a_i^*(\mathcal{B},N_1,N_2)$. We have that:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item\label{lemma:limit} The following limit holds:
+   \begin{align*}
+    \lim_{\phi \downarrow 0} N_1a_1^{\mathcal{B},\phi} + N_2a_2^{\mathcal{B},\phi} = \dfrac{B}{c/v}
+   \end{align*}
+   \item\label{lemma:upper_ineq} For all $\varepsilon>0$, there exists $\phi_{\varepsilon}>0$ sufficiently small such that:
+   \begin{align*}
+    V^*(\mathcal{B},N_1,N_2) \leq [N_1a_1^{\mathcal{B},\phi} + N_2a_2^{\mathcal{B},\phi}]\left(\varepsilon + \dfrac{c}{v} - c\lambda_2\right) - \dfrac{c}{2v}\left[N_1(a_1^{\mathcal{B},\phi})^2 + N_2(a_2^{\mathcal{B},\phi})^2\right] + \lambda_1vB \quad \forall \phi\in (0,\phi_{\varepsilon})
+   \end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proposition}\label{prop:PA_optimality}
+Suppose that assumptions \ref{assumption2} and \ref{assumption3} hold. Then we have that:
+\begin{align*}
+    V^*(\mathcal{B}^{prop}, N_1, N_2) = B\left(1 + v[\lambda_1 - \lambda_2]\right) - \dfrac{B^2}{2(c/v)[N_1 + N_2]}
+\end{align*}
+In particular, the maximum regret associated with the use of proportional allocation is exactly zero:
+\begin{align*}
+    \max_{(N_1,N_2)\in K}\left[\sup_{\mathcal{B}'\in \Sigma^{SPA}}V^*(\mathcal{B}',N_1, N_2) - V^*(\mathcal{B}^{prop},N_1, N_2)  \right] = 0
+\end{align*}
+It therefore follows that proportional allocation minimizes maximum regret. 
+\end{proposition}
+
+\begin{remark} It is in general possible to find a fixed share rule that is maxmin optimal with respect to uncertainty about the common merit distribution. However, unlike proportional allocation, such minmax optimal fixed share rules are always a function of the field sizes $N_1,N_2$. It therefore follows that every fixed share rules has positive maximum regret w.r.t. uncertainty about field sizes:
+\end{remark}
+
+\begin{proposition}\label{prop:suboptimality_fixedshare}
+Suppose that assumptions \ref{assumption2} and \ref{assumption3} hold. Let $\lambda\in [0,1]$ be arbitrary and define $\mathcal{B}^{\lambda}$ as the fixed share rule allocating fraction $\lambda$ of the total budget to field 1. Then we have that:
+\begin{align}\label{eq:fixedshare_maxmin}
+    V^*(\mathcal{B}^{\lambda},N_1,N_2) = B\left[1 + v[\lambda_1 - \lambda_2]\right] - \dfrac{B^2}{2(c/v)}\left[\dfrac{\lambda^2}{N_1} + \dfrac{(1-\lambda)^2}{N_2}\right]
+\end{align}
+Thus, we have that:
+\begin{align*}
+    \max_{(N_1,N_2)\in K}\left[\sup_{\mathcal{B}'\in \Sigma^{SPA}}V^*(\mathcal{B}',N_1, N_2) - V^*(\mathcal{B}^{\lambda},N_1, N_2)  \right] > 0 
+\end{align*}
+\end{proposition}
+
+\newpage
+\section{Proofs}
+
+\begin{proof}{[\textbf{Proposition} ~\ref{prop:existence_equilibrium}]} Fix arbitrary $G\in \Sigma^{SPA}$ and $\mathcal{B}\in \Sigma^{SPA}$. We prove existence of an equilibrium solution $(a_1,a_2)\in[0,1)^2$ to \eqref{eq:equilibrium}, where the application rate in both fields is strictly less than 1. Define the map $T:[0,1]^2 \rightarrow \mathbb{R}^2$ by:
+\begin{align*}
+    T_i(a_1,a_2) = N_i\cdot A(a_i|G) - \mathcal{B}_i(N_1a_1,N_2a_2) \quad i=1,2, (a_1,a_2)\in[0,1]^2
+\end{align*}
+Under assumption \ref{assumption2} and the definition of an SPA rule, it follows that $(a_1,a_2)\mapsto T(a_1,a_2)$ is continuous on $[0,1]^2$. Fix $i\in\{1,2\}$ and $a_{-i}\in [0,1]$. We have that:
+\begin{align*}
+    T_i(0, a_{-i}) = -\mathcal{B}_i(0, N_{-i}a_{-i}) \leq 0
+\end{align*}
+Moreover:
+\begin{align*}
+    T_i(1,a_{-i}) = N_i A_i(1|G) - \mathcal{B}_i(1, N_{-i}a_{-i}) \geq \dfrac{N_ic}{v} - B > 0
+\end{align*}
+Where the last inequality follows by assumption \ref{assumption3} and $N_L \leq N_i$ for $i=1,2$. An application of Poincare-Miranda implies the existence of an $(a_1,a_2)\in [0,1]^2$ such that $T_i(a_1,a_2) = 0$ for $i=1,2$. Lastly, suppose by contradiction that $T_i(1,1) = 0$ for $i=1,2$. Then we have that:
+\begin{align*}
+    \dfrac{c}{v} > \dfrac{B}{N_L} \geq \dfrac{B}{N_1+N_2} = A(1|G) \geq \dfrac{c}{v}
+\end{align*}
+Yielding a contradiction. Thus, there exists a solution $(a_1,a_2)\in[0,1)^2$ to \eqref{eq:equilibrium}. 
+\end{proof}
+
+\begin{proof}{[\textbf{Lemma} ~\ref{lemma:limit}]} Fix arbitrary $\mathcal{B}\in \Sigma^{SPA}$ and consider $G_{\phi}\sim U(0,\phi)$. Denote $a_i^{\mathcal{B},\phi} = a_i^*(\mathcal{B},N_1,N_2)$ for $i=1,2$. By proposition \ref{prop:existence_equilibrium}, we have that $0<\max\{a_1^{\mathcal{B},\phi},a_2^{\mathcal{B},\phi}\}<1$.  First, note that for each $q\in(0,1)$, we have that $\rho(\phi a_i^{\mathcal{B},\phi}q) \in [c/v, \rho(\phi))$. Thus, we have that:
+\begin{align*}
+    \dfrac{c}{v}\left[N_1a_1^{\mathcal{B},\phi} + N_2a_2^{\mathcal{B},\phi}\right] \leq \sum_{i=1,2}N_ia_i^{\mathcal{B},\phi} \int_{0}^1 \rho(\phi a_i^{\mathcal{B},\phi}) \,dq \leq \rho(\phi)\left[N_1a_1^{\mathcal{B},\phi} + N_2a_2^{\mathcal{B},\phi}\right]
+\end{align*}
+Since $(a_1^{\mathcal{B},\phi},a_2^{\mathcal{B},\phi})$ is an equilibrium profile of application rates, this implies that:
+\begin{align*}
+    \dfrac{B}{\rho(\phi)} \leq \left[N_1a_1^{\mathcal{B},\phi} + N_2a_2^{\mathcal{B},\phi}\right] \leq \dfrac{B}{c/v}
+\end{align*}
+Since $\lim_{\phi\downarrow 0}\rho(\phi) = c/v$, it follows that:
+\begin{align}\label{eq:important3}
+    \lim_{\phi\downarrow 0}\left[N_1a_1^{\mathcal{B},\phi} + N_2a_2^{\mathcal{B},\phi}\right] = \dfrac{B}{c/v}
+\end{align}
+\end{proof}
+
+\begin{proof}{[\textbf{Lemma} ~\ref{lemma:upper_ineq}]} Note that, for each $i=1,2$:
+\begin{align}\label{eq:important4}
+    \lim_{\phi\downarrow 0}\left|\int_{0}^{1}|[1-(1-q)a_i^{\mathcal{B},\phi}]\right.&\left.\bar{F}\left(F^{-1}(1-c/v) - \dfrac{\phi a_i^{\mathcal{B},\phi}}{\sigma}\right)\,dq - \int_{0}^{1}[1-(1-q)a_i^{\mathcal{B},\phi}]\dfrac{c}{v} \,dq \right| \notag  \\ 
+    &= \lim_{\phi\downarrow 0}\left|\int_{0}^{1}[1-(1-q)a_i^{\mathcal{B},\phi}]\left[\bar{F}\left(F^{-1}(1-c/v) - \dfrac{\phi a_i^{\mathcal{B},\phi}}{\sigma}\right) - \dfrac{c}{v}\right]\, dq\right| \notag \\ 
+    &= 0 
+\end{align}
+Where the second equality follows by the dominated convergence theorem and the result that $a_i^{\mathcal{B},\phi}\in (0,1)$ for all $\phi>0$. Fix arbitrary $\varepsilon>0$. \eqref{eq:important4} implies that there exists $\phi_{\varepsilon}$ sufficiently small such that, for each $i=1,2$:
+\begin{align}\label{eq:important2}
+    \int_{0}^{1}[1-(1-q)a_i^{\mathcal{B},\phi_{\varepsilon}}]\rho(\phi a_{i}^{\mathcal{B},\phi_{\varepsilon}})\,dq - \dfrac{c}{v}\int_{0}^{1}[1-(1-q)a_i^{\mathcal{B},\phi_{\varepsilon}}]\,dq < \varepsilon \quad \forall \phi\in(0,\phi_{\varepsilon})
+\end{align}
+We then have that:
+\begin{align*}
+    V^*(\mathcal{B},N_1,N_2) &\leq \sum_{i=1,2}\left[\int_{G^{-1}(1-a_i^{\mathcal{B},\phi})}^{\infty} N_iG(\theta)\rho(\theta - G^{-1}(1-a_i^{\mathcal{B},\phi}))\,dG(\theta) \right] + \lambda_1vB - \lambda_2c[N_1a_1^{\mathcal{B,\phi}} + N_2a_2^{\mathcal{B},\phi}] \\ 
+    &=\sum_{i=1,2}N_ia_i^{\mathcal{B},\phi}\int_{0}^{1}[1-(1-q)a_i^{\mathcal{B},\phi}]\rho(\phi a_i^{\mathcal{B},\phi}q)\,dq + \lambda_1vB - \lambda_2c[N_1a_1^{\mathcal{B,\phi}} + N_2a_2^{\mathcal{B},\phi}]\\
+    &\leq \left(\varepsilon - c\lambda_2\right)[N_1a_1^{\mathcal{B},\phi} + N_2a_2^{\mathcal{B},\phi}] + \dfrac{c}{v}\sum_{i=1,2}N_ia_i^{\mathcal{B},\phi}\int_{0}^{1}[1-(1-q)a_i^{\mathcal{B},\phi}]\,dq  + \lambda_1vB \\
+    &=  \left(\varepsilon - c\lambda_2\right)[N_1a_1^{\mathcal{B},\phi} + N_2a_2^{\mathcal{B},\phi}] + \dfrac{c}{v}\sum_{i=1,2}N_ia_i^{\mathcal{B},\phi}\left(1 - \dfrac{a_i^{\mathcal{B},\phi}}{2}\right)  + \lambda_1vB  \\
+    &= [N_1a_1^{\mathcal{B},\phi} + N_2a_2^{\mathcal{B},\phi}] \left(\varepsilon + \dfrac{c}{v} - c\lambda_2\right) - \dfrac{c}{2v}\left(N_1\left(a_1^{\mathcal{B},\phi}\right)^2 + N_2\left(a_2^{\mathcal{B},\phi}\right)^2 \right) + \lambda_1vB \quad \forall \phi\in(0,\phi_{\varepsilon})
+\end{align*}
+Where the third inequality follows from inequality \eqref{eq:important2}. 
+\end{proof}
+
+\begin{proof}{[\textbf{Proposition} ~\ref{prop:upper_bound}]} First, note that:
+\begin{align*}
+    [N_1a_1^{\mathcal{B},\phi} + N_2a_2^{\mathcal{B},\phi}]^2  -  (N_1+N_2)\left(N_1\left(a_1^{\mathcal{B},\phi}\right)^2 + N_2\left(a_2^{\mathcal{B},\phi}\right)^2 \right) = -N_1N_2\left(a_2^{\mathcal{B},\phi} - a_1^{\mathcal{B},\phi}\right)^2 \leq 0 
+\end{align*}
+This, combined with lemma \ref{lemma:upper_ineq}, yields:
+\begin{align*}
+    V^*(\mathcal{B},N_1,N_2) &\leq [N_1a_1^{\mathcal{B},\phi} + N_2a_2^{\mathcal{B},\phi}] \left(\varepsilon + \dfrac{c}{v} - c\lambda_2\right) - \dfrac{c}{2v}\dfrac{[N_1a_1^{\mathcal{B},\phi} + N_2a_2^{\mathcal{B},\phi}]^2}{N_1+N_2} + \lambda_1vB \quad \forall \phi\in(0,\phi_{\varepsilon})
+\end{align*}
+Letting $\phi\downarrow 0$, \eqref{eq:important3}, lemma \ref{lemma:limit} implies that:
+\begin{align*}
+    V^*(\mathcal{B},N_1,N_2) &\leq \dfrac{B}{c/v}\varepsilon + B\left(1 + v[\lambda_1-\lambda_2]\right) - \dfrac{B^2}{2(c/v)[N_1+N_2]}
+\end{align*}
+Since $\varepsilon>0$ was initially arbitrary, we therefore have that:
+\begin{align*}
+    V^*(\mathcal{B},N_1,N_2) &\leq B(1+v[\lambda_1-\lambda_2]) - \dfrac{B^2}{2(c/v)[N_1+N_2]}
+\end{align*}
+This establishes the result. 
+\end{proof}
+
+\begin{proof}{[\textbf{Proposition} ~\ref{prop:PA_optimality}]}
+We now prove that the prorportional allocation rule attains the upper bound derived in proposition \ref{prop:upper_bound}. Let $G\in \Delta$ be arbitrary and denote $\mathcal{B}^{prop}$ as the proportional allocation rule. First, note that:
+\begin{align*}
+    A(1|G) \geq \dfrac{c}{v} > \dfrac{B}{N_L} \geq \dfrac{B}{N_1+N_2} > 0 = A(0|G)
+\end{align*}
+Where the second inequality follows by assumption \ref{assumption3}. Since $a\mapsto A(a|G)$ is strictly increasing and continuous on $[0,1]$, there exists an $a_G\in (0,1)$ such that $A(a_G|G) = B/(N_1+N_2)$. Next, notice that, for $i=1,2$:
+\begin{align*}
+    N_i\cdot A(a_{G}|G) = \dfrac{N_i}{N_1+N_2}B = \mathcal{B}^{prop}_i(N_1a_G,N_2a_G)
+\end{align*}
+Thus, $(a_G,a_G)\in(0,1)^2$ satisfies \eqref{eq:equilibrium} and thus constitutes an interior equilibrium profile of application rates. It follows that $a_i^*(G,N_1,N_2,\mathcal{B}) = a_G$ for $i=1,2$. This implies that:
+\begin{align*}
+    V(\mathcal{B}^{prop}, N_1, N_2, G) &= [N_1+N_2]\left(\int_{G^{-1}(1-a_G)}^{\infty}G(\theta)\rho(\theta - G^{-1}(1-a_G)) \,dG(\theta) - c\lambda_2a_G\right)+ \lambda_1vB\\ 
+    &= [N_1+N_2]a_G\left(\int_{0}^{1}[1-(1-q)a_G]\rho(H_G^{-1}(q|a_G)) \,dq -c\lambda_2\right)+ \lambda_1vB \\
+    &\geq [N_1+N_2]a_G\left[\left(\int_{0}^{1}[1-(1-q)a_G]\, dq\right)\left(\int_{0}^{1}\rho(H_G^{-1}(q|a_G)) \,dq\right) -c\lambda_2\right] + \lambda_1vB\\
+    &= [N_1+N_2]\left[A(a_G|G)\left(1 - \dfrac{a_G}{2}\right) -ca_G\lambda_2\right] + \lambda_1vB\\
+    &= B\left(1 - \dfrac{a_G}{2}\right) - [N_1+N_2]\lambda_2ca_G + \lambda_1vB
+\end{align*}
+Where the first inequality follows by an application of Chebyshev's integral inequality because $q\mapsto 1-(1-q)a_i^*$ and $q\mapsto \rho(H_G^{-1}(q|a_G))$ are both weakly increasing. Next, notice that:
+\begin{align*}
+    V(\mathcal{B}^{prop}, N_1, N_2, G)  &\geq B\left(1 - \dfrac{a_G[N_1+N_2]\int_{0}^{1}\rho(H^{-1}_G(q|a_G))\,dq}{2[N_1+N_2]\int_{0}^{1}\rho(H^{-1}_G(q|a_G))\,dq}\right) - \dfrac{\lambda_2a_Gc[N_1+N_2]\int_{0}^{1}\rho(H^{-1}_G(q|a_G))\,dq}{\int_{0}^{1}\rho(H^{-1}_G(q|a_G))\,dq} + v\lambda_1B \\
+    &=  B\left(1 - \dfrac{B}{2[N_1+N_2]\int_{0}^{1}\rho(H^{-1}_G(q|a_G))\,dq}\right) - \dfrac{c\lambda_2B}{\int_{0}^{1}\rho(H^{-1}_G(q|a_G))\,dq} + v\lambda_1B  \\
+    & \geq B\left(1 + v[\lambda_1-\lambda_2]- \dfrac{B}{2[N_1+N_2](c/v)}\right) \\
+\end{align*}
+Where the last inequality follows since $\rho(H_G^{-1}(q|a_G))\geq c/v$ for all $q\in(0,1)$. Thus, by the previous step, we have that:
+\begin{align*}
+    V^*(\mathcal{B}^{prop}, N_1, N_2,) := \inf_{G\in \Delta}V(\mathcal{B}^{prop}, N_1, N_2, G) \geq B\left(1 + v[\lambda_1-\lambda_2]- \dfrac{B}{2[N_1+N_2](c/v)}\right) = \sup_{B\in\Sigma^{SPA}}V^*(\mathcal{B}, N_1, N_2) 
+\end{align*}
+This establishes the result. 
+\end{proof}
+
+\begin{proof}{[\textbf{Proposition} ~\ref{prop:suboptimality_fixedshare}]} Let $G_{\phi}\sim U(0,\phi)$ for $\phi>0$. Denote $a_i^{\mathcal{B},\phi} = a_i^*(\mathcal{B}^{\lambda},N_1,N_2)$. By proposition \ref{prop:existence_equilibrium}, we have that $0<\max\{a_1^{\mathcal{B},\phi},a_2^{\mathcal{B},\phi}\}<1$. For each $q\in(0,1)$, we have that $\rho(\phi a_i^{\mathcal{B},\phi})\in [c/v,\rho(\phi))$. Thus, we have that: 
+\begin{align*}
+    \forall i=1,2,\quad \dfrac{c}{v}N_ia_i^{\mathcal{B},\phi} \leq N_ia_i^{\mathcal{B},\phi} \int_{0}^{1}\phi(\phi a_i^{\mathcal{B},\phi}) \,dq \leq \rho(\phi)N_ia_i^{\mathcal{B},\phi}
+\end{align*}
+Since $(a_1^{\mathcal{B},\phi},a_2^{\mathcal{B},\phi})$ is an equilibrium profile of application rates under a fixed share budget rule, we have that:
+\begin{align*}
+    N_1a_1^{\mathcal{B},\phi} \int_{0}^{1}\phi(\phi a_1^{\mathcal{B},\phi}) = \lambda B \quad N_2a_2^{\mathcal{B},\phi} \int_{0}^{1}\phi(\phi a_2^{\mathcal{B},\phi}) = (1-\lambda) B
+\end{align*}
+Therefore, we have that:
+\begin{align*}
+    \dfrac{\lambda B}{\rho(\phi)} \leq N_1a_1^{\mathcal{B},\phi} \leq \dfrac{\lambda B}{c/v} \quad \dfrac{(1-\lambda) B}{\rho(\phi)} \leq N_2a_2^{\mathcal{B},\phi} \leq \dfrac{(1-\lambda) B}{c/v} 
+\end{align*}
+Since $\rho(\phi)\rightarrow c/v$ as $\phi \downarrow 0$, it follows that:
+\begin{align*}
+    \lim_{\phi\downarrow 0} N_1a_1^{\mathcal{B},\phi} = \dfrac{\lambda B}{c/v} \quad \lim_{\phi\downarrow 0} N_2a_2^{\mathcal{B},\phi} = \dfrac{(1-\lambda) B}{c/v}
+\end{align*}
+Fix arbitrary $\varepsilon > 0$. By lemma \ref{lemma:upper_ineq}, there exists $\phi_{\varepsilon}>0$ sufficiently small such that:
+\begin{align*}
+    V^*(\mathcal{B},N_1,N_2) \leq [N_1a_1^{\mathcal{B},\phi} + N_2a_2^{\mathcal{B},\phi}]\left(\varepsilon + \dfrac{c}{v} - \lambda_2c\right) - \dfrac{c}{2v}\left[N_1(a_1^{\mathcal{B},\phi})^2 + N_2(a_2^{\mathcal{B},\phi})^2\right] + \lambda_1vB \quad \forall \phi\in (0,\phi_{\varepsilon})
+\end{align*}
+Letting $\phi\downarrow 0$, we have that:
+\begin{align*}
+     V^*(\mathcal{B},N_1,N_2) \leq \dfrac{B\varepsilon}{c/v} + B\left(1 + v[\lambda_1-\lambda_2]\right) - \dfrac{B^2}{2(c/v)}\left[\dfrac{\lambda^2}{N_1} + \dfrac{(1-\lambda)^2}{N_2}\right]
+\end{align*}
+Since $\varepsilon>0$ was initially arbitrary, we have that:
+\begin{align*}
+    V^*(\mathcal{B},N_1,N_2) \leq B\left(1 + v[\lambda_1-\lambda_2]\right) - \dfrac{B^2}{2(c/v)}\left[\dfrac{\lambda^2}{N_1} + \dfrac{(1-\lambda)^2}{N_2}\right]
+\end{align*}
+We now establish the lower inequality. Fix arbitrary $G\in \Delta$ and denote $a_i(G) = a_i^*(G,N_1,N_2,\mathcal{B}^{\lambda})$ for $i=1,2$. We have that:
+\begin{align*}
+    V(\mathcal{B}^{\lambda}, N_1,N_2, G) &= \sum_{i=1,2}N_i \int_{G^{-1}(1-a_i(G))}^{\infty}G(\theta)\rho(\theta - G^{-1}(1-a_i(G))) \,dG(\theta) + \lambda_1vB - \lambda_2c[N_1a_{1}(G) + N_2a_2(G)] \\ 
+    &= \sum_{i=1,2}N_ia_i(G)\left[\int_{0}^{1}[1-(1-q)a_i(G)]\rho(H^{-1}_G(q|a_i(G))) \,dq - \lambda_2c\right]+ \lambda_1vB  \\
+    &\geq \sum_{i=1,2}N_ia_i(G)\left[\left(\int_{0}^{1}[1-(1-q)a_i(G)]\, dq\right)\left(\rho(H^{-1}_G(q|a_i(G)))\,dq\right) - \lambda_2c \right] + v\lambda_1B \\
+    &= \sum_{i=1,2}\left[N_iA(a_i(G)|G)\left(1 - \dfrac{a_i(G)}{2}\right) - N_ia_i(G)\lambda_2c\right] + v\lambda_1B \\ 
+    &= B\left[\lambda\left(1- \dfrac{a_1(G)}{2}\right)  + (1-\lambda)\left(1- \dfrac{a_2(G)}{2}\right)  \right] - \lambda_2c[N_1a_1(G) + N_2a_2(G)] + v\lambda_1B
+\end{align*}
+Where the first inequality follows by Chebyshev's integral inequality because $q\mapsto 1-(1-q)a_i^*$ and $q\mapsto \rho(H_G^{-1}(q|a_G))$ are both weakly increasing. The last equality follows since $a_i(G) = a_i^*(G,N_1,N_2,\mathcal{B}^{\lambda})$ for $i=1,2$ implies that $\sum_{i=1,2}N_iA(a_i(G)|G) = B$. Next, notice that:
+\begin{align*}
+    a_1(G) = \dfrac{a_1(G)N_1 \dfrac{A(a_1(G)|G)}{a_1(G)}}{2N_1 \int_{0}^{1}\rho(H_G^{-1}(q|a_1(G)))\, dq} \geq \dfrac{\lambda B}{2N_1(c/v)} \quad a_2(G) = \dfrac{a_2(G)N_2 \dfrac{A(a_2(G)|G)}{a_2(G)}}{2N_2 \int_{0}^{1}\rho(H_G^{-1}(q|a_2(G)))\, dq} \geq \dfrac{(1-\lambda) B}{2N_2(c/v)} 
+\end{align*}
+The last inequalies follow since $\rho(H_G^{-1}(q|a_i(G)))\geq c/v$ for all $q\in(0,1)$. We therefore have that:
+\begin{align*}
+    V(\mathcal{B}^{\lambda}, N_1,N_2, G) &\geq B\left[1 + v[\lambda_1-\lambda_2]\right] - \dfrac{B^2}{2(c/v)}\left[\dfrac{\lambda^2}{N_1} + \dfrac{(1-\lambda)^2}{N_2}\right]
+\end{align*}
+This establishes equation \eqref{eq:fixedshare_maxmin}. By proposition \ref{prop:PA_optimality}, we have that:
+\begin{align*}
+    \forall (N_1,N_2)\in K \quad \sup_{\mathcal{B}\in \Sigma^{SPA}}V^*(\mathcal{B},N_1,N_2) - V^*(\mathcal{B}^{\lambda},N_1,N_2) &= \dfrac{B^2}{2(c/v)}\left[\dfrac{\lambda^2}{N_1} + \dfrac{(1-\lambda)^2}{N_2} - \dfrac{1}{N_L + N_H}\right]
+\end{align*}
+Suppose by contradiction that:
+\begin{align*}
+    \max_{(N_1,N_2)\in K}\left[\sup_{\mathcal{B}'\in \Sigma^{SPA}}V^*(\mathcal{B}',N_1, N_2) - V^*(\mathcal{B}^{\lambda},N_1, N_2)  \right] = 0 
+\end{align*}
+Then we have that:
+\begin{align*}
+    \dfrac{\lambda^2}{N_L} + \dfrac{(1-\lambda)^2}{N_H} = \dfrac{\lambda^2}{N_H} + \dfrac{(1-\lambda)^2}{N_L}
+\end{align*}
+But this implies that $N_L = N_H$, a contradiction. Thus, we have that:
+\begin{align*}
+    \max_{(N_1,N_2)\in K}\left[\sup_{\mathcal{B}'\in \Sigma^{SPA}}V^*(\mathcal{B}',N_1, N_2) - V^*(\mathcal{B}^{\lambda},N_1, N_2)  \right] >0
+\end{align*}
+This establishes the result. 
+\end{proof} 
+
+
+\end{document}

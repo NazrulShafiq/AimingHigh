@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Module 2.2_descriptives: the data figures, written to output/.
-#   - source/msca_figures.py      Figures 1 and 2 of the paper, the two award figures of
+#   - source/msca_figures.py      Figures 1 and 2 and the full-page noise figure of the paper,
+#                                 the two award figures of
 #                                 4_paper/source/Intro_draft.tex, and slide versions of
-#                                 Figures 1 and 2, the award-share and the noise-award figures
-#                                 for 3_slides/source/slides_thesis.tex
+#                                 Figures 1 and 2, the award-share, the noise-award and the
+#                                 survival-function figures (and their CDFs), the noise-ranking table and the
+#                                 descriptives table for the slides
 #   - source/msca_noise_pages.py  robustness of Figure 2 to the measure of reviewer noise
 #   - source/sshrc_figures.py     success-rate equalization across SSHRC Insight Grant committees
 #   - source/world_map.py         world map of the funders that run vertically ranked programs

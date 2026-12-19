@@ -1,14 +1,35 @@
-Making 4_paper: started 2026-12-13 13:42:48
+Making 4_paper: started 2026-12-16 10:54:50
   compiling Writeup.tex
 Rc files read (in order):
   ../latexmkrc
 Latexmk: This is Latexmk, John Collins, 9 March 2026. Version 4.88.
+Force everything to be remade.
+Latexmk: applying rule 'bibtex /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup'...
+Rule 'bibtex /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup':  Reasons for rerun
+Category 'other':
+  Rerun of 'bibtex /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup' forced or previously required:
+    Reason or flag: 'go_mode'
+
+------------
+Run number 1 of rule 'bibtex /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup'
+------------
+Latexmk: Change directory to '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/'.
+To assist finding of files in document directory, I set
+  BIBINPUTS='/Users/nazrul/AimingHigh/4_paper/source:/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup:'
+  BSTINPUTS='/Users/nazrul/AimingHigh/4_paper/source:'.
+------------
+Running 'bibtex  "Writeup.aux"'
+------------
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: Writeup.aux
+The style file: plainnat.bst
+Database file #1: references.bib
+Latexmk: Change directory back to '/Users/nazrul/AimingHigh/4_paper/source'
 Latexmk: applying rule 'pdflatex'...
 Rule 'pdflatex':  Reasons for rerun
-Changed files or newly in use/created:
-  ../../2_analysis/2.2_descriptives/output/msca_noise_share.tex
-Category 'changed_user':
-  ../../2_analysis/2.2_descriptives/output/msca_noise_share.tex
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required:
+    Reason or flag: 'go_mode'
 
 ------------
 Run number 1 of rule 'pdflatex'
@@ -305,14 +326,15 @@ s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
 [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
+(../../2_analysis/2.2_descriptives/output/msca_gf_share.tex)
+(../../2_analysis/2.2_descriptives/output/msca_award_shares.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
 [2{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc
-}] (../../2_analysis/2.2_descriptives/output/msca_gf_share.tex)
-(../../2_analysis/2.2_descriptives/output/msca_noise_share.tex)
+}]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
@@ -342,19 +364,25 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[7] (../../2_analysis/2.1_theory/output/sorting.tex)
+[7]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[8]
+[8] (../../2_analysis/2.1_theory/output/sorting.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[9] (../../2_analysis/2.1_theory/output/partial_eq.tex)
+[9]
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[10] (../../2_analysis/2.1_theory/output/partial_eq.tex)
 (../../2_analysis/2.1_theory/output/regular_eq.tex
 Overfull \hbox (4.4073pt too wide) in paragraph at lines 82--85
  [][] 
@@ -367,20 +395,14 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[10]
+[11]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[11] (../../2_analysis/2.1_theory/output/payline_rise.tex)
+[12] (../../2_analysis/2.1_theory/output/payline_rise.tex)
 (../../2_analysis/2.1_theory/output/tab_dists.tex)
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
-[12]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
@@ -398,50 +420,50 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[15] (../../2_analysis/2.1_theory/output/noise_rotation_a.tex)
+[15]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[16] (../../2_analysis/2.1_theory/output/noise_rotation_b.tex)
+[16] (../../2_analysis/2.1_theory/output/noise_rotation_a.tex)
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[17] (../../2_analysis/2.1_theory/output/noise_rotation_b.tex)
 (../../2_analysis/2.1_theory/output/noise_rotation_c.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[17]
+[18]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[18] (../../2_analysis/2.1_theory/output/qq_top.tex)
+[19] (../../2_analysis/2.1_theory/output/qq_top.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[19] (../../2_analysis/2.1_theory/output/qq_diagonal.tex)
+[20] (../../2_analysis/2.1_theory/output/qq_diagonal.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[20] (../../2_analysis/2.1_theory/output/oc_noise_shift.tex)
+[21] (../../2_analysis/2.1_theory/output/oc_noise_shift.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[21] (../../2_analysis/2.1_theory/output/br_shift.tex)
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
-[22]
+[22] (../../2_analysis/2.1_theory/output/br_shift.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
@@ -459,13 +481,19 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[25] (../../2_analysis/2.1_theory/output/field_pair.tex)
+[25]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
 [26]
+Overfull \hbox (31.4147pt too wide) in paragraph at lines 709--710
+\OT1/cmr/m/n/12 ceip-i-ents rel-a-tive to their rep-re-sen-ta-tion in the over-
+all ap-pli-ca-tion pool. Con-versely, $\OML/cmm/m/it/12 Q[]\OT1/cmr/m/n/12 (\OM
+S/cmsy/m/n/12 ^^Ajf\OML/cmm/m/it/12 B[]\OMS/cmsy/m/n/12 g[]\OT1/cmr/m/n/12 ) \O
+MS/cmsy/m/n/12 ^^U[]
+(../../2_analysis/2.1_theory/output/field_pair.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
@@ -477,32 +505,56 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[28] (./Appendix.tex
+[28] (../../2_analysis/2.2_descriptives/output/msca_noise_pair.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[29] (../../2_analysis/2.1_theory/output/qq_rays.tex)
+[29]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[30] (../../2_analysis/2.1_theory/output/qq_orders.tex)
+[30] (../../2_analysis/2.2_descriptives/output/msca_upper_tail.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[31] (../../2_analysis/2.1_theory/output/qq_proof12.tex)
+[31]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[32]
-Overfull \hbox (82.8165pt too wide) in paragraph at lines 261--263
+[32] (./Appendix.tex
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[33] (../../2_analysis/2.1_theory/output/qq_rays.tex)
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[34] (../../2_analysis/2.1_theory/output/qq_orders.tex)
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[35] (../../2_analysis/2.1_theory/output/qq_proof12.tex)
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[36]
+Overfull \hbox (82.8165pt too wide) in paragraph at lines 262--264
 \OT1/cmr/m/n/12 pre-served un-der scalar trans-la-tions, it fol-lows that $\OML
 /cmm/m/it/12 u \OMS/cmsy/m/n/12 7! \OML/cmm/m/it/12 Q\OT1/cmr/m/n/12 (\OML/cmm/
 m/it/12 u\OMS/cmsy/m/n/12 j\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 ^^T\OT1/cmr/m/n/12
@@ -514,7 +566,7 @@ OMS/cmsy/m/n/12 1\OT1/cmr/m/n/12 ))\OMS/cmsy/m/n/12 j\OT1/cmr/m/n/12 [\OML/cmm/
 m/it/12 ^^T\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 OC\OT1/cmr/m/n/12 )\OML/cmm/m/it/1
 2 ; \OMS/cmsy/m/n/12 1\OT1/cmr/m/n/12 ))$
 
-Overfull \hbox (71.94302pt too wide) in paragraph at lines 261--263
+Overfull \hbox (71.94302pt too wide) in paragraph at lines 262--264
 \OML/cmm/m/it/12 U[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 ^^T\OT1/cmr/m/n/12 (\OML/
 cmm/m/it/12 OC\OT1/cmr/m/n/12 ) + \OML/cmm/m/it/12 u[]\OMS/cmsy/m/n/12 j\OT1/cm
 r/m/n/12 [\OML/cmm/m/it/12 ^^T\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 OC\OT1/cmr/m/n/
@@ -532,30 +584,6 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[33]
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
-[34]
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
-[35]
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
-[36]
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
 [37]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
@@ -563,18 +591,6 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
 [38]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 439.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\Psi' on input line 439.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 439.
-
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
@@ -587,8 +603,6 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
 [40]
-Overfull \hbox (12.02014pt too wide) detected at line 532
-[]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
@@ -602,6 +616,18 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 
 [42]
 
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 440.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\Psi' on input line 440.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 440.
+
+
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
@@ -613,21 +639,47 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
 [44]
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
-[45]
-Overfull \hbox (17.21964pt too wide) detected at line 792
+Overfull \hbox (12.02014pt too wide) detected at line 533
 []
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
+[45]
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
 [46]
-Overfull \hbox (2.89557pt too wide) in paragraph at lines 801--802
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[47]
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[48]
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[49]
+Overfull \hbox (17.21964pt too wide) detected at line 793
+[]
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[50]
+Overfull \hbox (2.89557pt too wide) in paragraph at lines 802--803
 []\OT1/cmr/m/n/12 [\OT1/cmr/bx/n/12 Proposition [][]\OT1/cmr/m/n/12 1[][](2)] S
 up-pose that the mills ra-tio is con-vex. Then $\OML/cmm/m/it/12 ^^N\OT1/cmr/m/
 n/12 (\OML/cmm/m/it/12 ^^[[]; OC[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^T \OML/c
@@ -638,7 +690,7 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[47] (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.bbl
+[51] (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.bbl
 Underfull \hbox (badness 6559) in paragraph at lines 60--66
 []\OT1/cmr/m/n/12 European Com-mis-sion.  Hori-zon 2020 pro-gramme guide for ap
 -pli-cants: Marie
@@ -651,13 +703,13 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[48])
+[52])
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[49] (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.aux
+[53] (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.aux
 (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Appendix.aux))
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
@@ -692,12 +744,10 @@ ts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm
 -super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-s
 uper/sfrm1200.pfb>
 Output written on /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.p
-df (49 pages, 798663 bytes).
+df (53 pages, 819784 bytes).
 SyncTeX written on /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.synctex.gz.
 Transcript written on /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Write
 up.log.
-Latexmk: Moving '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.pdf' to '/Users/nazrul/AimingHigh/4_paper/output/Writeup.pdf'
-Latexmk: Moving '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.synctex.gz' to '/Users/nazrul/AimingHigh/4_paper/output/Writeup.synctex.gz'
 Latexmk: Getting log file '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.log'
 Latexmk: Examining '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.fls'
 Latexmk: Examining '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.log'
@@ -714,7 +764,7 @@ Changed files or newly in use/created:
   /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.aux
 
 ------------
-Run number 1 of rule 'bibtex /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup'
+Run number 2 of rule 'bibtex /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup'
 ------------
 Latexmk: Change directory to '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/'.
 To assist finding of files in document directory, I set
@@ -1028,14 +1078,15 @@ s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
 [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
+(../../2_analysis/2.2_descriptives/output/msca_gf_share.tex)
+(../../2_analysis/2.2_descriptives/output/msca_award_shares.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
 [2{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc
-}] (../../2_analysis/2.2_descriptives/output/msca_gf_share.tex)
-(../../2_analysis/2.2_descriptives/output/msca_noise_share.tex)
+}]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
@@ -1065,19 +1116,25 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[7] (../../2_analysis/2.1_theory/output/sorting.tex)
+[7]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[8]
+[8] (../../2_analysis/2.1_theory/output/sorting.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[9] (../../2_analysis/2.1_theory/output/partial_eq.tex)
+[9]
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[10] (../../2_analysis/2.1_theory/output/partial_eq.tex)
 (../../2_analysis/2.1_theory/output/regular_eq.tex
 Overfull \hbox (4.4073pt too wide) in paragraph at lines 82--85
  [][] 
@@ -1090,20 +1147,14 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[10]
+[11]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[11] (../../2_analysis/2.1_theory/output/payline_rise.tex)
+[12] (../../2_analysis/2.1_theory/output/payline_rise.tex)
 (../../2_analysis/2.1_theory/output/tab_dists.tex)
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
-[12]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
@@ -1121,50 +1172,50 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[15] (../../2_analysis/2.1_theory/output/noise_rotation_a.tex)
+[15]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[16] (../../2_analysis/2.1_theory/output/noise_rotation_b.tex)
+[16] (../../2_analysis/2.1_theory/output/noise_rotation_a.tex)
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[17] (../../2_analysis/2.1_theory/output/noise_rotation_b.tex)
 (../../2_analysis/2.1_theory/output/noise_rotation_c.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[17]
+[18]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[18] (../../2_analysis/2.1_theory/output/qq_top.tex)
+[19] (../../2_analysis/2.1_theory/output/qq_top.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[19] (../../2_analysis/2.1_theory/output/qq_diagonal.tex)
+[20] (../../2_analysis/2.1_theory/output/qq_diagonal.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[20] (../../2_analysis/2.1_theory/output/oc_noise_shift.tex)
+[21] (../../2_analysis/2.1_theory/output/oc_noise_shift.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[21] (../../2_analysis/2.1_theory/output/br_shift.tex)
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
-[22]
+[22] (../../2_analysis/2.1_theory/output/br_shift.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
@@ -1182,13 +1233,19 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[25] (../../2_analysis/2.1_theory/output/field_pair.tex)
+[25]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
 [26]
+Overfull \hbox (31.4147pt too wide) in paragraph at lines 709--710
+\OT1/cmr/m/n/12 ceip-i-ents rel-a-tive to their rep-re-sen-ta-tion in the over-
+all ap-pli-ca-tion pool. Con-versely, $\OML/cmm/m/it/12 Q[]\OT1/cmr/m/n/12 (\OM
+S/cmsy/m/n/12 ^^Ajf\OML/cmm/m/it/12 B[]\OMS/cmsy/m/n/12 g[]\OT1/cmr/m/n/12 ) \O
+MS/cmsy/m/n/12 ^^U[]
+(../../2_analysis/2.1_theory/output/field_pair.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
@@ -1200,32 +1257,56 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[28] (./Appendix.tex
+[28] (../../2_analysis/2.2_descriptives/output/msca_noise_pair.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[29] (../../2_analysis/2.1_theory/output/qq_rays.tex)
+[29]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[30] (../../2_analysis/2.1_theory/output/qq_orders.tex)
+[30] (../../2_analysis/2.2_descriptives/output/msca_upper_tail.tex)
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[31] (../../2_analysis/2.1_theory/output/qq_proof12.tex)
+[31]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[32]
-Overfull \hbox (82.8165pt too wide) in paragraph at lines 261--263
+[32] (./Appendix.tex
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[33] (../../2_analysis/2.1_theory/output/qq_rays.tex)
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[34] (../../2_analysis/2.1_theory/output/qq_orders.tex)
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[35] (../../2_analysis/2.1_theory/output/qq_proof12.tex)
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[36]
+Overfull \hbox (82.8165pt too wide) in paragraph at lines 262--264
 \OT1/cmr/m/n/12 pre-served un-der scalar trans-la-tions, it fol-lows that $\OML
 /cmm/m/it/12 u \OMS/cmsy/m/n/12 7! \OML/cmm/m/it/12 Q\OT1/cmr/m/n/12 (\OML/cmm/
 m/it/12 u\OMS/cmsy/m/n/12 j\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 ^^T\OT1/cmr/m/n/12
@@ -1237,7 +1318,7 @@ OMS/cmsy/m/n/12 1\OT1/cmr/m/n/12 ))\OMS/cmsy/m/n/12 j\OT1/cmr/m/n/12 [\OML/cmm/
 m/it/12 ^^T\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 OC\OT1/cmr/m/n/12 )\OML/cmm/m/it/1
 2 ; \OMS/cmsy/m/n/12 1\OT1/cmr/m/n/12 ))$
 
-Overfull \hbox (71.94302pt too wide) in paragraph at lines 261--263
+Overfull \hbox (71.94302pt too wide) in paragraph at lines 262--264
 \OML/cmm/m/it/12 U[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 ^^T\OT1/cmr/m/n/12 (\OML/
 cmm/m/it/12 OC\OT1/cmr/m/n/12 ) + \OML/cmm/m/it/12 u[]\OMS/cmsy/m/n/12 j\OT1/cm
 r/m/n/12 [\OML/cmm/m/it/12 ^^T\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 OC\OT1/cmr/m/n/
@@ -1255,30 +1336,6 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[33]
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
-[34]
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
-[35]
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
-[36]
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
 [37]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
@@ -1286,18 +1343,6 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
 [38]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 439.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\Psi' on input line 439.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 439.
-
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
@@ -1310,8 +1355,6 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
 [40]
-Overfull \hbox (12.02014pt too wide) detected at line 532
-[]
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
@@ -1325,6 +1368,18 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 
 [42]
 
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 440.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\Psi' on input line 440.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 440.
+
+
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
@@ -1336,21 +1391,47 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
 [44]
-
-Package fancyhdr Warning: \footskip is too small (13.0pt): 
-(fancyhdr)                Make it at least 14.0pt, for example:
-(fancyhdr)                \setlength{\footskip}{14.0pt}.
-
-[45]
-Overfull \hbox (17.21964pt too wide) detected at line 792
+Overfull \hbox (12.02014pt too wide) detected at line 533
 []
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
+[45]
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
 [46]
-Overfull \hbox (2.89557pt too wide) in paragraph at lines 801--802
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[47]
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[48]
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[49]
+Overfull \hbox (17.21964pt too wide) detected at line 793
+[]
+
+Package fancyhdr Warning: \footskip is too small (13.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\footskip}{14.0pt}.
+
+[50]
+Overfull \hbox (2.89557pt too wide) in paragraph at lines 802--803
 []\OT1/cmr/m/n/12 [\OT1/cmr/bx/n/12 Proposition [][]\OT1/cmr/m/n/12 1[][](2)] S
 up-pose that the mills ra-tio is con-vex. Then $\OML/cmm/m/it/12 ^^N\OT1/cmr/m/
 n/12 (\OML/cmm/m/it/12 ^^[[]; OC[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^T \OML/c
@@ -1361,7 +1442,7 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[47] (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.bbl
+[51] (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.bbl
 Underfull \hbox (badness 6559) in paragraph at lines 60--66
 []\OT1/cmr/m/n/12 European Com-mis-sion.  Hori-zon 2020 pro-gramme guide for ap
 -pli-cants: Marie
@@ -1374,13 +1455,13 @@ Package fancyhdr Warning: \footskip is too small (13.0pt):
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[48])
+[52])
 
 Package fancyhdr Warning: \footskip is too small (13.0pt): 
 (fancyhdr)                Make it at least 14.0pt, for example:
 (fancyhdr)                \setlength{\footskip}{14.0pt}.
 
-[49] (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.aux
+[53] (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.aux
 (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Appendix.aux)) )
 (see the transcript file for additional information)</usr/local/texlive/2026/te
 xmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026/tex
@@ -1411,12 +1492,10 @@ ts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm
 -super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-s
 uper/sfrm1200.pfb>
 Output written on /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.p
-df (49 pages, 798663 bytes).
+df (53 pages, 819784 bytes).
 SyncTeX written on /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.synctex.gz.
 Transcript written on /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Write
 up.log.
-Latexmk: Moving '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.pdf' to '/Users/nazrul/AimingHigh/4_paper/output/Writeup.pdf'
-Latexmk: Moving '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.synctex.gz' to '/Users/nazrul/AimingHigh/4_paper/output/Writeup.synctex.gz'
 Latexmk: Getting log file '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.log'
 Latexmk: Examining '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.fls'
 Latexmk: Examining '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.log'
@@ -1426,18 +1505,42 @@ Latexmk: Using bibtex to make bibliography file(s).
   ===Source file '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.bbl' for 'pdflatex'
 Latexmk: Found bibliography file(s):
   ./references.bib
-Latexmk: All targets (/Users/nazrul/AimingHigh/4_paper/output/Writeup.pdf) are up-to-date
+Latexmk: All targets (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup/Writeup.pdf) are up-to-date
+------------
+Running 'cp ../output/aux/Writeup/Writeup.pdf ../output/aux/Writeup/Writeup.synctex.gz ../output/'
+------------
 
   compiling Writeup_format.tex
 Rc files read (in order):
   ../latexmkrc
 Latexmk: This is Latexmk, John Collins, 9 March 2026. Version 4.88.
+Force everything to be remade.
+Latexmk: applying rule 'bibtex /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format'...
+Rule 'bibtex /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format':  Reasons for rerun
+Category 'other':
+  Rerun of 'bibtex /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format' forced or previously required:
+    Reason or flag: 'go_mode'
+
+------------
+Run number 1 of rule 'bibtex /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format'
+------------
+Latexmk: Change directory to '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/'.
+To assist finding of files in document directory, I set
+  BIBINPUTS='/Users/nazrul/AimingHigh/4_paper/source:/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format:'
+  BSTINPUTS='/Users/nazrul/AimingHigh/4_paper/source:'.
+------------
+Running 'bibtex  "Writeup_format.aux"'
+------------
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: Writeup_format.aux
+The style file: ecta.bst
+Database file #1: references.bib
+Latexmk: Change directory back to '/Users/nazrul/AimingHigh/4_paper/source'
 Latexmk: applying rule 'pdflatex'...
 Rule 'pdflatex':  Reasons for rerun
-Changed files or newly in use/created:
-  ../../2_analysis/2.2_descriptives/output/msca_noise_share.tex
-Category 'changed_user':
-  ../../2_analysis/2.2_descriptives/output/msca_noise_share.tex
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required:
+    Reason or flag: 'go_mode'
 
 ------------
 Run number 1 of rule 'pdflatex'
@@ -1766,12 +1869,15 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.134 
-       [1{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.
-enc}] (../../2_analysis/2.2_descriptives/output/msca_gf_share.tex)
-(../../2_analysis/2.2_descriptives/output/msca_noise_share.tex) [2] [3]
-[4] [5] [6] [7] (../../2_analysis/2.1_theory/output/sorting.tex) [8] [9]
-[10] (../../2_analysis/2.1_theory/output/partial_eq.tex
+l.185   \item I
+               n 2025, the social sciences and humanities accounted for 22.2...
+[1] (../../2_analysis/2.2_descriptives/output/msca_gf_share.tex)
+(../../2_analysis/2.2_descriptives/output/msca_award_shares.tex)
+Overfull \hbox (10.84302pt too wide) in paragraph at lines 49--193
+ [][] 
+[2{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc}]
+[3] [4] [5] [6] [7] [8] (../../2_analysis/2.1_theory/output/sorting.tex)
+[9] [10] [11] (../../2_analysis/2.1_theory/output/partial_eq.tex
 Overfull \hbox (0.8769pt too wide) in paragraph at lines 101--104
  [][] 
 
@@ -1783,44 +1889,45 @@ Overfull \hbox (10.17624pt too wide) in paragraph at lines 82--85
 
 Overfull \hbox (12.78235pt too wide) in paragraph at lines 163--166
  [][] 
-) [11] [12] (../../2_analysis/2.1_theory/output/payline_rise.tex)
-(../../2_analysis/2.1_theory/output/tab_dists.tex [13]) [14] [15] [16] [17]
-(../../2_analysis/2.1_theory/output/noise_rotation_a.tex) [18]
+) [12] [13] (../../2_analysis/2.1_theory/output/payline_rise.tex)
+(../../2_analysis/2.1_theory/output/tab_dists.tex [14]) [15] [16] [17] [18]
+(../../2_analysis/2.1_theory/output/noise_rotation_a.tex) [19]
 (../../2_analysis/2.1_theory/output/noise_rotation_b.tex)
-(../../2_analysis/2.1_theory/output/noise_rotation_c.tex) [19] [20]
-(../../2_analysis/2.1_theory/output/qq_top.tex) [21] [22]
-(../../2_analysis/2.1_theory/output/qq_diagonal.tex) [23]
-(../../2_analysis/2.1_theory/output/oc_noise_shift.tex) [24]
-(../../2_analysis/2.1_theory/output/br_shift.tex) [25] [26]
+(../../2_analysis/2.1_theory/output/noise_rotation_c.tex) [20] [21]
+(../../2_analysis/2.1_theory/output/qq_top.tex) [22] [23]
+(../../2_analysis/2.1_theory/output/qq_diagonal.tex) [24]
+(../../2_analysis/2.1_theory/output/oc_noise_shift.tex) [25]
+(../../2_analysis/2.1_theory/output/br_shift.tex) [26] [27]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 567.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 567.
+(hyperref)                removing `math shift' on input line 634.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 567.
+(hyperref)                removing `superscript' on input line 634.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 567.
+(hyperref)                removing `superscript' on input line 634.
 
-[27] [28]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 634.
+
+[28] [29]
 
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 614.
+(hyperref)                than one, level fixed on input line 681.
 
-[29] (../../2_analysis/2.1_theory/output/field_pair.tex
+[30] (../../2_analysis/2.1_theory/output/field_pair.tex
 Overfull \hbox (0.72565pt too wide) in paragraph at lines 70--73
  [][] 
 
 Overfull \hbox (0.72481pt too wide) in paragraph at lines 214--217
  [][] 
-) [30] [31] [32] (./Appendix.tex [33]
-(../../2_analysis/2.1_theory/output/qq_rays.tex
+) [31] [32] (../../2_analysis/2.2_descriptives/output/msca_noise_pair.tex)
+[33] [34] (../../2_analysis/2.2_descriptives/output/msca_upper_tail.tex)
+[35] [36] (./Appendix.tex [37] (../../2_analysis/2.1_theory/output/qq_rays.tex
 Overfull \hbox (2.01907pt too wide) in paragraph at lines 140--143
  [][] 
 
@@ -1829,9 +1936,9 @@ Overfull \hbox (2.01907pt too wide) in paragraph at lines 220--223
 
 Overfull \hbox (2.01907pt too wide) in paragraph at lines 385--388
  [][] 
-) [34] [35] (../../2_analysis/2.1_theory/output/qq_orders.tex) [36]
-(../../2_analysis/2.1_theory/output/qq_proof12.tex) [37]
-Overfull \hbox (71.31372pt too wide) in paragraph at lines 261--263
+) [38] [39] (../../2_analysis/2.1_theory/output/qq_orders.tex) [40]
+(../../2_analysis/2.1_theory/output/qq_proof12.tex) [41]
+Overfull \hbox (71.31372pt too wide) in paragraph at lines 262--264
 \T1/ntxtlf/m/n/12 pre-served un-der scalar trans-la-tions, it fol-lows that $\O
 ML/ntxmi/m/it/12 u \LMS/ntxsy/m/n/12 7! \OML/ntxmi/m/it/12 Q\LMS/ntxsy/m/n/12 ¹
 \OML/ntxmi/m/it/12 u\LMS/ntxsy/m/n/12 j»\OML/ntxmi/m/it/12 ^^T\LMS/ntxsy/m/n/12
@@ -1843,7 +1950,7 @@ mi/m/it/12 ; \LMS/ntxsy/m/n/12 1ººj»\OML/ntxmi/m/it/12 ^^T\LMS/ntxsy/m/n/12 ¹\O
 ML/ntxmi/m/it/12 OC\LMS/ntxsy/m/n/12 º\OML/ntxmi/m/it/12 ; \LMS/ntxsy/m/n/12 1º
 º$
 
-Overfull \hbox (63.37076pt too wide) in paragraph at lines 261--263
+Overfull \hbox (63.37076pt too wide) in paragraph at lines 262--264
 \OML/ntxmi/m/it/12 U[]\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 ^^T\LMS/ntxsy/m/n/1
 2 ¹\OML/ntxmi/m/it/12 OC\LMS/ntxsy/m/n/12 º Ï \OML/ntxmi/m/it/12 u[]\LMS/ntxsy/
 m/n/12 j»\OML/ntxmi/m/it/12 ^^T\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 OC\LMS/ntx
@@ -1856,53 +1963,53 @@ ore fol-lows that $\OML/ntxmi/m/it/12 Q[]\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12
 ^^T\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 OC\LMS/ntxsy/m/n/12 ºj»\OML/ntxmi/m/it
 /12 ^^T\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 OC\LMS/ntxsy/m/n/12 º\OML/ntxmi/m/
 it/12 ; \LMS/ntxsy/m/n/12 1ºº ^^T
-[38] [39]
-Overfull \hbox (9.41284pt too wide) in paragraph at lines 315--317
+[42] [43]
+Overfull \hbox (9.41284pt too wide) in paragraph at lines 316--318
 \T1/ntxtlf/m/n/12 left trun-cated at dif-fer-ent points. Since $\OML/ntxmi/m/it
 /12 g$ \T1/ntxtlf/m/n/12 is log-concave, The-o-rem [][]A2[][](3) gives $\OML/nt
 xmi/m/it/12 U[]\LMS/ntxsy/m/n/12 ¹^^Aj¹^^@1\OML/ntxmi/m/it/12 ; ^^T\LMS/ntxsy/m
 /n/12 ¹\OML/ntxmi/m/it/12 OC\LMS/ntxsy/m/n/12 º¼º ^^T[]
-[40] [41] [42]
-Overfull \hbox (92.19089pt too wide) in paragraph at lines 376--382
+[44] [45] [46]
+Overfull \hbox (92.19089pt too wide) in paragraph at lines 377--383
 [][]\T1/ntxtlf/b/n/12 Proposition A2 \T1/ntxtlf/m/n/12 (Mul-ti-ple Field Sta-bi
 l-ity)\T1/ntxtlf/b/n/12 . []\T1/ntxtlf/m/it/12 Fix a sta-ble pro-por-tional al-
 lo-ca-tion equi-lib-rium $\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 ^^U[]; ^^U[]; \
 LMS/ntxsy/m/n/12 ¹[]\OML/ntxmi/m/it/12 ; []\LMS/ntxsy/m/n/12 º[]º$\T1/ntxtlf/m/
 it/12 .
-[43] [44] [45]
+[47] [48] [49]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 439.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\Psi' on input line 439.
+(hyperref)                removing `math shift' on input line 440.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 439.
+(hyperref)                removing `\Psi' on input line 440.
 
-[46] [47]
-Overfull \hbox (21.24194pt too wide) detected at line 532
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 440.
+
+[50] [51]
+Overfull \hbox (21.24194pt too wide) detected at line 533
 []
 
-Overfull \hbox (17.62482pt too wide) in paragraph at lines 532--532
+Overfull \hbox (17.62482pt too wide) in paragraph at lines 533--533
 [][] 
-[48] [49] [50] [51]
-Overfull \hbox (5.91322pt too wide) detected at line 709
+[52] [53] [54] [55]
+Overfull \hbox (5.91322pt too wide) detected at line 710
 []
 
-Overfull \hbox (17.62482pt too wide) in paragraph at lines 709--709
+Overfull \hbox (17.62482pt too wide) in paragraph at lines 710--710
 [][] 
-[52] [53] [54]
-Overfull \hbox (37.49393pt too wide) detected at line 792
+[56] [57] [58]
+Overfull \hbox (37.49393pt too wide) detected at line 793
 []
 
-Overfull \hbox (17.62482pt too wide) in paragraph at lines 792--792
+Overfull \hbox (17.62482pt too wide) in paragraph at lines 793--793
 [][] 
-[55]) [56]
+[59]) [60]
 (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.bbl
-[57])) [58]
+[61])) [62]
 (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.aux
 (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Appendix.aux))
 
@@ -1923,12 +2030,10 @@ ve/2026/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb></usr/local/texlive/2026/
 texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/local/texlive/2026/texmf-dis
 t/fonts/type1/public/newtx/ztmri.pfb>
 Output written on /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Wr
-iteup_format.pdf (59 pages, 709430 bytes).
+iteup_format.pdf (63 pages, 729911 bytes).
 SyncTeX written on /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.synctex.gz.
 Transcript written on /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_forma
 t/Writeup_format.log.
-Latexmk: Moving '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.pdf' to '/Users/nazrul/AimingHigh/4_paper/output/Writeup_format.pdf'
-Latexmk: Moving '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.synctex.gz' to '/Users/nazrul/AimingHigh/4_paper/output/Writeup_format.synctex.gz'
 Latexmk: Getting log file '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.log'
 Latexmk: Examining '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.fls'
 Latexmk: Examining '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.log'
@@ -1945,7 +2050,7 @@ Changed files or newly in use/created:
   /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.aux
 
 ------------
-Run number 1 of rule 'bibtex /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format'
+Run number 2 of rule 'bibtex /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format'
 ------------
 Latexmk: Change directory to '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/'.
 To assist finding of files in document directory, I set
@@ -2291,12 +2396,15 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.134 
-       [1{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.
-enc}] (../../2_analysis/2.2_descriptives/output/msca_gf_share.tex)
-(../../2_analysis/2.2_descriptives/output/msca_noise_share.tex) [2] [3]
-[4] [5] [6] [7] (../../2_analysis/2.1_theory/output/sorting.tex) [8] [9]
-[10] (../../2_analysis/2.1_theory/output/partial_eq.tex
+l.185   \item I
+               n 2025, the social sciences and humanities accounted for 22.2...
+[1] (../../2_analysis/2.2_descriptives/output/msca_gf_share.tex)
+(../../2_analysis/2.2_descriptives/output/msca_award_shares.tex)
+Overfull \hbox (10.84302pt too wide) in paragraph at lines 49--193
+ [][] 
+[2{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc}]
+[3] [4] [5] [6] [7] [8] (../../2_analysis/2.1_theory/output/sorting.tex)
+[9] [10] [11] (../../2_analysis/2.1_theory/output/partial_eq.tex
 Overfull \hbox (0.8769pt too wide) in paragraph at lines 101--104
  [][] 
 
@@ -2308,44 +2416,45 @@ Overfull \hbox (10.17624pt too wide) in paragraph at lines 82--85
 
 Overfull \hbox (12.78235pt too wide) in paragraph at lines 163--166
  [][] 
-) [11] [12] (../../2_analysis/2.1_theory/output/payline_rise.tex)
-(../../2_analysis/2.1_theory/output/tab_dists.tex [13]) [14] [15] [16] [17]
-(../../2_analysis/2.1_theory/output/noise_rotation_a.tex) [18]
+) [12] [13] (../../2_analysis/2.1_theory/output/payline_rise.tex)
+(../../2_analysis/2.1_theory/output/tab_dists.tex [14]) [15] [16] [17] [18]
+(../../2_analysis/2.1_theory/output/noise_rotation_a.tex) [19]
 (../../2_analysis/2.1_theory/output/noise_rotation_b.tex)
-(../../2_analysis/2.1_theory/output/noise_rotation_c.tex) [19] [20]
-(../../2_analysis/2.1_theory/output/qq_top.tex) [21] [22]
-(../../2_analysis/2.1_theory/output/qq_diagonal.tex) [23]
-(../../2_analysis/2.1_theory/output/oc_noise_shift.tex) [24]
-(../../2_analysis/2.1_theory/output/br_shift.tex) [25] [26]
+(../../2_analysis/2.1_theory/output/noise_rotation_c.tex) [20] [21]
+(../../2_analysis/2.1_theory/output/qq_top.tex) [22] [23]
+(../../2_analysis/2.1_theory/output/qq_diagonal.tex) [24]
+(../../2_analysis/2.1_theory/output/oc_noise_shift.tex) [25]
+(../../2_analysis/2.1_theory/output/br_shift.tex) [26] [27]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 567.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 567.
+(hyperref)                removing `math shift' on input line 634.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 567.
+(hyperref)                removing `superscript' on input line 634.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 567.
+(hyperref)                removing `superscript' on input line 634.
 
-[27] [28]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 634.
+
+[28] [29]
 
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 614.
+(hyperref)                than one, level fixed on input line 681.
 
-[29] (../../2_analysis/2.1_theory/output/field_pair.tex
+[30] (../../2_analysis/2.1_theory/output/field_pair.tex
 Overfull \hbox (0.72565pt too wide) in paragraph at lines 70--73
  [][] 
 
 Overfull \hbox (0.72481pt too wide) in paragraph at lines 214--217
  [][] 
-) [30] [31] [32] (./Appendix.tex [33]
-(../../2_analysis/2.1_theory/output/qq_rays.tex
+) [31] [32] (../../2_analysis/2.2_descriptives/output/msca_noise_pair.tex)
+[33] [34] (../../2_analysis/2.2_descriptives/output/msca_upper_tail.tex)
+[35] [36] (./Appendix.tex [37] (../../2_analysis/2.1_theory/output/qq_rays.tex
 Overfull \hbox (2.01907pt too wide) in paragraph at lines 140--143
  [][] 
 
@@ -2354,9 +2463,9 @@ Overfull \hbox (2.01907pt too wide) in paragraph at lines 220--223
 
 Overfull \hbox (2.01907pt too wide) in paragraph at lines 385--388
  [][] 
-) [34] [35] (../../2_analysis/2.1_theory/output/qq_orders.tex) [36]
-(../../2_analysis/2.1_theory/output/qq_proof12.tex) [37]
-Overfull \hbox (71.31372pt too wide) in paragraph at lines 261--263
+) [38] [39] (../../2_analysis/2.1_theory/output/qq_orders.tex) [40]
+(../../2_analysis/2.1_theory/output/qq_proof12.tex) [41]
+Overfull \hbox (71.31372pt too wide) in paragraph at lines 262--264
 \T1/ntxtlf/m/n/12 pre-served un-der scalar trans-la-tions, it fol-lows that $\O
 ML/ntxmi/m/it/12 u \LMS/ntxsy/m/n/12 7! \OML/ntxmi/m/it/12 Q\LMS/ntxsy/m/n/12 ¹
 \OML/ntxmi/m/it/12 u\LMS/ntxsy/m/n/12 j»\OML/ntxmi/m/it/12 ^^T\LMS/ntxsy/m/n/12
@@ -2368,7 +2477,7 @@ mi/m/it/12 ; \LMS/ntxsy/m/n/12 1ººj»\OML/ntxmi/m/it/12 ^^T\LMS/ntxsy/m/n/12 ¹\O
 ML/ntxmi/m/it/12 OC\LMS/ntxsy/m/n/12 º\OML/ntxmi/m/it/12 ; \LMS/ntxsy/m/n/12 1º
 º$
 
-Overfull \hbox (63.37076pt too wide) in paragraph at lines 261--263
+Overfull \hbox (63.37076pt too wide) in paragraph at lines 262--264
 \OML/ntxmi/m/it/12 U[]\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 ^^T\LMS/ntxsy/m/n/1
 2 ¹\OML/ntxmi/m/it/12 OC\LMS/ntxsy/m/n/12 º Ï \OML/ntxmi/m/it/12 u[]\LMS/ntxsy/
 m/n/12 j»\OML/ntxmi/m/it/12 ^^T\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 OC\LMS/ntx
@@ -2381,53 +2490,53 @@ ore fol-lows that $\OML/ntxmi/m/it/12 Q[]\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12
 ^^T\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 OC\LMS/ntxsy/m/n/12 ºj»\OML/ntxmi/m/it
 /12 ^^T\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 OC\LMS/ntxsy/m/n/12 º\OML/ntxmi/m/
 it/12 ; \LMS/ntxsy/m/n/12 1ºº ^^T
-[38] [39]
-Overfull \hbox (9.41284pt too wide) in paragraph at lines 315--317
+[42] [43]
+Overfull \hbox (9.41284pt too wide) in paragraph at lines 316--318
 \T1/ntxtlf/m/n/12 left trun-cated at dif-fer-ent points. Since $\OML/ntxmi/m/it
 /12 g$ \T1/ntxtlf/m/n/12 is log-concave, The-o-rem [][]A2[][](3) gives $\OML/nt
 xmi/m/it/12 U[]\LMS/ntxsy/m/n/12 ¹^^Aj¹^^@1\OML/ntxmi/m/it/12 ; ^^T\LMS/ntxsy/m
 /n/12 ¹\OML/ntxmi/m/it/12 OC\LMS/ntxsy/m/n/12 º¼º ^^T[]
-[40] [41] [42]
-Overfull \hbox (92.19089pt too wide) in paragraph at lines 376--382
+[44] [45] [46]
+Overfull \hbox (92.19089pt too wide) in paragraph at lines 377--383
 [][]\T1/ntxtlf/b/n/12 Proposition A2 \T1/ntxtlf/m/n/12 (Mul-ti-ple Field Sta-bi
 l-ity)\T1/ntxtlf/b/n/12 . []\T1/ntxtlf/m/it/12 Fix a sta-ble pro-por-tional al-
 lo-ca-tion equi-lib-rium $\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 ^^U[]; ^^U[]; \
 LMS/ntxsy/m/n/12 ¹[]\OML/ntxmi/m/it/12 ; []\LMS/ntxsy/m/n/12 º[]º$\T1/ntxtlf/m/
 it/12 .
-[43] [44] [45]
+[47] [48] [49]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 439.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\Psi' on input line 439.
+(hyperref)                removing `math shift' on input line 440.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 439.
+(hyperref)                removing `\Psi' on input line 440.
 
-[46] [47]
-Overfull \hbox (21.24194pt too wide) detected at line 532
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 440.
+
+[50] [51]
+Overfull \hbox (21.24194pt too wide) detected at line 533
 []
 
-Overfull \hbox (17.62482pt too wide) in paragraph at lines 532--532
+Overfull \hbox (17.62482pt too wide) in paragraph at lines 533--533
 [][] 
-[48] [49] [50] [51]
-Overfull \hbox (5.91322pt too wide) detected at line 709
+[52] [53] [54] [55]
+Overfull \hbox (5.91322pt too wide) detected at line 710
 []
 
-Overfull \hbox (17.62482pt too wide) in paragraph at lines 709--709
+Overfull \hbox (17.62482pt too wide) in paragraph at lines 710--710
 [][] 
-[52] [53] [54]
-Overfull \hbox (37.49393pt too wide) detected at line 792
+[56] [57] [58]
+Overfull \hbox (37.49393pt too wide) detected at line 793
 []
 
-Overfull \hbox (17.62482pt too wide) in paragraph at lines 792--792
+Overfull \hbox (17.62482pt too wide) in paragraph at lines 793--793
 [][] 
-[55]) [56]
+[59]) [60]
 (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.bbl
-[57])) [58]
+[61])) [62]
 (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.aux
 (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Appendix.aux)) )
 (see the transcript file for additional information)</usr/local/texlive/2026/te
@@ -2444,12 +2553,10 @@ ve/2026/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb></usr/local/texlive/2026/
 texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/local/texlive/2026/texmf-dis
 t/fonts/type1/public/newtx/ztmri.pfb>
 Output written on /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Wr
-iteup_format.pdf (59 pages, 709430 bytes).
+iteup_format.pdf (63 pages, 729911 bytes).
 SyncTeX written on /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.synctex.gz.
 Transcript written on /Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_forma
 t/Writeup_format.log.
-Latexmk: Moving '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.pdf' to '/Users/nazrul/AimingHigh/4_paper/output/Writeup_format.pdf'
-Latexmk: Moving '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.synctex.gz' to '/Users/nazrul/AimingHigh/4_paper/output/Writeup_format.synctex.gz'
 Latexmk: Getting log file '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.log'
 Latexmk: Examining '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.fls'
 Latexmk: Examining '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.log'
@@ -2459,6 +2566,9 @@ Latexmk: Using bibtex to make bibliography file(s).
   ===Source file '/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.bbl' for 'pdflatex'
 Latexmk: Found bibliography file(s):
   ./references.bib
-Latexmk: All targets (/Users/nazrul/AimingHigh/4_paper/output/Writeup_format.pdf) are up-to-date
+Latexmk: All targets (/Users/nazrul/AimingHigh/4_paper/output/aux/Writeup_format/Writeup_format.pdf) are up-to-date
+------------
+Running 'cp ../output/aux/Writeup_format/Writeup_format.pdf ../output/aux/Writeup_format/Writeup_format.synctex.gz ../output/'
+------------
 
-Making 4_paper: finished 2026-12-13 13:43:11
+Making 4_paper: finished 2026-12-16 10:55:15

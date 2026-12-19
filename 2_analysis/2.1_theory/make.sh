@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Module 2.1_theory: the theory figures and tables of the paper, written to output/.
-#   - source/generate_figures.py computes every TikZ figure from the model. The build is
+#   - source/generate_figures.py computes every TikZ figure from the model, and the slides'
+#     tables of distributions with the Psi property (dists_psi_slide) and with unbounded
+#     support (dists_unbounded_slide), and the slides' QQ plot of Mills-ratio curvature
+#     (qq_mills_slide) and a slide-sized copy of qq_diagonal (qq_diagonal_slide). The build is
 #     incremental: only figures that are new or whose code changed are rebuilt.
 #         bash make.sh              new or changed figures only
 #         bash make.sh NAME ...     just these figures (see generate_figures.py --list)

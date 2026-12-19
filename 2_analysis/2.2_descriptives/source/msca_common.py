@@ -75,14 +75,15 @@ def agreement(codes, q=N_GRADES, power=0.25):
 
 # ---------------------------------------------------------------- point labels
 def place_labels_clear(pts, xbars, ybars, line, legend, w_cm, h_cm, names, char_w=0.23, lab_h=0.32,
-                       extra_lines=()):
+                       extra_lines=(), pinned=None):
     """Label centre for each point, chosen to keep the label clear of every confidence interval
     (bars and caps), every marker, the fitted line, any extra lines, the legend and the other labels.
 
     All positions are in normalised axis units: pts {name: (u, v)}; xbars, ybars {name: half-width
     of the confidence interval}; line and each of extra_lines ((u0, v0), (u1, v1)); legend (u0, v0, u1, v1)
-    or None. w_cm, h_cm: plot-area size; char_w, lab_h: label size in cm. Returns {name: (u, v)}
-    label centres."""
+    or None. w_cm, h_cm: plot-area size; char_w, lab_h: label size in cm. pinned {name: (dx, dy)}:
+    labels placed by hand, as offsets in cm from the point, which the others avoid. Returns
+    {name: (u, v)} label centres."""
     P = {f: (u * w_cm, v * h_cm) for f, (u, v) in pts.items()}
     segs = []                                                # (x0, y0, x1, y1, weight, owner)
     for f, (x, y) in P.items():
@@ -129,11 +130,15 @@ def place_labels_clear(pts, xbars, ybars, line, legend, w_cm, h_cm, names, char_
 
     placed, out, todo = {}, {}, set(P)
     box = lambda cd: (cd[0] - cd[2] / 2, cd[1] - cd[3] / 2, cd[0] + cd[2] / 2, cd[1] + cd[3] / 2)
+    pinned = pinned or {}
+    for f, (dx, dy) in pinned.items():
+        out[f] = (P[f][0] + dx, P[f][1] + dy, char_w * len(names[f]), lab_h)
+        placed[f] = box(out[f]); todo.remove(f)
     while todo:                                              # most constrained label first
         best = {f: min(candidates(f), key=lambda cd: penalty(f, cd, placed)) for f in todo}
         f = max(sorted(todo), key=lambda f: penalty(f, best[f], placed))
         placed[f] = box(best[f]); out[f] = best[f]; todo.remove(f)
-    for f in sorted(P):                                      # one pass with every other label fixed
+    for f in sorted(set(P) - set(pinned)):                   # one pass with every other label fixed
         others = {k: v for k, v in placed.items() if k != f}
         cd = min(candidates(f), key=lambda cd: penalty(f, cd, others))
         placed[f] = box(cd); out[f] = cd

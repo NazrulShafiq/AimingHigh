@@ -1,0 +1,591 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
+\usepackage{indentfirst,csquotes}
+\usepackage{etoolbox}
+\usepackage{amssymb,amsthm,amsmath}
+\usepackage{xcolor,paralist,hyperref,titlesec,fancyhdr,etoolbox}
+% define a dark green used across figures
+\definecolor{darkgreen}{rgb}{0.0,0.45,0.13}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{bbm}
+\usepackage{etoolbox}
+\usepackage{thmtools}
+\usepackage{stmaryrd} % for \bigtimes
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{decorations.markings}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\usepackage{marginnote}
+\usepackage{enumitem}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+
+%%%%%%%%%%%%%%%%%%%%%%% Margins
+\usepackage[a4paper, top = 1cm, bottom = 2cm, left = 2cm, right = 2cm]{geometry}
+
+%%%%%%%%%%%%%%%%%%%%%%% Environments
+\newtheorem{theorem}{Theorem}[]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+%%%%%%%%%%%%%%%%%%%%%%% Footnotes
+\hypersetup{colorlinks=true, linkcolor=blue, filecolor=black, urlcolor=black }
+
+%%%%%%%%%%%%%%%%%%%%%%% Line-Spacing + Spacing Between Paragraphs
+\linespread{1.0}
+\setlength{\parskip}{0.5em}
+\newcommand{\Hquad}{\hspace{0.5em}}
+
+%%%%%%%%%%%%%%%%%%%%%%% Equation Spacing
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+%%%%%%%%%%%%%%%%%%%%%%% Sections
+\makeatletter
+\providecommand{\@secnumpunct}{\quad} % Section title formatting
+\renewcommand{\l@section}{\@tocline{1}{0pt}{1.5em}{2.3em}{}} % Table of Content Formatting
+\renewcommand{\@secnumfont}{\bfseries} % Force amsart to display section numbers
+\makeatother
+\titleformat{\section}
+  [block]
+  {\normalfont\Large\bfseries}
+  {\thesection}
+  {1em}
+  {}
+\titleformat{\subsection}
+  [block]
+  {\normalfont\large\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+%%%%%%%%%%%%%%%%%%%%%%% Page Number Formatting
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}  % Page number at bottom center
+\fancyfoot[R]{\footnotesize Nazrul Shafiq bin Shahril Effendi \; \today}
+\renewcommand{\headrulewidth}{0pt}  % Remove header rule line
+\setlength{\footskip}{13.0pt}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \fancyfoot[R]{\footnotesize Nazrul Shafiq bin Shahril Effendi \; \today}
+    \renewcommand{\headrulewidth}{0pt}%
+}
+
+\begin{document}
+\tableofcontents
+\newpage
+
+\section{Basic Setup}
+
+\begin{assumption}\label{assumption2}
+Henceforth, let $f_i, i=1,2$ denote a density with connected support $(-\infty,\bar{\varepsilon}_i)$ that is log-concave on this connected support. $\kappa_i\in(0,1)$ be the cost benefit ratio in field $i$ and let $\sigma_1,\sigma_2\in(0,\infty)$. Let $N_1,N_2\in \{N_L, N_H\}$ denote the size of field 1 and 2 respectively with $N_H > N_L$. 
+\end{assumption}
+
+
+\subsubsection{ERC Budget Allocation Rules}: An evaluator has a budget of $B$ grants and must allocate this budget across two scientific fields $i=1,2$. Specifically, the evaluator can commit to a budget allocation rule $\mathcal{B}=(\mathcal{B}_1,\mathcal{B}_2):[0,N_H]^2 \rightarrow [0,B]^2$ with $\mathcal{B}_1 + \mathcal{B}_2 = B$ that automatically allocates a budget to each field based on the observed number of applicants $(x_1,x_2)$ in each field. A special class of budget allocation rules are the subproportional allocation rules, defined below.
+
+\begin{definition}[Subproportional Budget Allocation Rule]\label{}
+A budget allocation rule $\mathcal{B}=(\mathcal{B}_1,\mathcal{B}_2):[0,n_H]^2\backslash \{(0,0)\}\rightarrow [0,B]^2$ with $\mathcal{B}_1 + \mathcal{B}_2 = B$ is said to be subproportional iff the following are satisfied:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item The map $(x_1,x_2)\mapsto \mathcal{B}(x_1,x_2)$ is continuous on $[0,1]^2\backslash \{(0,0)\}$. 
+   \item Budget per applicant in field $i$ is strictly decreasing in the number of applicants to field $i$:
+   \begin{align*}
+        \dfrac{\partial }{\partial x_i}\left(\dfrac{\mathcal{B}_i(x_1,x_2)}{x_i}\right) < 0\quad \forall (x_1,x_2)\in(0,1)^2, i=1,2
+   \end{align*} 
+   \item Budget per applicant in field $i$ is non-increasing in the number of applicants to the other field $-i$:
+   \begin{align*}
+        \dfrac{\partial}{\partial x_{-i}}\left(\dfrac{\mathcal{B}_i(x_1,x_2)}{x_i}\right) \leq 0 \quad \forall (x_1,x_2)\in(0,1)^2, i=1,2
+   \end{align*}
+   \item Own field effects dominate cross-field effects:
+   \begin{align*}
+        \dfrac{\partial }{\partial x_1}\left(\dfrac{\mathcal{B}_1(x_1,x_2)}{a_1}\right)\dfrac{\partial }{\partial x_2}\left(\dfrac{\mathcal{B}_2(x_1,x_2)}{x_2}\right) - \dfrac{\partial }{\partial x_1}\left(\dfrac{\mathcal{B}_2(x_1,x_2)}{x_2}\right)\dfrac{\partial }{\partial x_2}\left(\dfrac{\mathcal{B}_1(x_1,x_2)}{x_1}\right) \geq 0 \quad \forall (x_1,x_2)\in(0,1)^2
+   \end{align*}
+\end{enumerate}
+Denote the collection of all subproportional budget allocation rules by $\Sigma^{SPA}$. 
+\end{definition}
+
+\begin{example} Some examples of SPA rules:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+    \item (Fixed Share Rule): For some $\lambda \in [0,1]$, define:
+    \begin{align*}
+        \mathcal{B}_1(x_1,x_2) = \lambda B\quad \mathcal{B}_1(x_1,x_2) = (1-\lambda)B
+    \end{align*}
+   \item (Shifted Quasi-Proportional Allocation): For $\rho\in [0,1]$ and $\delta\geq 0$, define:
+   \begin{align*}
+        \mathcal{B}_i(x_1,x_2) = \dfrac{(x_i + \delta)^{\rho}}{(x_1+\delta)^{\rho} + (x_2+\delta)^{\rho}}B \quad i=1,2
+   \end{align*}
+   For $\delta=0$, we obtain the class of quasiproportional allocation rules. For $\delta=0, \rho=1$ we obtain the proportional allocation rule. Henceforth, we refer to $\delta$ as the shift parameter, and $\rho$ as the tilt parameter. 
+   \item (Proportional Allocation with Floor): For $\lambda\in[0,1]$, define:
+   \begin{align*}
+    \mathcal{B}_i(x_1,x_2) = B\left[\dfrac{1-\lambda}{2} + \lambda \dfrac{x_i}{x_1+x_2}\right] \quad i=1,2
+   \end{align*}
+   \item (Linear Rule): For $\eta \in [0, B/4]$, define the linear allocation rule by:
+   \begin{align*}
+        \mathcal{B}_1(x_1,x_2) = \dfrac{B}{2} + \eta(x_1 - x_2) \quad \mathcal{B}_1(x_1,x_2) = \dfrac{B}{2} + \eta(x_2 - x_1)
+   \end{align*}
+   Whenever $\eta \leq B/4$, this allocation rule is subproportional. Henceforth, we refer to $\eta$ as the slope parameter. 
+\end{enumerate}
+\end{example}
+
+\subsubsection{Distribution of Applicant Merit}: There are two fields $i=1,2$ where the distribution of types $G_i$ is assumed to admit a lebesgue density $g_i$ with connected support $(\underline{\theta}_i,\bar{\theta}_i)$ , and where $g_i$ is assumed to be continuous on this connected support with strictly increasing hazard rate on this connected support. Denote $\Delta$ the collection of all such distributions satisfying the above assumptions. After the evaluator has committed to a budget allocation rule $\mathcal{B}\in \Sigma^{SPA}$ and for two given distributions $G_1,G_2\in \Delta$ of applicant merit, the equilibrium application rate is the $(a_i^*((N_i,G_i)_{i=1,2},\mathcal{B}))_{i=1,2}$ that equalizes total awards with allocated budget:
+\begin{align}\label{eq:equilibrium}
+    N_i\cdot A_i(a_1|G_1) = \mathcal{B}_1(N_1a_1,N_2a_2) \quad N_i\cdot A_i(a_2|G_2) = \mathcal{B}_2(N_1a_1,N_2a_2)
+\end{align}
+Where $A_i(a|G)$ refers to the number of grants awarded to a field with an application rate of $a$ and type distribution $G\in \Delta$:
+\begin{align}\label{}
+    A_i(a|G) := \int_{G^{-1}(1-a)}^{\infty}\bar{F}_i\left(F_i^{-1}(1-\kappa_i) - \dfrac{\theta-G^{-1}(1-a)}{\sigma_i}\right) \,dG(\theta)
+\end{align}
+Uniqueness and stability of equilibria are guaranteed by the assumption that $G_1,G_2\in\Delta$ both have increasing hazard rate, and that the evaluator chooses a subproportional allocation rule. In particular, Adda and Ottaviani show that:
+
+\begin{proposition}[Adda \& Ottaviani (2024)]\label{}
+If $\mathcal{B}\in \Sigma^{SPA}$, then for any $G_1,G_2\in \Delta$, there is a unique equilibrium applicantion rate (and thus number of applicants) in both fields (i.e. there is a unique solution to the equations \eqref{eq:equilibrium}). Moreover, this unique equilibrium is globally stable. Henceforth, denote $ a_i^*((\kappa_i,G_{i,n})_{i=1,2},\mathcal{B})$ the unique equilibrium application rate in field $i\in\{1,2\}$. 
+\end{proposition}
+
+\subsubsection{Payoffs (Maxmin Payoff)}: If the evaluator chooses budget allocation rule $\mathcal{B}\in \Sigma^{SPA}$ and given type distributions $G_1,G_2\in \Delta$, the payoff of the evaluator is given by the total (percentile normalized) quality of accepted applicants. 
+\begin{align}\label{}
+    V((N_i, G_i)_{i=1,2},\mathcal{B}) = \sum_{i=1,2}\int_{t_i^*}^{\infty}N_i\cdot G_i(\theta)\cdot\bar{F}_i\left(F^{-1}_i(1-c/v) - \dfrac{\theta-t_i^*}{\sigma_i}\right) \,dG_i(\theta)
+\end{align}
+Where $t_i^*= G_i^{-1}(1-a_i^*((N_i,G_i)_{i=1,2},\mathcal{B}))$. The evaluator knows that the distribution of applicant merit are elements of $\Delta$, but does not know the exact distributions of applicant merit within each field. The evaluator thus judges a subproportional rule according to its worst case payoff:
+\begin{align*}
+    V^*(\mathcal{B},\kappa_1,\kappa_2) = \inf_{G_1,G_2\in \Delta}V((N_i, G_i)_{i=1,2},\mathcal{B})
+\end{align*}
+However, suppose further that the evaluator knows that one field has a large field size $N_H$ and another field has a low field size $N_L<N_H$, but does not know exactly which field is which. Assume that the evaluator wants to choose a subproportional rule that minimizes his worst case regret. Denote $\bar{V}(\mathcal{B})$ the worst case regret associated with subproportional rule $\mathcal{B}$:
+\begin{align*}
+    \bar{V}(\mathcal{B}) := \max_{(N_1,N_2)\in K} \left[\sup_{\mathcal{B}'\in \Sigma^{SPA}}V^*(\mathcal{B}',N_1, N_2) - V^*(\mathcal{B},N_1, N_2)  \right]
+\end{align*}
+With $K = \{(N_L,N_H), (N_H, N_L)\}$. The evaluator's problem amounts to choosing a subproportional rule that minimizes $\bar{V}(\mathcal{B})$. 
+
+% \subsubsection{Payoffs (Minmax Regret)}: Alternatively, the ERC may not be so pessimistic. They may want to choose a subproportional budget allocation that minimizes their worst case regret. Denote $\bar{V}(\mathcal{B})$ the worst case regret associated with subpoportional rule $\mathcal{B}$:
+% \begin{align*}
+%     \bar{V}(\mathcal{B}) := \sup_{G_1,G_2\in \Delta}\left[\sup_{\mathcal{B}'\in \Sigma^{SPA}}V(G_1,G_2,\mathcal{B}') - V(G_1,G_2,\mathcal{B})\right]
+% \end{align*}
+% Thus, the ERC's problem amounts to choosing a subproportional rule that minimizes $\bar{V}(\mathcal{B})$:
+% \begin{align*}
+%     \mathcal{B}^*\in \argmin_{\mathcal{B}\in \Sigma^{SPA}} \bar{V}(\mathcal{B})
+% \end{align*}
+
+
+
+
+\newpage
+\section{Lemmas and Propositions}
+
+\begin{proposition}[Graphical Representation of the Feasibility Set]\label{prop:feasibility_correspondence}
+Suppose that assumption \ref{assumption2} holds. For each SPA rule $\mathcal{B}\in \Sigma^{SPA}$, define the following \textbf{feasibility correspondence}:
+\begin{align*}
+    \Gamma(\mathcal{B}, N_1, N_2) := \left\{(a_1,a_2)\in(0,1)^2 : \dfrac{c}{v}< \dfrac{\mathcal{B}_i(N_1a_1,N_2a_2)}{N_ia_i} < 1 \quad i=1,2\right\}
+\end{align*}
+We argue that it coincides with the set of equilibrium applications possibly generated by some $G_1,G_2\in \Delta$. Formally, we have that:
+\begin{align}\label{}
+    \Gamma(\mathcal{B},N_1,N_2) = \left\{(a_i^*((N_i,G_i)_{i=1,2},\mathcal{B}))_{i=1,2}: G_1,G_2\in \Delta\right\}
+\end{align}
+\end{proposition}
+
+\begin{proposition}\label{prop:main_result}
+Suppose that assumption \ref{assumption2} holds. For each $\mathcal{B}\in \Sigma^{SPA}$, we have that:
+\begin{align}\label{eq:main_result}
+    V^*(\mathcal{B},N_1,N_2) &= \inf_{(a_1,a_2)\in \Gamma(\mathcal{B},N_1, N_2)}\left[\left(1 - \dfrac{a_1}{2}\right)B_1(N_1a_1,N_2a_2) + \left(1 - \dfrac{a_2}{2}\right)B_2(N_1a_1,N_2a_2)\right] 
+\end{align} 
+\end{proposition}
+
+\begin{lemma}\label{lemma:1}
+Suppose that assumption \ref{assumption2} holds. Let $H_{m,n}$ denote the normal distribution $N(m,n^{-2})$ left truncated so that it has support $(0,\infty)$. It admits density:
+\begin{align*}
+    h_{m,n}(u) = 1(u>0) \dfrac{1}{n^{-1}\Phi(mn)}\phi\left(n[u - m]\right) \quad u\in \mathbb{R}
+\end{align*}
+Where $\Psi,\phi$ are the CDF and density of $N(0,1)$, respectively. Denote $\gamma_{m,n}$ the hazard rate of this distribution. Fix a SPA rule $\mathcal{B}\in \Sigma^{SPA}$ and fix some $(\bar{a}_1,\bar{a}_2)\in \Gamma(\mathcal{B},N_1,N_2)$. Define $\lambda_i = \mathcal{B}_i(N_1\bar{a}_1,N_2\bar{a}_2)/(N_i\bar{a}_i)$. We have that for each $i=1,2$:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item \label{lemma:existence_of_point} For each fixed $n$, there exists unique $m_i(n)\in \mathbb{R}$ such that:
+   \begin{align*}
+        \int_{0}^{1} \bar{F}_i\left(F_i^{-1}(1-\kappa_i) - \dfrac{H_{m_i(n),n}^{-1}(q)}{\sigma_i}\right) \,dq = \lambda_i
+   \end{align*}
+   \item \label{lemma:residual_life_construction} There exists a $L_{i,n}<0$ and a distribution $G_{i,n}\in \Delta$ with support $(L_{i,n},\infty)$ such that its residual life distribution truncated at $G_{i,n}^{-1}(1-\bar{a}_i)$ coincides with $H_{m_i(n),n}$. That is:
+   \begin{align*}
+        \mathbb{P}_{\theta\sim G_{i,n}}[\theta - G^{-1}_{i,n}(1-\bar{a}_i) \leq u | \theta\geq G^{-1}_{i,n}(1-\bar{a}_i)] = H_{m_i(n),n}(u) \quad \forall u\in \mathbb{R}
+   \end{align*}  
+   \item \label{lemma:weak_convergence_1} Let $u_{i,\lambda}$ be the unique solution to $\bar{F}_i(F^{-1}_i(1-\kappa_i) - u/\sigma_i) = \lambda_i$. We have that $\lim_{n\rightarrow \infty} m_i(n) = u_{i,\lambda_i}$. 
+   \item \label{lemma:weak_convergence_2} We have that $H_{m_i(n),n}$ converges weakly to the dirac measure concentrated at $u_{i,\lambda}$ as $n\rightarrow \infty$. 
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}\label{}
+Suppose that assumption \ref{assumption2} holds. Consider the setting of lemma \ref{lemma:1}. We have that:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item \label{lemma:equilibrium} For each $i=1,2$, we have that $\bar{a}_i = a_i^*((N_i,G_{i,n})_{i=1,2},\mathcal{B})$ for all $n\in \mathbb{N}$. 
+   \item \label{lemma:quantile_convergence} For each $i=1,2$ and $q\in(0,1)$, we have that $\lim_{n\rightarrow \infty} H_{m_i(n),n}^{-1}(q) = u_{i,\lambda_i}$. 
+   \item \label{lemma:convergence} We have that:
+   \begin{align*}
+        \lim_{n\rightarrow \infty} V((N_i,G_{i,n})_{i=1,2}, \mathcal{B}) = B - \dfrac{1}{2}[\bar{a}_1 \mathcal{B}_1(N_1\bar{a}_1,N_2\bar{a}_2) + \bar{a}_2 \mathcal{B}_2(N_1\bar{a}_1, N_2\bar{a}_2)]
+   \end{align*} 
+\end{enumerate}
+\end{lemma}
+
+% \begin{remark} The intuition for the result: Fix some $(\bar{a}_1,\bar{a}_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)$. The worst case payoff is exactly attained when, among applicants in each field, the type distribution $G_i$ is chosen such that the probability of obtaining a grant for the lowest applicant type $G^{-1}_i(1-\bar{a}_i)$ is essentially equal to that of the highest applicant type $\bar{\theta}_i$\footnote{Why does this lead to the worst case? Intuitively, one might think that the worst case is attained by making lower applicant types have higher winning probability than higher applicant types. However, MLRP rules out this possibility. Thus, subject to the constraint that higher applicant types must have a winning probability at least as high as a lower applicant type, the worst case is attained when we equalize the winning probabilitiy of high applicant types with that of low applicant types}. That is, the distribution of winning probability is (approximately) dirac at exactly $\mathcal{B}_i(\bar{a}_1,\bar{a}_2)/\bar{a}_i$. It does not depend on noise because we can always construct a type distribution that yields a distribution of winning probabilities that is (approximately) dirac at $\mathcal{B}_i(\bar{a}_1,\bar{a}_2)/\bar{a}_i$. In this case, the worst case payoff associated with equilibrium applicants $(\bar{a}_1,\bar{a}_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)$ is:
+% \begin{align*}
+%     B-\dfrac{1}{2}[\bar{a}_1 \mathcal{B}_1(\bar{a}_1,\bar{a}_2) + \bar{a}_2 \mathcal{B}_2(\bar{a}_1,\bar{a}_2)]
+% \end{align*}
+% The worst case payoff across all equilibrium applicants $(\bar{a}_1,\bar{a}_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)$ is thus the infimum of this quantity:
+% \begin{align*}
+%     B - \dfrac{1}{2}\sup_{(a_1,a_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)}\left[a_1 \mathcal{B}_1(a_1,a_2) + a_2 \mathcal{B}_2(a_1,a_2) \right]
+% \end{align*}
+% \end{remark}
+
+\begin{proposition}[Upper Bound for Worst Case Payoff]\label{prop:upper_bound_worstcase}
+Suppose that assumption \ref{assumption2} holds. Then we have that, for all $\mathcal{B}\in \Sigma^{SPA}$, the following holds:
+\begin{align}\label{eq:upper_bound}
+    V^*(\mathcal{B},N_1,N_2) \leq B - \dfrac{1}{2}\min_{x\in [0, B]}\left[x\min\left\{1, \dfrac{x}{N_1(c/v)}\right\} + (B-x)\min\left\{1, \dfrac{B-x}{N_2(c/v)}\right\}\right]
+\end{align}
+\end{proposition}
+
+\begin{lemma}\label{}
+Suppose that assumption \ref{assumption2} holds. Under the assumption that $\kappa_1+\kappa_2\geq B$, we have that:
+\begin{align*}
+    \min_{x\in [0, B]}\left[x\min\left\{1, \dfrac{x}{\kappa_1}\right\} + \right.&\left. (B-x)\min\left\{1, \dfrac{B-x}{\kappa_2}\right\}\right] \\ 
+    &= \begin{cases} \dfrac{B^2}{\kappa_1 + \kappa_2} & 0 < B \leq \dfrac{\kappa_1+\kappa_2+\sqrt{(\kappa_1+\kappa_2)\min\{\kappa_1,\kappa_2\}}}{2} \\ B - \dfrac{\max\{\kappa_1,\kappa_2\}}{4} & \dfrac{\kappa_1+\kappa_2+\sqrt{(\kappa_1+\kappa_2)\min\{\kappa_1,\kappa_2\}}}{2} < B \leq \kappa_1 + \kappa_2  \end{cases}
+\end{align*}
+\end{lemma}
+
+\begin{remark} For a subproportional allocation rule $\mathcal{B}\in \Sigma^{SPA}$, define:
+\begin{align*}
+    Z(\mathcal{B},\kappa_1,\kappa_2) := \left\{\left(\mathcal{B}_1(a_1,a_2)\left(1-\dfrac{a_1}{2}\right) , \mathcal{B}_2(a_1,a_2)\left(1 - \dfrac{a_2}{2}\right)  \right): (a_1,a_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)\right\}
+\end{align*}
+Now, define:
+\begin{align*}
+    H(\kappa_1,\kappa_2) = \left\{\left(x\left(1 - \dfrac{1}{2}\min\left\{1, \dfrac{x}{\kappa_1}\right\}\right), (B-x)\left(1 - \dfrac{1}{2}\min\left(1, \dfrac{B-x}{\kappa_2}\right)\right)\right): x\in [0,B]\right\}
+\end{align*}
+\end{remark}
+
+\begin{lemma}\label{}
+Suppose that assumption \ref{assumption2} holds. For $x\in [0,B]$, define:
+\begin{align*}
+    \phi(x, \kappa) := x\left(1 - \dfrac{1}{2}\min\left\{1, \dfrac{x}{\kappa}\right\}\right) 
+\end{align*}
+Under the assumption that $B>\max\{\kappa_1,\kappa_2\}$, we have that:
+\begin{gather*}
+    \phi(x,\kappa_1) =  x\left(1 - \dfrac{1}{2}\min\left\{1, \dfrac{x}{\kappa_1}\right\}\right) = \begin{cases} x - \dfrac{1}{2\kappa_1}x^2 & 0\leq x \leq \kappa_1 \\ \dfrac{x}{2} & \kappa_1<x\leq B \end{cases} \\ 
+    \phi(B-x, \kappa_2) = \begin{cases} \dfrac{B-x}{2} & 0\leq x \leq B-\kappa_2 \\ -\dfrac{x^2}{2\kappa_2} + x\left[\dfrac{B}{\kappa_2} - 1\right] + B\left[1 - \dfrac{B}{2\kappa_2}\right] & B-\kappa_2 < x \leq B \end{cases}
+\end{gather*}
+Thus, $x\mapsto \phi(x,\kappa_1)$ is continuous and strictly increasing on $[0,B]$, and $x\mapsto \phi(B-x,\kappa_2)$ is continuous and strictly decreasing on $[0,B]$. 
+\end{lemma}
+
+\begin{lemma}\label{}
+Suppose that assumption \ref{assumption2} holds and that $B>\max\{\kappa_1,\kappa_2\}$. Define the map $z\mapsto y(z|\kappa_1,\kappa_2)$ on $[0,B/2]$ by:
+\begin{align*}
+    y(z|\kappa_1,\kappa_2) := \begin{cases} B-1+\sqrt{1-2z} & 0\leq z \leq \dfrac{1}{2}[1 - (1-B+\kappa_2)^2] \\ (B-1+\sqrt{1-2z})\left(1 - \dfrac{B-1 + \sqrt{1-2z}}{2\kappa_2}\right) & \dfrac{1}{2}[1 - (1-B+\kappa_2)^2] < z \leq \dfrac{\kappa_1}{2} \\
+    (B-2z)\left(1 - \dfrac{B-2z}{2\kappa_2}\right) & \dfrac{\kappa_1}{2} < z \leq \dfrac{B}{2} \end{cases}
+\end{align*}
+We have that:
+\begin{align*}
+    H(\kappa_1,\kappa_2) = \left\{(z, y(z|\kappa_1,\kappa_2)): z\in [0,B]\right\}
+\end{align*}
+\end{lemma}
+
+\begin{lemma}\label{}
+Suppose that assumption \ref{assumption2} holds. Then we have that:
+\begin{align*}
+    \partial Z(\mathcal{B},\kappa_1,\kappa_2) \cap H(\kappa_1,\kappa_2) \neq \emptyset
+\end{align*}
+\end{lemma}
+
+\begin{lemma}\label{}
+Suppose that assumption \ref{assumption2} holds and that $B > \max\{\kappa_1,\kappa_2\}$. We have that if $(z_1,z_2)\in [0,B]^2$ is such that $z_1\in [0,B]$ but $z_2 < y(z_1|\kappa_1,\kappa_2)$, then $(z_1,z_2)\notin Z(\mathcal{B},\kappa_1,\kappa_2)$ for all $\mathcal{B}\in \Sigma^{SPA}$. 
+\end{lemma}
+
+\newpage
+\subsection{Proofs}
+
+\begin{proof}{[\textbf{Proposition} ~\ref{prop:feasibility_correspondence}]}
+Denote $E(\mathcal{B}) = \left\{( a_i^*((\kappa_i,G_{i,n})_{i=1,2},\mathcal{B}))_{i=1,2}: G_1,G_2\in \Delta\right\}$. It trivially follows that $E(\mathcal{B}) \subseteq \Gamma(\mathcal{B},\kappa_1,\kappa_2)$. Thus, it suffices to prove the reverse inclusion. Fix some $(\bar{a}_1,\bar{a}_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)$ and define $\lambda_i = \mathcal{B}_i(\bar{a}_1,\bar{a}_2)/\bar{a}_i$ for $i=1,2$. Denote $g_{\phi}$ the density of the $U(0,\phi)$ distribution, for $\phi>0$. Note that $G_{\phi}\in \Delta$ for each $\phi>0$. Fix some $i=1,2$. Note that:
+\begin{align*}
+    \dfrac{A_i(\bar{a}_i|G_{\phi})}{\bar{a}_i} &:= \int_{G_{\phi}^{-1}(1-\bar{a}_i)}^{\phi} \bar{F}_i\left(F_i^{-1}(1-\kappa_i) - \dfrac{\theta - G_{\phi}^{-1}(1-\bar{a}_i)}{\sigma_i}\right) \,dG_{\phi}(\theta) \\ 
+    &= \int_{0}^{1}\bar{F}_i\left(F_i^{-1}(1-\kappa_i) - \dfrac{\phi q\bar{a}_i}{\sigma_i}\right) \,dq
+\end{align*}
+Since $F_i$ admits a lebesgue density, $u\mapsto \bar{F}_i(u)$ is strictly decreasing and continuous. Thus, we have that:
+\begin{align*}
+    \lim_{\phi\rightarrow 0^+} \dfrac{A_i(\bar{a}_i|G_{\phi})}{\bar{a}_i} = \dfrac{c}{v} \quad \lim_{\phi\rightarrow \infty} \dfrac{A_i(\bar{a}_i|G_{\phi})}{\bar{a}_i} = 1
+\end{align*}
+Since $\lambda_i\in(0,1)$, continuity of $\phi\mapsto A_i(\bar{a}_i|G_{\phi})/\bar{a}_i$ implies the existence of some $\phi_i>0$ such that $\lambda_i = A_i(\bar{a}_i|G_{\phi_i})/\bar{a}_i$. We thus have that:
+\begin{align*}
+    \dfrac{A_i(\bar{a}_i|G_{\phi_i})}{\bar{a}_i} = \dfrac{\mathcal{B}_i(\bar{a}_1,\bar{a}_2)}{\bar{a}_i} \quad i=1,2
+\end{align*}
+It follows that $\bar{a}_i = a_i^*((\kappa_i, G_{\phi_i})_{i=1,2},\mathcal{B})$ for $i=1,2$. Thus, $(\bar{a}_1,\bar{a}_2)\in E(\mathcal{B})$. We have that $\Gamma(\mathcal{B},\kappa_1,\kappa_2)\subseteq E(\mathcal{B})$, as desired. 
+\end{proof}
+
+
+\begin{proof}{[\textbf{Proposition} ~\ref{prop:main_result} Inequality $\geq$]} Fix arbitrary $\mathcal{B}\in \Sigma^{SPA}$ and $\tilde{G}_1,\tilde{G}_2\in \Delta$. Denote $a_i^* = a_i^*((\kappa_i,\tilde{G}_i)_{i=1,2},\mathcal{B})$. Define $\psi_i$ by:
+\begin{align*}
+    \psi_i(a|G) = \int_{G^{-1}(1-a)}^{\infty}G(\theta)\bar{F}_i\left(F^{-1}_i(1-\kappa_i) - \dfrac{\theta - G^{-1}(1-a)}{\sigma_i}\right) \,dG(\theta) \quad a\in (0,1),G\in \Delta
+\end{align*}
+Let $H_{i}^{-1}(q|a_i^*) = \tilde{G}_i^{-1}(1-(1-q)a_i^*) - \tilde{G}^{-1}_i(1-a_i^*)$. We have that for $i=1,2$:
+\begin{align*}
+    \dfrac{\psi_i(a_i^*|\tilde{G}_i)}{a_i^*} 
+    &= \int_{0}^{1}[1-(1-q)a_i^*]\bar{F}_i\left(F_i^{-1}(1-\kappa_i) - \dfrac{H_{i}^{-1}(q|a_i^*)}{\sigma_i}\right) \,dq \\
+    &\geq \left[\int_{0}^{1}[1-(1-q)a_i^*]\,dq\right]\left[\int_{0}^{1}\bar{F}_i\left(F_i^{-1}(1-\kappa_i) - \dfrac{H_{i}^{-1}(q|a_i^*)}{\sigma_i}\right) \,dq\right] \\
+    &= \left[1-\dfrac{1}{2}a_i^*\right]\dfrac{B_i(a_1^*,a_2^*)}{a_i^*}
+\end{align*}
+Where the inequality follows by an application of Chebyshev's integral inequality because $q\mapsto 1-(1-q)a_i^*$ and $q\mapsto \bar{F}_i\left(F_i^{-1}(1-\kappa_i) - \dfrac{H_{i}^{-1}(q|a_i^*)}{\sigma_i}\right)$ are both weakly increasing in $q$. We thus have that:
+\begin{align}
+    \psi_1(a_1^*((\kappa_i,\tilde{G}_i)_{i=1,2},\mathcal{B})|\tilde{G}_1) + \psi_2(a_2^*((\kappa_i,\tilde{G}_i)_{i=1,2},\mathcal{B})|\tilde{G}_2) &\geq B - \dfrac{1}{2}\left[a_1^*B_1(a_1^*,a_2^*) + a_2^*B_2(a_1^*,a_2^*)\right] \notag \\
+    &\geq B - \dfrac{1}{2}\sup_{(a_1,a_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)}\left[a_1B_1(a_1,a_2) + a_2B_2(a_1,a_2)\right] \label{eq:ineq1}
+\end{align}
+Where the last inequality follows since $(a_1^*,a_2^*)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)$ (see proposition \ref{prop:feasibility_correspondence}). Since inequality \ref{eq:ineq1} holds for arbitrary  $\tilde{G}_1,\tilde{G}_2\in \Delta$, we have that:
+\begin{align*}
+    V^*(\mathcal{B}, \kappa_1,\kappa_2) &:= \inf_{G_1,G_2\in \Delta} \left[\psi_1(a_1^*((\kappa_i,\tilde{G}_i)_{i=1,2},\mathcal{B})|G_1) + \psi_2(a_2^*((\kappa_i,\tilde{G}_i)_{i=1,2},\mathcal{B})|G_2)\right] \\
+    &\geq B - \dfrac{1}{2}\sup_{(a_1,a_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)}\left[a_1B_1(a_1,a_2) + a_2B_2(a_1,a_2)\right]
+\end{align*}
+This establishes inequality $\geq$ for expression \ref{eq:main_result}.  
+\end{proof}
+
+\begin{proof}{[\textbf{Lemma} ~\ref{lemma:existence_of_point}]}
+Fix a SPA rule $\mathcal{B}\in \Sigma^{SPA}$ and an arbitrary $(\bar{a}_1,\bar{a}_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)$ and define $\lambda_i = \mathcal{B}_i(\bar{a}_1,\bar{a}_2)/\bar{a}_i$. Define:
+\begin{align*}
+    \zeta_i(m|n) = \int_{0}^{1}\bar{F}_i\left(F_{i}^{-1}(1-\kappa_i) - \dfrac{H_{m, n}^{-1}(q)}{\sigma_i}\right) \,dq
+\end{align*}
+Note that for each fixed $q\in(0,1), n\in \mathbb{N}$, we have:
+\begin{align*}
+    \lim_{m\rightarrow -\infty}H_{m,n}^{-1}(q) = 0 \quad \lim_{m\rightarrow \infty}H_{m,n}^{-1}(q) = \infty
+\end{align*}'
+Since $u\mapsto \bar{F}_i(u)$ is continuous, this implies that:
+\begin{align*}
+    \lim_{m\rightarrow -\infty}\zeta_i(m|n) = \kappa_i \quad \lim_{m\rightarrow \infty}\zeta_i(m|n) = 1
+\end{align*}
+Therefore, for each fixed $n\in \mathbb{N}$, since $m\mapsto \zeta_i(m|n)$ is continuous and strictly increasing, it follows that there exists a unique $m_i(n)\in \mathbb{R}$ such that $\zeta_i(m_i(n)|n) = \lambda_i$.
+\end{proof}
+
+\begin{proof}{[\textbf{Lemma} ~\ref{lemma:residual_life_construction}]}
+For fixed $n\in \mathbb{N}$, since $\gamma_{m_i(n),n}(0^+) := \lim_{u\rightarrow 0^+}\gamma_{m_i(n),n}(u) >0$\footnote{To see this, consider an arbitrary normal distribution $N(\mu,\sigma^2)$ left truncated at 0. It has density $f$ and distribution $F$ given by:
+\begin{align*}
+    f(t) = 1(t>0)\dfrac{1}{\sigma\Phi(\mu/\sigma)}\phi\left(\dfrac{t - \mu}{\sigma}\right) \quad F(t) = \begin{cases} 0 & t < 0 \\ \dfrac{\Phi\left((t-\mu)/\sigma\right) - \Phi(-\mu/\sigma)}{\Phi(\mu/\sigma)} & t\geq 0\end{cases}
+\end{align*}
+We have that $\lim_{t\rightarrow 0^+}f(t) = \dfrac{1}{\sigma\Phi(\mu/\sigma)}\phi\left(-\dfrac{\mu}{\sigma}\right)>0$. Moreover, $\lim_{t\rightarrow 0^+}\bar{F}(t)=1$. 
+It therefore follows that $\lim_{t\rightarrow 0^+}f(t)/\bar{F}(t) > 0$}, there exists $\kappa_{i,n}$ such that:
+\begin{align*}
+    0 < \kappa_{i,n} < \dfrac{\gamma_{m_i(n),n}(0^+)}{-\log \bar{a}_i}
+\end{align*}
+Now, letting $L_{i,n} = \dfrac{1}{\kappa_{i,n}}\log\left[1 + \dfrac{\kappa_{i,n}}{\gamma_{m_i(n),n}(0^+)}\log(\bar{a}_i)\right] < 0$\footnote{Note that $L_{i,n}$ is well-defined by our construction of $\kappa_{i,n}$. In particular, since $\kappa_{i,n} < \gamma_{m_i(n),n}(0+)/(-\log \bar{a}_i)$, we have that:
+\begin{align*}
+    1 + \dfrac{\kappa_{i,n}}{\gamma_{m_i(n),n}(0+)}\log(\bar{a}_i) > 0
+\end{align*}}, define the following function $r_{i,n}:(L_{i,n},\infty) \rightarrow \mathbb{R}$:
+\begin{align*}
+    r_{i,n}(\theta) = \begin{cases} \gamma_{m_i(n),n}(0^+)e^{\theta\kappa_{i,n}} & L_{i,n} \leq \theta< 0 \\ \gamma_{m_i(n),n}(\theta) & \theta > 0 \end{cases}
+\end{align*}
+We note the following characteristics of this function:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item It is non-negative $r_{i,n}(\theta)\geq 0$ for all $\theta\in (L_{i,n},\infty)$.
+   \item It is continuous on $(L_{i,n},\infty)$ since $\theta\mapsto \gamma_{m_i(n),n}(\theta)$ is continuous on $(0,\infty)$, $\theta\mapsto \gamma_{m_i(n),n}(0^+)e^{\theta\kappa_{i,n}}$ is continuous on $(L_{i,n},0)$, and $r_{i,n}$ has no  discontinuity at $\theta=0$. 
+   \item Since $\theta\mapsto \gamma_{m_i(n),n}(\theta)$ is strictly increasing for $\theta>0$ (Since $N(m,n^{-2})$ has a strictly increasing hazard rate, then the hazard rate of its left truncated distribution is also strictly increasing) it follows that $\theta\mapsto r_{i,n}(\theta)$ is strictly increasing on $(L_{i,n},\infty)$. 
+   \item We have, for each $t^*>L_{i,n}$, the integral $\int_{L_{i,n}}^{\theta^*}r_{i,n}(\theta) \,d\theta$ is finite. To see this, note that if $\theta^*<0$, then $\int_{L_{i,n}}^{\theta^*}r_{i,n}(\theta) \,dt = \int_{L_{i,n}}^{\theta^*}\gamma_{m_i(n),n}(0^+)e^{\theta\kappa_{i,n}} \,d\theta < \infty$. If instead $\theta^*>0$, we have that:
+   \begin{align*}
+        \int_{L_{i,n}}^{\theta}r_{i,n}(\theta) \,d\theta = \int_{L_{i,n}}^{0}\gamma_{m_i(n),n}(0^+)e^{\theta\kappa_{i,n}} \,d\theta + \int_{0}^{\theta^*}\gamma_{m_i(n),n}(\theta)  \,d\theta < \infty
+   \end{align*}
+   Since $\gamma_{m_i(n),n}$ is a valid hazard rate. 
+   \item Finally, we have that $\int_{L_{i,n}}^{\infty}r_{i,n}(\theta) \,d\theta = +\infty$, exploting the fact that $\gamma_{m_i(n),n}$ is a valid hazard rate. 
+\end{enumerate}
+The above discussion implies that $r_{i,n}$ is a valid hazard rate for some distribution $G_{i,n}$ with support $(L_{i,n},\infty)$. Specifically, we have that:
+\begin{align*}
+    G_{i,n}(\theta) = \begin{cases} 1 - \exp\left(-\int_{L_{i,n}}^{\theta}r_{i,n}(t) \,dt\right) & \theta \geq L_{i,n} \\ 0 & \theta < L_{i,n} \end{cases} 
+\end{align*}
+Moreover, $G_{i,n}$ admits (almost everywhere) continously differentiable density since $r_{i,n}$ is (almost everywhere) continously differentiable and its hazard rate $r_{i,n}$ is strictly increasing on its support. This implies that $G_{i,n}\in \Delta$. Next, note that, by construction:
+\begin{align*}
+    G_{i,n}(0) 
+    &= 1 - \exp\left(-\int_{L_{i,n}}^{0}\gamma_{m_i(n),n}(0^+)e^{t\cdot\kappa_{i,n}} \,dt\right) \\
+    &= 1 - \exp\left(-\dfrac{\gamma_{m_i(n),n}(0^+)}{\kappa_{i,n}}\left[1 - e^{L_{i,n}\kappa_{i,n}}\right]\right) \\
+    &= 1- \bar{a}_i
+\end{align*}
+Thus, $G_{i,n}^{-1}(1-\bar{a}_i) = 0$. Next, we show that the residual life distribution of $G_{i,n}$ left truncated at $G_{i,n}^{-1}(1-\bar{a}_i) = 0$ coincides with $H_{m_i(n),n}$. For $u>0$:
+\begin{align*}
+    \mathbb{P}_{\theta\sim G_{i,n}}[\theta - G^{-1}(1-\bar{a}_i) \leq u | \theta\geq G^{-1}(1-\bar{a}_i)] 
+    &= \dfrac{G_{i,n}(u +G_{i,n}^{-1}(1-\bar{a}_i)) - 1 + \bar{a}_i}{\bar{a}_i} \\ 
+    &= \dfrac{ \bar{a}_i - \exp\left(-\int_{L_{i,n}}^{u}r_{i,n}(t) \,dt\right)}{\bar{a}_i}  \\ 
+    &= \dfrac{\bar{a}_i - \exp\left(-\int_{L_{i,n}}^{0}r_{i,n}(t) \,dt\right)\exp\left(-\int_{0}^{u}r_{i,n}(t) \,dt\right)}{\bar{a}_i} \\
+    &= 1 - \exp\left(-\int_{0}^{u}\gamma_{m_i(n),n}(t) \,dt\right) \\
+    &= H_{m_i(n),n}(u)
+\end{align*}
+\end{proof}
+
+
+% % !TEX root = ../Main_Normative_Model_v2.tex
+% \begin{proof}{[\textbf{Lemma} ~\ref{lemma:weak_convergence_1}]} First, note that, for fixed $m>0$, $H_{m,s}$ converges weakly to a dirac concentrated at $m$. Next, define:
+% \begin{align*}
+%     \rho_i(u) = \bar{F}_i(F_i^{-1}(1-\kappa_i) - u/\sigma_i)
+% \end{align*}
+% Therefore, whenever $m>0$, we have that $\lim_{n\rightarrow \infty}\zeta_i(m|s) = \rho_i(m)$. Since $\lambda_i\in(\kappa_i, 1)$, it follows that the unique $u_{i,\lambda_i}$ such that $\rho_i(u_{i,\lambda_i}) = \lambda_i$ satisfies $u_{i,\lambda_i}>0$. Pick $\eta\in (0,u_{i,\lambda_i})$. Since $u\mapsto \rho_i(u)$ is strictly increasing on $(0,\infty)$, we have that:
+% \begin{align*}
+%     \rho_i(u_{i,\lambda_i} - \eta) < \rho_i(u_{i,\lambda_i}) = \lambda_i
+% \end{align*}
+% Since $u_{i,\lambda_i} - \eta>0$, we have that $\lim_{s\rightarrow 0}\zeta_i(u_{i,\lambda_i} - \eta|s) = \rho_i(u_{i,\lambda_i} - \eta)$. Thus, there exists $s^*$ sufficiently small such that $\zeta_i(u_{i,\lambda_i} - \eta|s) < \lambda_i = \zeta_i(m_i(n)|s)$ for all $s\in(0,s^*)$. But $m\mapsto \zeta(m|s)$ being strictly increasing implies that $0 < u_{i,\lambda_i}-\eta <m_i(n)$ for all $s\in(0,s^*)$, as desired.  
+% \end{proof}
+
+\begin{proof}{[\textbf{Lemma} ~\ref{lemma:weak_convergence_1}]} Define:
+\begin{align*}
+    \rho_i(u) = \bar{F}_i(F_i^{-1}(1-\kappa_i) - u/\sigma_i)
+\end{align*}
+Since $\lambda_i\in(\kappa_i, 1)$, it follows that the unique $u_{i,\lambda_i}$ such that $\rho_i(u_{i,\lambda_i}) = \lambda_i$ satisfies $u_{i,\lambda_i}>0$. Choose $\varepsilon\in(0, u_{i,\lambda_i})$. Since $u\mapsto \rho_i(u)$ is strictly increasing on $(0,\infty)$, we have that:
+\begin{align*}
+    \rho_i(u_{i,\lambda_i}-\varepsilon) < \lambda_i < \rho_i(u_{i,\lambda_i}+\varepsilon)
+\end{align*}
+First, note that, for fixed $m>0$, $H_{m,n}$ converges weakly to a dirac concentrated at $m$ as $n\rightarrow \infty$. Therefore, whenever $m>0$, we have that $\lim_{n\rightarrow \infty}\zeta_i(m|n) = \rho_i(m)$ from an application of dominated convergence. Thus, since $u_{i,\lambda_i}-\varepsilon>0$ there exists $n^*_{\varepsilon}$ sufficiently large such that:
+\begin{align*}
+    \zeta_i(u_{i,\lambda_i} - \varepsilon|n) < \lambda_i < \zeta_i(u_{i,\lambda_i} + \varepsilon|n) \quad \forall n\geq n_\varepsilon^*
+\end{align*}
+But since, for each $q\in(0,1)$, the map $m\mapsto H_{m,n}^{-1}(q)$ is strictly increasing\footnote{Fix some $n\in \mathbb{N}$ and let $m_2>m_1$. Note that $u\mapsto h_{m_2,n}(u)/h_{m_1,n}(u)$ is strictly increasing on $(0,\infty)$ because the $N(0,1)$ density is strictly log-concave. Since both distributions have common support $(0,\infty)$, this implies that $H_{m_2,n}(u) < H_{m_1,n}(u)$ for all $u>0$. Now suppose by contradiction that for some $q\in(0,1)$, we have $H_{m_2,n}^{-1}(q) \leq H_{m_1,n}^{-1}(q)$. Then:
+\begin{align*}
+    q = H_{m_1,n}(H_{m_1,n}^{-1}(q)) \geq H_{m_1,n}^{-1}(H_{m_2,n}^{-1}(q)) > H_{m_2,n}(H_{m_2,n}^{-1}(q)) = q
+\end{align*}
+The strict inequality follows since $H_{m_2,n}^{-1}(q)>0$. This yields a contradiction. It must be that for all $q\in(0,1)$, we have $H_{m_2,n}^{-1}(q) > H_{m_1,n}^{-1}(q)$.}, it follows that $m\mapsto \zeta_i(m|n)$ is strictly increasing. Moreover, since $\lambda_i = \zeta_i(m_i(n)|n)$, the above inequality implies that:
+\begin{align*}
+    u_{i,\lambda_i} - \varepsilon < m_i(n) < u_{i,\lambda_i} + \varepsilon \quad \forall n\geq n_{\varepsilon}^*
+\end{align*}
+Thus, for each $\varepsilon>0$ there exists a $n^*_{\varepsilon}$ such that $|m_i(n) - u_{i,\lambda_i}| < \varepsilon$ for all $n\geq n_{\varepsilon}^*$. Thus we have $m_i(n) \rightarrow u_{i,\lambda_i}$ as $n\rightarrow \infty$. 
+\end{proof}
+
+\begin{proof}{[\textbf{Lemma} ~\ref{lemma:weak_convergence_2}]} By lemma \ref{lemma:weak_convergence_1}, we have that $\lim_{n\rightarrow \infty}m_i(n) = u_{i,\lambda_i}$. Next, notice that for $u>0$:
+\begin{align*}
+    H_{m_i(n),n}(u) = \dfrac{\Phi\left(n[u-m_i(n)]\right) - \Phi\left(-n\cdot m_i(n)\right)}{1 - \Phi\left(-n\cdot m_i(n)\right)}
+\end{align*}
+By lemma \ref{lemma:weak_convergence_1}, there exists $n^*$ sufficiently large, such that $m_i(n)>0$ for $n\geq n^*$. This, and $\lim_{n\rightarrow \infty}m_i(n) = u_{i,\lambda_i}$ implies that $n\cdot m_i(n) \rightarrow \infty$ as $n\rightarrow \infty$. Two cases:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item Fix $u>u_{i,\lambda_i}$. Then clearly $\lim_{n\rightarrow \infty}n(u-m_i(n)) = +\infty$. Thus, $\lim_{n\rightarrow \infty}H_{m_i(n),n} = 1$. 
+   \item Fix $u<u_{i,\lambda_i}$. Then clearly $\lim_{n\rightarrow \infty}n(u-m_i(n)) = -\infty$. Thus, $\lim_{n\rightarrow \infty}H_{m_i(n),n} = 0$. 
+\end{enumerate}
+It therefore follows that $H_{m_i(n),n}$ converges weakly to the dirac measure concentrated at $u_{i,\lambda_i}$. 
+\end{proof}
+
+\begin{proof}{[\textbf{Lemma} ~\ref{lemma:equilibrium}]} For each $i=1,2$, since, $H_{m_i(n),n}$ is the residual life distribution of $G_{i,n}$ truncated at $G_{i,n}^{-1}(1-\bar{a}_i)$, we have that:
+\begin{align*}
+    \dfrac{A_i(\bar{a}_i|G_{i,n})}{\bar{a}_i} = \zeta_i(m_i(n)|n) = \lambda_i = \dfrac{\mathcal{B}_i(\bar{a}_1,\bar{a}_2)}{\bar{a}_i}
+\end{align*}
+It follows that $\bar{a}_i = a_i^*(G_{1,n}, G_{2,n}, \mathcal{B})$ for $i=1,2$. 
+\end{proof}
+
+\begin{proof}{[\textbf{Lemma} ~\ref{lemma:quantile_convergence}]}
+Fix some $q\in(0,1)$. Fix some $\varepsilon>0$. From lemma \ref{lemma:weak_convergence_2}, we have that $H_{m_i(n),n}$ converges weakly to the diract concentrated at $u_{i,\lambda_i}$ as $n\rightarrow \infty$. Thus, we have that:
+\begin{align*}
+    \lim_{n\rightarrow \infty} H_{m_i(n),n}(u_{i,\lambda_i} - \varepsilon) = 0 \quad \lim_{n\rightarrow \infty} H_{m_i(n),n}(u_{i,\lambda_i} + \varepsilon) = 1
+\end{align*}
+Since $q\in(0,1)$, there exists $n^*$ sufficiently large such that:
+\begin{align*}
+    H_{m_i(n),n}(u_{i,\lambda_i} - \varepsilon) < q < H_{m_i(n),n}(u_{i,\lambda_i} + \varepsilon) \quad \forall n\geq n^*
+\end{align*}
+Therefore, $u_{i,\lambda_i} - \varepsilon\leq H_{m_i(n),n}^{-1}(q) \leq u_{i,\lambda_i} + \varepsilon$ for all $n\geq n^*$. Since $\varepsilon>0$ was initially arbitrarily chosen, we have that $\lim_{n\rightarrow \infty}H_{m_i(n),n}^{-1}(q) = u_{i,\lambda_i}$ for all $q\in(0,1)$. 
+\end{proof}
+
+\begin{proof}{[\textbf{Lemma} ~\ref{lemma:convergence}]}
+Fix arbitrary $\varepsilon>0$ and $i=1,2$. Define:
+\begin{align*}
+    \psi_i(\bar{a}_i|G_{i,n}) = \int_{G_{i,n}^{-1}(1-\bar{a}_i)}^{\infty}G_{i,n}(\theta)\bar{F}_i&\left(F_{i}^{-1}(1-\kappa_i) - \dfrac{\theta - G_{i,n}^{-1}(1-\bar{a}_i)}{\sigma_i}\right) \,dG_{i,n}(\theta)
+\end{align*}
+Note that:
+\begin{align*}
+    \dfrac{\psi_i(\bar{a}_i|G_{i,n})}{\bar{a}_i} = \int_{0}^{1}[1-(1-q)\bar{a}_i]\bar{F}_i\left(F_{i}^{-1}(1-\kappa_i) - \dfrac{H_{m_i(n),n}^{-1}(q)}{\sigma_i}\right) \,dq
+\end{align*}
+Since $\lim_{n\rightarrow \infty}H_{m_i(n),n}^{-1}(q) = u_{i,\lambda_i}$ for all $q\in(0,1)$ by lemma \ref{lemma:quantile_convergence}, an application of the dominated convergence theorem yields:
+\begin{align*}
+    \lim_{n\rightarrow \infty} \dfrac{\psi_i(\bar{a}_i|G_{i,n})}{\bar{a}_i} = \rho_i(u_{i,\lambda_i})\left(\int_{0}^{1}[1-(1-q)\bar{a}_i] \,dq\right) = \lambda_i\left[1 - \dfrac{1}{2}\bar{a}_i\right]
+\end{align*}
+Therefore, we have that:
+\begin{align*}
+    \lim_{n\rightarrow \infty}V(G_{1,n},G_{2,n},\mathcal{B}) &= \lim_{n\rightarrow \infty} \sum_{i=1,2}\psi_i(a_i^*(G_{1,n},G_{2,n},\mathcal{B})|G_{i,n}) \\
+    &= \lim_{n\rightarrow \infty} \sum_{i=1,2}\psi_i(\bar{a}_i|G_{i,n}) \\
+    &= \sum_{i=1,2} \bar{a}_i\lambda_i\left[1 - \dfrac{1}{2}\bar{a}_i\right] \\
+    &= B - \dfrac{1}{2}\left[\bar{a}_1 \mathcal{B}_1(\bar{a}_1,\bar{a}_2) + \bar{a}_2 \mathcal{B}_2(\bar{a}_1,\bar{a}_2)\right]
+\end{align*}
+Where the second equality follows by lemma \ref{lemma:equilibrium} This establishes the result. 
+\end{proof}
+
+\begin{proof}{[\textbf{Proposition} ~\ref{prop:main_result} Inequality $\leq$]} Fix arbitrary $\mathcal{B}\in \Sigma^{SPA}$ and $(\bar{a}_1,\bar{a}_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)$. Define $\lambda_i = \mathcal{B}_i(\bar{a}_1,\bar{a}_2)/\bar{a}_i$. Define $\psi_i$ by:
+\begin{align*}
+    \psi_i(a|G) = \int_{G^{-1}(1-a)}^{\infty}G(\theta)\bar{F}\left(F^{-1}_i(1-\kappa_i) - \dfrac{\theta - G^{-1}(1-a)}{\sigma_i}\right) \,dG(\theta) \quad a\in (0,1),G\in \Delta
+\end{align*}
+Let $G_{i,n}$ be as in lemma \ref{lemma:1}. First, notice that:
+\begin{align*}
+    V^*(\mathcal{B}, \kappa_1,\kappa_2) 
+    &= \inf_{G_1,G_2\in \Delta} V(G_1,G_2,\mathcal{B})  \\
+    &\leq \lim_{n\rightarrow \infty} V(G_{1,n},G_{2,n},\mathcal{B}) \\ 
+    &= B - \dfrac{1}{2}\left[\bar{a}_1 \mathcal{B}_1(\bar{a}_1,\bar{a}_2) + \bar{a}_2 \mathcal{B}_2(\bar{a}_1,\bar{a}_2)\right] 
+\end{align*}
+Since $(\bar{a}_1,\bar{a}_2)$ were initially arbritrary elements of $\Gamma(\mathcal{B},\kappa_1,\kappa_2)$, we have that:
+\begin{align*}
+    V^*(\mathcal{B}, \kappa_1,\kappa_2) \leq B - \dfrac{1}{2}\sup_{(a_1,a_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)}\left[a_1 \mathcal{B}_1(a_1,a_2) + a_2 \mathcal{B}_2(a_1,a_2)\right] 
+\end{align*}
+This establishes the result. 
+\end{proof}
+
+\begin{proof}{[\textbf{Proposition} ~\ref{prop:upper_bound_worstcase}]}
+Fix some arbritrary subproportional rule $\mathcal{B}\in \Sigma^{SPA}$. By proposition \ref{prop:main_result}, we have that:
+\begin{align*}
+    V^*(\mathcal{B}, \kappa_1,\kappa_2) = B - \dfrac{1}{2}\sup_{(a_1,a_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)}\left[a_1 \mathcal{B}_1(a_1,a_2) + a_2 \mathcal{B}_2(a_1,a_2) \right]
+\end{align*}
+Fix some arbitrary $\delta\in (0, \min\{1, B/\max\{\kappa_1, \kappa_2\}\})$ and define $K_{\delta} = \{(a_1,a_2)\in [0,1]^2: a_1+a_2\geq \delta\}$. Define the map $T:K_{\delta} \rightarrow K_{\delta}$ by:
+\begin{align*}
+    T(a_1,a_2) = \left(\min\left\{1, \dfrac{\mathcal{B}_1(a_1,a_2)}{\kappa_1}\right\} , \min\left\{1, \dfrac{\mathcal{B}_2(a_1,a_2)}{\kappa_2}\right\}\right)
+\end{align*}
+Note that $K_{\delta}$ is a convex and compact set. Moreover, $T$ is a self map since, for each $(a_1,a_2)\in K_{\delta}$, we have that $T(a_1,a_2)\in[0,1]^2$ and:
+\begin{align*}
+    \min\left\{1, \dfrac{\mathcal{B}_1(a_1,a_2)}{\kappa_1}\right\} + \min\left\{1, \dfrac{\mathcal{B}_2(a_1,a_2)}{\kappa_2}\right\}  = \min\left\{2, 1 + \dfrac{\mathcal{B}_1(a_1,a_2)}{\kappa_1}, 1 + \dfrac{B - \mathcal{B}_1(a_1,a_2)}{\kappa_2}, \dfrac{B}{\max\{\kappa_1,\kappa_2\}}\right\} \geq \delta
+\end{align*}
+Thus, $T(a_1,a_2)\in K_{\delta}$ for all $(a_1,a_2)\in K_{\delta}$. Since $T$ is continuous on $K_{\delta}\subseteq [0,1]^2\backslash \{(0,0)\}$, by Brouwer's fixed point theorem, there exists a $(\bar{a}_1,\bar{a}_2)\in K_{\delta}$ such that:
+\begin{align*}
+    \bar{a}_i = \min\left\{1, \dfrac{\mathcal{B}_i(\bar{a}_1,\bar{a}_2)}{\kappa_i}\right\} \quad i=1,2
+\end{align*}
+First, note that $(\bar{a}_1,\bar{a}_2)\in [0,1]^2\backslash (0,0)$. Moreover, since $\bar{a}_i\leq \mathcal{B}_i(\bar{a}_1,\bar{a}_2)/(\kappa_i)$ for $i=1,2$, we have that:
+\begin{align*}
+    \dfrac{\mathcal{B}_i(\bar{a}_1,\bar{a}_2)}{\bar{a}_i} = \dfrac{\mathcal{B}_i(\bar{a}_1,\bar{a}_2)}{\kappa_i}\dfrac{\kappa_i}{\bar{a}_i} \geq \kappa_i
+\end{align*}
+Lastly, if $1\leq \mathcal{B}_i(\bar{a}_1,\bar{a}_2)/(\kappa_i)$, then $\bar{a}_i=1$ and thus:
+\begin{align*}
+    \dfrac{\mathcal{B}_i(\bar{a}_1,\bar{a}_2)}{\bar{a}_i} = \mathcal{B}_i(\bar{a}_1,\bar{a}_2) \leq B \leq 1
+\end{align*}
+If instead $1 > \mathcal{B}_i(\bar{a}_1,\bar{a}_2)/(\kappa_i)$, then $\bar{a}_i=\mathcal{B}_i(\bar{a}_1,\bar{a}_2)/(\kappa_i)$ and we have that:
+\begin{align*}
+    \dfrac{\mathcal{B}_i(\bar{a}_1,\bar{a}_2)}{\bar{a}_i} = \kappa_i < 1
+\end{align*}
+It therefore follows that $(\bar{a}_1,\bar{a}_2)\in \operatorname{cl}(\Gamma(\mathcal{B},\kappa_1,\kappa_2))$. Thus, since the map $(a_1,a_2)\mapsto a_1 \mathcal{B}_1(a_1,a_2)+a_2 \mathcal{B}_2(a_1,a_2)$ is continuous, we have that\footnote{Since $(\bar{a}_1,\bar{a}_2)\in \operatorname{cl}(\Gamma(\mathcal{B},\kappa_1,\kappa_2))$, there exists a sequence $(a_{1,n}, a_{2,n})\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)$ such that $(a_{1,n}, a_{2,n})\rightarrow (\bar{a}_1,\bar{a}_2)$. Suppose by contradiction that:
+\begin{align*}
+    \sup_{(a_1,a_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)}\left[a_1 \mathcal{B}_1(a_1,a_2)+a_2 \mathcal{B}_2(a_1,a_2)\right] < \bar{a}_1 \mathcal{B}_1(\bar{a}_1,\bar{a}_2)+a_2 \mathcal{B}_2(\bar{a}_1,\bar{a}_2)
+\end{align*}
+Since $(a_1,a_2)\mapsto \mathcal{B}(a_1,a_2)$ is continuous on $[0,1]^2\backslash \{(0,0)\}$ and $(\bar{a}_1,\bar{a}_2)\in [0,1]^2\backslash \{(0,0)\}$, there exists $N$ sufficiently large such that:
+\begin{align*}
+    a_{1,N} \mathcal{B}_1(a_{1,N},a_{2,N})+a_{2,N} \mathcal{B}_2(a_{1,N},a_{1,N}) > \sup_{(a_1,a_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)}\left[a_1 \mathcal{B}_1(a_1,a_2)+a_2 \mathcal{B}_2(a_1,a_2)\right]
+\end{align*} yielding a contradiction.}:
+\begin{align*}
+    \sup_{(a_1,a_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)}\left[a_1 \mathcal{B}_1(a_1,a_2)+ \right.&\left. a_2 \mathcal{B}_2(a_1,a_2)\right] 
+    \\ &\geq \bar{a}_1 \mathcal{B}_1(\bar{a}_1,\bar{a}_2)+a_2 \mathcal{B}_2(\bar{a}_1,\bar{a}_2) \\
+    &= \min\left\{1, \dfrac{\mathcal{B}_1(\bar{a}_1,\bar{a}_2)}{\kappa_1}\right\}\mathcal{B}_1(\bar{a}_1,\bar{a}_2) + \min\left\{1, \dfrac{\mathcal{B}_2(\bar{a}_1,\bar{a}_2)}{\kappa_2}\right\}\mathcal{B}_2(\bar{a}_1,\bar{a}_2) \\
+    &\geq \min_{x\in[0,B]}\left[x \min\left\{1, \dfrac{x}{\kappa_1}\right\} + (B-x)\min\left\{1, \dfrac{B-x}{\kappa_2}\right\}\right]
+\end{align*}
+From proposition \ref{prop:main_result}, it follows that:
+\begin{align*}
+    V^*(\mathcal{B}, \kappa_1,\kappa_2) &= B-\dfrac{1}{2}\sup_{(a_1,a_2)\in \Gamma(\mathcal{B},\kappa_1,\kappa_2)}\left[a_1 \mathcal{B}_1(a_1,a_2)+ a_2 \mathcal{B}_2(a_1,a_2)\right] \\
+    &\leq B - \dfrac{1}{2}\min_{x\in[0,B]}\left[x \min\left\{1, \dfrac{x}{\kappa_1}\right\} + (B-x)\min\left\{1, \dfrac{B-x}{\kappa_2}\right\}\right]
+\end{align*}
+This establishes the result. 
+\end{proof}
+
+
+\end{document}
+

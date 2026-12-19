@@ -1,0 +1,748 @@
+% !LW recipe = slides: with and without notes
+\documentclass[aspectratio=169,smaller,compress]{beamer}
+
+% --- PACKAGES ---
+\usepackage{graphicx}
+\usepackage{booktabs} % rules of the tables input from 2_analysis
+\usepackage{amsmath,amssymb}
+\usefonttheme[onlymath]{serif} % maths in Computer Modern serif, matching the sans-serif text
+\usepackage{tikz} % the world map input on the Vertical Choice slide
+\usetikzlibrary{arrows.meta}
+% The budget tree of slides 4-6 (\budgettree, before them): [budget stage=k] marks the parts of
+% step k, drawn invisible while \budgetstage < k, so that they keep their space and the tree does
+% not move from one slide to the next.
+\newcommand{\budgetstage}{3}
+\tikzset{budget stage/.code={\ifnum#1>\budgetstage\relax\pgfkeysalso{opacity=0}\fi}}
+\definecolor{topprog}{HTML}{6250D6} % top program: the GF colour of the data figures
+\definecolor{regprog}{HTML}{EC4647} % regular program: the EF colour
+\usepackage{pgfplots} % the data figures input from 2_analysis/2.2_descriptives/output
+\pgfplotsset{compat=1.18}
+
+% --- THEME AND COLORS: as in the ISPRA slides (3_slides/legacy/slides-ISPRA-Nazrul.pdf) ---
+\usetheme{CambridgeUS}
+\usecolortheme{dolphin}
+\useoutertheme[subsection=false]{miniframes} % section names and frame dots along the top
+\setbeamertemplate{itemize items}[triangle]
+\setbeamertemplate{enumerate items}[default] % plain "1." numbers
+\setbeamertemplate{itemize/enumerate body begin}{\normalsize}
+\setbeamertemplate{itemize/enumerate subbody begin}{\normalsize}
+\setbeamersize{text margin left=1em, text margin right=1em}
+\setbeamertemplate{footline}{\hfill\usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}\insertframenumber\kern1em\vskip2pt}
+\setbeamercovered{invisible}
+% Two versions from this one file. The recipe named in line 1 (.vscode/settings.json) makes both:
+%   ../output/slides_thesis_15min.pdf        audience version, no notes
+%   ../output/slides_thesis_15min_notes.pdf  presenter version: notes on the right half of each
+%                                            page, built with \withnotes defined
+\ifdefined\withnotes
+  \usepackage{pgfpages}\setbeameroption{show notes on second screen=right}
+  %   or notes pages only, to print:
+  % \setbeameroption{show only notes}
+\fi
+\setbeamertemplate{blocks}[default] % square-cornered boxes (CambridgeUS draws rounded ones)
+\setbeamercolor{block title}{use=structure, fg=white, bg=structure.fg}  % theme-coloured title bar
+\setbeamercolor{block body}{use=structure, fg=black, bg=structure.fg!7!white} % lightly tinted body
+\setbeamertemplate{theorems}[numbered] % "Proposition 1" rather than "Proposition"
+\newcommand{\concave}[1]{\textcolor{gray!60}{#1}} % the bracketed (concave-case) alternatives, in light grey
+% Blue text in notes, lists included (beamer resets list text to black, so \textcolor around a list has no effect):
+% \begin{bluenote} ... \end{bluenote}
+\newenvironment{bluenote}{\color{blue}\setbeamercolor{itemize/enumerate body}{fg=blue}}{}
+\newtheorem{proposition}{Proposition} % a box like beamer's theorem: \begin{proposition}...\end{proposition}
+
+% --- TITLE PAGE INFORMATION ---
+\title[Research Presentation]{Aiming High under noisy evaluation}
+\subtitle{Sorting into programs across fields in grantmaking}
+\author[Nazrul]{Nazrul Shafiq}
+% \institute{\inst{1} Stanford University \and \inst{2} Bocconi University}
+\date{December 2026}
+
+\begin{document}
+
+% MSCA and program choice (about 2 minutes)
+\begin{frame}
+    \titlepage
+    \note{Why do researchers in some fields aim high more often than researchers in others?}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Institutional Background}
+    Marie Curie postdoctoral fellowship has two programs:
+    \bigskip
+    \begin{itemize}
+        \item \textcolor{topprog}{\textbf{Global Fellowship (GF)}} \hfill \texteuro 370,000\\
+              The top program funds 12--24 months abroad followed by 12 months back in Europe.
+        \medskip
+        \item \textcolor{regprog}{\textbf{European Fellowship (EF)}} \hfill \texteuro 238,000\\
+              The regular program funds 12--24 months at the host institution.
+    \end{itemize}
+    \bigskip
+    Researchers from 8 scientific fields (e.g. math) can apply to \textbf{at most} one program. 
+    \note{%
+      \begin{itemize}
+        \item To fix ideas, let us consider the Marie Curie postdoctoral fellowship programs. 
+        \item There is a top program called the Global Fellowship.
+        \item And a regular program called the European Fellowship.
+        \item The top program offers more funding over a longer period of time and thus can be viewed as more valuable.
+        \item Researchers from 8 scientific fields can apply to \textbf{at most} one program. 
+      \end{itemize}
+    }
+\end{frame}
+
+% \begin{frame}
+%     \frametitle{Proportional allocation within each program}
+%     \begin{itemize}
+%       \item Each program $P$ has its own budget $B^P$ set administratively. 
+%       \item Each program's budget $B^P$ split across 8 fields using \textbf{proportional allocation} (PA):
+%       \begin{align*}
+%         \underbrace{\dfrac{B_i^P}{B^P}}_{\text{Field $i$'s share of grants in $P$}}
+%         \;=\;
+%         \underbrace{\dfrac{a_i^P}{\sum_j a_j^P}}_{\text{Field $i$'s share of applicants to $P$}}
+%       \end{align*}
+%       \item PA equalizes the average acceptance rate across fields \textbf{within the same program} $P$.
+%       \item Common environment used by grant agencies in OECD. 
+%     \end{itemize}
+%     \note{%
+%       \begin{itemize}
+%         \item Each program has its own budget $B^P$. 
+%         \item This program specific budget is divided across the 8 fields using an allocation rule called proportional allocation. 
+%         \item The idea is that each field gets a share of the budget equal to that field's share of applicants.
+%         \item This environment involving vertically ranked programs with a program specific budget allocated according to PA is a common environment used by grant agencies in OECD countries.
+%       \end{itemize}
+%     }
+% \end{frame}
+
+% The two budget splits of the slide before, as a tree built up over three slides: the total budget
+% alone; then (1) its split between the programs, set administratively; then (2) each program's
+% budget split across the fields by PA.  \budgettree{n} draws the tree up to step n.
+\newcommand{\budgettree}[1]{%
+  \renewcommand{\budgetstage}{#1}%
+  \begin{tikzpicture}[
+      >=Stealth, font=\small, every node/.style={align=center},
+      total/.style={rounded corners=2pt, thick, draw=structure.fg, fill=structure.fg!10,
+                    minimum width=3.4cm, minimum height=1.0cm},
+      prog/.style={rounded corners=2pt, thick, minimum width=3.0cm, minimum height=0.9cm},
+      pa/.style={circle, very thick, fill=white, inner sep=1pt, minimum size=.62cm,
+                 font=\scriptsize\bfseries},
+      field/.style={rounded corners=2pt, fill=white, minimum width=1.0cm, minimum height=.7cm},
+      split/.style={->, very thick, rounded corners=4pt},
+      stage/.style={font=\footnotesize\itshape, text=black!65},
+    ]
+    \usebeamercolor{structure}
+    % the total budget
+    \node[total] (B) at (0,0) {\textbf{Total Budget (Marie Curie)}\\$B$};
+    % (1) split between the two programs administratively
+    \begin{scope}[budget stage=2]
+      \node[stage] at (0,-1.15) {(1) administrative split};
+      \foreach \p/\name/\col/\x in {R/Regular/regprog/-3.7, T/Top/topprog/3.7} {
+        \node[prog, draw=\col, fill=\col!10] (B\p) at (\x,-1.75) {\textbf{\name} budget $B^{\p}$};
+        \draw[split, black!55] (B.south) -- ++(0,-.42) -| (B\p.north);
+      }
+    \end{scope}
+    % (2) each program's budget split across the fields by PA
+    \begin{scope}[budget stage=3]
+      \foreach \p/\col/\x in {R/regprog/-3.7, T/topprog/3.7} {
+        \node[pa, draw=\col, text=\col] (PA\p) at (\x,-2.8) {PA};
+        \draw[split, \col] (B\p.south) -- (PA\p.north);
+        \foreach \k/\dx in {1/-1.8, 2/-.6, 8/1.8} {
+          \node[field, draw=\col] (F\p\k) at (\x+\dx,-3.95) {$B^{\p}_{\k}$};
+          \draw[split, \col, thick] (PA\p.south) -- ++(0,-.3) -| (F\p\k.north);
+        }
+        \node at (\x+.6,-3.95) {$\cdots$};
+      }
+      \node[stage] at (0,-2.8) {(2) Program Budget split across fields\\using {\upshape\bfseries Proportional Allocation}};
+    \end{scope}
+  \end{tikzpicture}\ignorespaces % no space after the call, which would push the tree off centre
+}
+
+\begin{frame}
+  \frametitle{Budget Allocation}
+  \centering
+  \budgettree{1}
+  \note{
+    \begin{itemize}
+      \item Here is the general idea.
+      \item There is the total budget for the Marie Curie fellowship program. 
+    \end{itemize}
+  }
+\end{frame}
+
+\begin{frame}
+  \frametitle{Budget Allocation}
+  \centering
+  \budgettree{2}
+  \note{
+    \begin{itemize}
+      \item This total budget is then split administratively between the top and regular program to get a program specific budget. 
+    \end{itemize}
+  }
+\end{frame}
+
+\begin{frame}
+  \frametitle{Budget Allocation}
+  \centering
+  \budgettree{3}
+  \note{
+  \begin{itemize}
+    \item Then each program's budget is then divided across the 8 fields using an allocation rule known as proportional allocation.
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Proportional Allocation}
+  \begin{itemize}
+      \item Each program's budget $B^P$ split across 8 fields using \textbf{proportional allocation} (PA):
+      \begin{align*}
+        \underbrace{\dfrac{B_i^P}{B^P}}_{\text{Field $i$'s share of grants in $P$}}
+        \;=\;
+        \underbrace{\dfrac{a_i^P}{\sum_j a_j^P}}_{\text{Field $i$'s share of applicants to $P$}}
+      \end{align*}
+      \item PA equalizes the average acceptance rate across fields \textbf{within the same program} $P$.
+      \item Common environment used by grant agencies in OECD. 
+    \end{itemize}
+    \note{
+      \begin{itemize}
+        \item This program specific budget is divided across the 8 fields using an allocation rule called proportional allocation. 
+        \item The idea is that each field gets a share of the budget equal to that field's share of applicants.
+        \item This environment involving vertically ranked programs with a program specific budget allocated according to PA is a common environment used by grant agencies in OECD countries.
+      \end{itemize}
+    }
+\end{frame}
+
+
+% \begin{frame}
+%     \frametitle{Vertical choice in other countries}
+%     Vertically ranked programs with PA used for budget allocation present in many countries:
+
+%     \vspace{0.5em}
+%     \centering
+%     \begin{minipage}{0.9\linewidth}
+%       \centering
+%       \input{../../2_analysis/2.2_descriptives/output/world_map}
+%     \end{minipage}
+
+%     \note{%
+%       \begin{itemize}
+%         \item This system of grant allocation involving vertically ranked programs with PA used to split each program's budget, is used by many grant agencies in many OECD countries. 
+%         \item The countries that operate programs that fit the abstract environment I have described are shown in blue. 
+%       \end{itemize}
+%     }
+% \end{frame}
+
+\begin{frame}
+    \frametitle{Empirical Fact \#1: Some fields are overrepresented among top awards}
+    \centering
+    \input{../../2_analysis/2.2_descriptives/output/msca_award_snapshot_soc_slide}
+
+    \note{%
+      \begin{itemize}
+        \item But there are some patterns when we look at the application data.
+        \item In 2025, the social sciences and humanities comprised 22\% of total applicants, but were 47\% of top program recipients.
+      \end{itemize}
+    }
+\end{frame}
+
+
+
+\begin{frame}
+    \frametitle{Empirical Fact \#1: Some fields are overrepresented among top awards}
+    \centering
+    \input{../../2_analysis/2.2_descriptives/output/msca_award_snapshot_slide}
+
+    \note{%
+      \begin{itemize}
+        \item On the other hand, Chemistry comprised 14.4\% of total applicants but only received 5.5\% of total top program grants.
+        \item Some fields are disproportionately over or under-represented among top program awardees. 
+      \end{itemize}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Empirical Fact \#2: This persists over time}
+    \centering
+    \input{../../2_analysis/2.2_descriptives/output/msca_award_shares_slide}
+
+    \note{%
+      \begin{itemize}
+        \item Moreover, this pattern persists over time.
+        \item This leads to our main question. What explains why some fields are over- or underrepresented among top program grant recipients?
+        \item Why do certain fields sort into the top program while others seem to sort into the regular program?
+        \item Well in my thesis, I argue that evaluation noise is the answer. 
+      \end{itemize}
+    }
+\end{frame}
+
+% Model, equilibrium and the three shares (about 1.5 minutes)
+\begin{frame}
+    \frametitle{Model of Vertical Choice \#1}
+    Some fields are over/under represented in top program awards. Why? \\
+    \vspace{5pt}
+    Model:
+    \begin{itemize}
+        \item $i=1,...,N$ fields.
+        \item Two programs: Top $T$ and Regular $R$ 
+        \item Each field $i$ is populated by a continuum of agents.
+        \item \textbf{Each agent:}
+        \begin{enumerate}
+          \item Observes their merit type $\theta\sim G$ with density $g$
+          \item Applies to a program $P\in \{R,T\}$ at cost $c$
+          \item If awarded a grant, obtains private benefit $v^P>c$
+        \end{enumerate}
+    \end{itemize}
+
+    \note{%
+      \begin{itemize}
+        \item To answer this question, I build a stylized model of grantmaking that extends the work of Adda and Ottaviani. 
+        \item There are $N$ fields and two programs, a top and regular program.
+        \item In every field, researchers privately observe their merit type, where we let $G$ denote the distribution of merit types.
+        \item Each researcher chooses whether to apply to the top or regular program, or not to apply at all.
+      \end{itemize}
+    }
+\end{frame}
+
+\begin{frame}[label=evaluation]
+    \frametitle{Model of Vertical Choice \#2}
+    \begin{itemize}
+        \item \textbf{Evaluator}: 
+        \begin{enumerate}
+            \item Applicant with merit $\theta$ generates signal/score:
+            \begin{align*}
+                x\sim F_{\sigma}(\cdot|\theta)
+            \end{align*}
+            Assume location-scale and MLRP. 
+            \item Applicant to program $P$ receives a grant iff his score exceeds an (endogenous) score cutoff $\hat{x}^P$. 
+        \end{enumerate}
+        \vspace{5pt}
+        \item \textbf{Evaluation Noise}: 
+        \begin{enumerate}
+            \item Evaluation noise is $\sigma_i$.
+            \item Assume w.l.o.g. that $\sigma_1<...<\sigma_N$
+        \end{enumerate}
+    \end{itemize}
+
+    \note{%
+      \begin{itemize}
+        \item On the other hand, after a researcher applies the evaluator observes a noisy signal $x$ of the agent's merit $\theta$.
+        \item We allow this evaluation noise to differ across fields. Let $\sigma_i$ be field $i's$ evaluation noise, and without loss of generality lets take $\sigma_1$ smallest and $\sigma_N$ the largest  
+        % \item Importantly, let us assume that field $1$ has lowest noise and field $N$ has largest noise.
+      \end{itemize}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Supply, Demand, Equilibrium}
+    \begin{itemize}
+      \item \textbf{Researcher's Problem}: Researcher anticipates the score cutoffs $\hat{x}_i = (\hat{x}_i^R,\hat{x}_i^T)$. Researcher with merit $\theta$ in field $i$ payoff from applying to $P$ is:
+      \begin{align*}
+        v^P\cdot [1-F_{\sigma_i}(\hat{x}_i^P|\theta)]
+      \end{align*}
+      \item \textbf{Evaluator's Problem}: Given applicants $\Xi_i = (\Xi_i^R,\Xi_i^T)$ to program $P$ in field $i$, evaluators observe generated score distribution and chooses cutoffs $\hat{x}_i^P$ to balance supply/demand:
+      \begin{align*}
+          \int_{\Xi^P_i}[1-F_{\sigma_i}(\hat{x}^P_i|\theta)] \,dG(\theta) = B_i^P
+      \end{align*}
+      \item \textbf{Equilibrium}: Score cutoffs where:
+      \begin{enumerate}
+        \item Researchers have no incentive to deviate from their application choice. 
+        \item Supply equals demand.
+      \end{enumerate}
+    \end{itemize}
+    \note{
+      \begin{itemize}
+        \item From the POV of the researcher, after privately observing his merit, he forms an expectation over the score cutoffs and chooses where to apply to maximize his expected payoff, equal to private benefit times probability of winning a grant. 
+        \item After everyone has applied, the evaluator observes the scores generated by applicants and then chooses a score cutoff to equalize demand for grants with supply.
+        \item An equilibrium is really just score cutoffs at which researchers have no incentive to deviate from their application choice, and supply equals demand for grants. 
+      \end{itemize}
+
+    }
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{The evaluation noise distribution}
+    When field $i$ is allocated budget $B_i^P$ in program $P$:
+    \begin{itemize}
+        \item Let $Q^P$ represent the distribution of evaluation noise among program $P$ awardees:
+        \begin{align*}
+            Q^P(\sigma) = \sum_{i:\sigma_i\leq \sigma}\dfrac{B_i^P}{B^P} \quad P\in \{R,T\}
+        \end{align*}
+        \item Let $Q^A$ represent the composition of the application pool in terms of their field's evaluation noise:
+        \begin{align*}
+            Q^A(\sigma) = \sum_{i:\sigma_i\leq \sigma}\dfrac{a_i^R+a_i^T}{\sum_{j=1}^N (a_j^R + a_j^T)}
+        \end{align*}
+    \end{itemize}
+
+    \note{%
+      \begin{itemize}
+        \item Before we state our main result, let us define two objects:
+        \item $Q^P$ represents the distribution of evaluation noise among grant recipients in program $P$, 
+        \item So if there 100 top program winners and 25 of them are from Chemistry, the noise of chemistry gets a mass equal to 0.25. 
+        \item Similarly, let $Q^A$ be the distribution of evaluation noise among the pool of regular and top applicants. 
+      \end{itemize}
+    }
+\end{frame}
+
+% Sorting proposition, suggestive evidence and intuition
+\begin{frame}
+    \frametitle{Why are some fields overrepresented amongst top program awardees?}
+    \begin{proposition}[Sorting]
+       If the latent distribution of merit $\theta\sim G$ in all fields has log-concave density and convex \concave{(concave)} Mills ratio $(1-G)/g$, then the following hold at every \textbf{stable} equilibrium:
+       \begin{align*}
+        Q^T \mathrel{\geq_{FOSD}\,\concave{(\leq_{FOSD})}} Q^A \mathrel{\geq_{FOSD}\,\concave{(\leq_{FOSD})}} Q^R
+       \end{align*}
+    \end{proposition}
+    In words: 
+    \begin{enumerate}
+      \item $Q^T\geq_{FOSD}Q^A$: high noise fields \textbf{over-represented} amongst top winners. 
+      \item $Q^T\geq_{FOSD}Q^R$: Top winners skewed towards higher noise fields than regular (sorting!)
+    \end{enumerate}
+
+    \note{%
+      \begin{itemize}
+        \item So here is the main result:
+        \item When the mills ratio of the merit distribution $G$ is convex, the distribution of evaluation noise among top program winners stochastically dominates both the distribution among applicants, and amongst regular program winners. 
+        \item Importantly, the proposition says that top program winners will be more skewed towards applicants from noisier fields!
+        \item So the most valuable grants are going to the field where peer review is less reliable!
+        \item All results hold under little assumptions 
+      \end{itemize}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Data}
+    \textbf{Data}: 
+    \begin{enumerate}
+        \item Reviewer scores for each Marie Curie submission from 2016-2020
+        \item Observe application and winner counts for each program from 2016-2025. 
+    \end{enumerate}
+    \vspace{5pt}
+    Construct $Q^P, Q^A$:
+    \begin{enumerate}
+        \item Compute chance corrected eval. noise measure for each fields $\sigma_i$ using 2016-2020 data.
+        \item Construct empirical distributions pooling winners/applicants from 2016-2025:
+        \begin{gather*}
+            Q^P(\sigma_i) = \dfrac{B_i^P}{B^P}\quad P\in \{R,T\} \\ Q^A(\sigma_i) = \dfrac{a_i^R+a_i^T}{\sum_{j=1}^N (a_j^R + a_j^T)}
+        \end{gather*}
+    \end{enumerate}
+  
+    \note{%
+        \begin{itemize}
+            \item Let's look at some suggestive evidence.
+            \item I use data on reviewer scores for each postdoctoral fellowship application in the Marie Curie from 2016-2020. 
+            \item I can then compute a measure of evaluation noise based on how much different reviewers disagree on their scores for the same application. 
+            \item From there, I can compute the empirical counterpart of the 3 distributions I talked about earlier. 
+        \end{itemize}
+    }
+\end{frame}
+
+\begin{frame}
+  \frametitle{$Q^T\geq_{FOSD}Q^A\geq_{FOSD}Q^R$\quad Sorting across programs (2016-2025)}
+  \centering
+    \input{../../2_analysis/2.2_descriptives/output/msca_cdf_all_slide}
+    \note{%
+      \begin{itemize}
+        \item On this graph here, I plot the CDFs of the empirical counterparts of these 3 distributions using the MCSA data. 
+        \item The results exactly match what is predicted by the proposition with $Q^R$ being stochastically dominated by $Q^A$, which is in turn stochastically dominated by $Q^T$. 
+        \item Top program winners are skewed towards the field with higher evaluation noise. 
+      \end{itemize}
+      \vspace{5pt}
+      \begin{bluenote}
+      \begin{itemize}
+        \item Pool all application counts, awarded grants, and budget across all years.
+        \item Then the empirical counterparts of the corresponding CDFs of these distributions can be computed and plotted. 
+      \end{itemize}
+      \end{bluenote}
+    }
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Expected payoffs in Chemistry}
+    \centering
+    \input{../../2_analysis/2.1_theory/output/regular_probability_slide}
+
+    \note{%
+      \begin{itemize}
+        \item To understand the intuition behind the result, it is useful to start with a low noise field such as Chemistry.
+        \item The light blue graph gives the expected payoff from applying to the regular program.
+        \item The dark blue gives expected payoff from applying to the top program. 
+        \item First, there are non-applicants whose expected payoff from applying to either program is below the application cost $c$.
+        \item In the middle, there are regular applicants, whose expected payoff of applying to the regular program is higher than applying to the top. 
+        \item And finally there are those top applicants, whose expected payoff from applying to the top program exceeds that from applying to the regular program.
+        \item The marginal top applicant is the person who is indifferent between applying to the top and regular program.
+        \item His opportunity cost is the expected value of a regular grant if he applied to the regular program instead.
+      \end{itemize}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Expected payoff in the regular program}
+    \centering
+    \input{../../2_analysis/2.1_theory/output/regular_only_slide}
+    \note{
+      \begin{itemize}
+        \item Now lets focus on the expected payoff curve in the regular program.
+        \item Now imagine a thought experiment: increase evaluation noise to the level of the social sciences, but the regular program sets its score cutoff so that the opportunity cost of the marginal top applicant is fixed at the original value.
+      \end{itemize}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Higher evaluation noise holding $OC$ fixed}
+    \centering
+    \input{../../2_analysis/2.1_theory/output/regular_noise_slide}
+    \\
+    \raggedright Experiment: Increase noise $\sigma$ to level of Social Science but hold $OC$ fixed. 
+
+    \note{%
+      \begin{itemize}
+        \item This new red curve plots what happens when we do this.
+      \end{itemize}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{The extensive margin effect}
+    \centering
+    \input{../../2_analysis/2.1_theory/output/regular_switchers_slide}
+     \\
+     \raggedright
+    Worse regular applicant pool $\Rightarrow$ Regular average success rate falls
+     \note{
+        \begin{itemize}
+            \item We can decompose this into two effects.
+            \item First there is an extensive margin effect.
+            \item When you increase evaluation noise you encourage some people to aim high. 
+            \item Some regular applicants apply to the top program. 
+            \item And some non-applicants now choose to apply.
+            \item The result is a deterioration of the quality of the application pool.
+        \end{itemize}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{The intensive margin effect}
+    \centering
+    \input{../../2_analysis/2.1_theory/output/regular_inframarginal_slide}
+    \\
+    \raggedright
+    Higher winning probability for inframarginal regular applicants $\Rightarrow$ Regular average success rate rises
+    \note{%
+      \begin{itemize}
+        \item Then there is an intensive margin effect.
+        \item Think of the marginal top applicant as the strongest researcher who would still consider the regular program.
+        \item A rise in noise reduces his winning probability, so to hold his opportunity cost fixed the score cutoff in the regular program must be reduced.
+        \item But this then raises the winning probability of all those inframarginal applicants shaded in red.
+      \end{itemize}
+    }
+\end{frame}
+
+\begin{frame}
+  \frametitle{Which effect dominates?}
+  \begin{itemize}
+    \item Extensive margin effect $\Rightarrow$ Reduced regular average acceptance rate
+    \item Intensive margin effect $\Rightarrow$ Increased regular average acceptance rate
+  \end{itemize}
+  \begin{proposition}\label{}
+      When the mills ratio of the merit distribution $G$ is convex \concave{(concave)}, higher noise holding $OC$ fixed:
+      \begin{enumerate}
+        \item Intensive \concave{(extensive)} margin effect dominates.
+        \item Regular success rises \concave{(falls)} 
+      \end{enumerate}
+  \end{proposition}
+  \note{
+    \begin{itemize}
+      \item The intensive margin effect contributes towards a higher regular program success rate.
+      \item The extensive margin effect contributes towards a lower regular program success rate.
+      \item When the Mills ratio is convex, the intensive margin effect dominates.
+      \item Consequently, when we raise the evaluation noise from Chemistry to Social Sciences holding $OC$ fixed, the regular success rate rises. 
+    \end{itemize}
+  
+  }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Implication}
+    \begin{itemize}
+      \item Now Social Science average acceptance rate higher than Chemistry.
+      \item In PA, regular success rate must be the same in both fields.
+      \item Raise regular score cutoff in Social Science $\Rightarrow$ $OC$ falls.
+    \end{itemize}
+    \textbf{Lower $OC$ in Social Science means sorting to top program}
+    \note{
+      \begin{itemize}
+        \item But under PA the regular average acceptance rate must be the same.
+        \item So regular score cutoff in SS needs to rise to bring it back to the level of Chemistry.
+        \item This reduces the opportunity cost of the marginal top applicant.
+        \item Which then encourages people to apply to the top rather than the regular program.
+        \item This is precisely the sorting we saw earlier.
+      \end{itemize}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Key takeaways}
+    \begin{itemize}
+        \item With a \textcolor{blue}{convex} Mills ratio, higher noise fields sort into the top program.
+        \item We are allocating the most valuable grants to the most noisy fields.
+    \end{itemize}
+    \vspace{5pt}
+    \textbf{Going forward}:
+    \begin{enumerate}
+      \item How to develop a \textit{robust} mechanism that avoids this pitfall while maintaing properties of PA that are appealing?
+      \item Causal evidence for the effect of noise with SSHRC Canadian data?
+      \item More applications for mills ratio curvature?
+    \end{enumerate}
+    \note{%
+      \begin{itemize}
+        \item Cross field differences in evaluation noise explains why fields are over and underrepresented among top program winners. 
+        \item In fact, it says that the top program is skewed towards applicants from higher noise fields. 
+      \end{itemize}
+      
+    }
+\end{frame}
+
+\renewcommand{\appendixname}{Appendix}
+\appendix
+
+\begin{frame}
+    \frametitle{Parametric distributions (bounded support)}
+    \centering\small
+    \input{../../2_analysis/2.1_theory/output/dists_psi_slide}
+
+    \bigskip
+    All have bounded upper support and a strictly decreasing Mills ratio; RT/LT: right-/left-truncated.
+\end{frame}
+
+\begin{frame}
+    \frametitle{Parametric distributions (unbounded support)}
+    \centering\small
+    \input{../../2_analysis/2.1_theory/output/dists_unbounded_slide}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Stochastic order characterization of the mills ratio}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{proposition}\label{}
+      The following are equivalent:
+      \begin{enumerate}
+        \item $G$ has a convex \concave{(concave)} mills ratio.
+        \item For all $\hat{\theta}_1<\hat{\theta}_2$, we have that $\theta|\theta>\hat{\theta}_1 \leq_{ct}\,\concave{(\geq_{ct})}\,\theta|\theta>\hat{\theta}_2$
+        \item Let $U_{\hat{\theta}}\sim \theta|\theta>\hat{\theta}$. The QQ plot $Q(\theta) = U_{\hat{\theta}_2}^{-1}(U_{\hat{\theta}_1}(\theta))$ is convex \concave{(concave)}.
+      \end{enumerate}
+      \end{proposition}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      \input{../../2_analysis/2.1_theory/output/qq_mills_slide}
+    \end{column}
+  \end{columns}
+  \note{
+    In words, larger right truncations yield more right skewed distributions. 
+  }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Main Theorem}
+    \centering
+    \input{../../2_analysis/2.1_theory/output/qq_diagonal_slide}
+\end{frame}
+
+\begin{frame}
+    \frametitle{MCSA: Descriptives}
+    \centering\small
+    \input{../../2_analysis/2.2_descriptives/output/msca_descriptives_slide}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Measuring evaluation noise}
+    \begin{itemize}
+      \item Each application $j$ independently assesed by three reviewers. 
+      \item Each reviewer assigns 3 scores, each ranging from 0-5 (Excellence/Impact/Implementation). Weighted average of these scores is computed giving a reviewer score $s_{j,r}$ from 0-5.  
+      \item Naive measure: percentage agreement:
+      \begin{align*}
+        PA_i = \dfrac{1}{3N_i}\sum_{j=1}^{N_i}\sum_{r<r'}\left[1-\left(\dfrac{|s_{j,r} - s_{j,r'}|}{5}\right)^{\rho}\right]
+      \end{align*}
+      With $\rho>0$. Problem: May overstate agreement by chance.
+      \item Let $PE_i$ be the probability of perfect agreement by chance. Gwet's AC2 is $PA_i - PE_{i}$ divided by $1-PE_i$
+      \item Take $\rho=1/4$ (penalize disagreement more). But our result robust to choice of $\rho = 1, 2$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Ranking of fields by noise}
+    \centering
+    \input{../../2_analysis/2.2_descriptives/output/msca_noise_ranking_slide}
+
+    \bigskip
+    Disagreement among the three reviewers of each MSCA Individual Fellowship proposal, 2014--2018 calls.
+\end{frame}
+
+\begin{frame}
+    \frametitle{More general signal structures}
+    \begin{itemize}
+      \item Current signal structure assumes high merit evaluated with the same noise as low merit $x = \theta + \sigma\varepsilon$ with $\varepsilon\sim F$. 
+      \item Consider $\Lambda(x) = \Lambda(\theta) + \sigma\varepsilon$ with $\Lambda(\cdot)$ increasing.
+      \item $\Lambda(\cdot)$ convex (concave) implies higher merit evaluated with lower noise than lower merit. 
+      \item Proposition 1 holds placing assumptions on $G\circ \Lambda^{-1}$.  
+    \end{itemize}
+\end{frame}
+
+% Annual versions of slide 12. The optional argument gives the ordering for the call.
+\newcommand{\annualsorting}[3][Q^T\geq_{FOSD}Q^A\geq_{FOSD}Q^R]{%
+  \begin{frame}
+    \frametitle{Sorting across programs (#2)\quad $#1$}
+    \centering
+    \input{../../2_analysis/2.2_descriptives/output/msca_cdf_#2_slide}
+    \note{\begin{itemize}#3\end{itemize}}
+  \end{frame}%
+}
+
+\annualsorting{2016}{
+  \item What happens if we look at one year at a time?
+  \item I keep the ranking of fields by reviewer disagreement fixed. Here I'm using just the applications and awards from 2016.
+  \item At every cutoff, the purple curve lies below the dashed line, which in turn lies below the red curve.
+}
+
+\annualsorting{2017}{
+  \item Here are the same three curves for 2017.
+  \item Take the four fields with the most reviewer disagreement. They account for just under half of applications and almost 58\% of top awards.
+}
+
+\annualsorting{2018}{
+  \item The curves are very close together on the left. Physics alone has 11.24\% of top awards, 11.29\% of applications and 11.40\% of regular awards.
+  \item The gap opens up as we move to the right.
+}
+
+\annualsorting{2019}{
+  \item Look at the last jump on the right, at Social Sciences and Humanities, the panel with the most reviewer disagreement.
+  \item In 2019, that panel accounts for about a quarter of applications and nearly 40\% of top awards.
+}
+
+\annualsorting{2020}{
+  \item In 2020, the four fields with the most disagreement receive just over 70\% of top awards and about half of regular awards.
+}
+
+\annualsorting{2021}{
+  \item The eligibility rules change in 2021. We still see the same ordering at every cutoff within that year's call.
+}
+
+\annualsorting{2022}{
+  \item In 2022, the four fields with the most disagreement account for 51\% of applications, 70\% of top awards and 49\% of regular awards.
+}
+
+\annualsorting{2023}{
+  \item Look again at the last jump. Social Sciences and Humanities accounts for one in four applications and almost one in two top awards.
+}
+
+\annualsorting[Q^T\geq_{FOSD}Q^R]{2024}{
+  \item Here's the one exception to the ordering of all three curves. At the first step, we're looking at Physics alone.
+  \item Its share of top awards is just above its share of applications, by 0.13 percentage points.
+  \item The top curve still lies below the regular curve at every cutoff.
+}
+
+\annualsorting{2025}{
+  \item In 2025, the three curves are back in the predicted order at every cutoff.
+  \item Across all ten calls, the share of top awards going to noisier fields exceeds the share of regular awards at every cutoff that splits the fields.
+}
+
+\end{document}
