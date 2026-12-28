@@ -1,14 +1,39 @@
 # latexmk settings for the paper, kept out of source/ so that source/ holds only the paper.
-# 4_paper/make.sh and the VS Code recipe (.vscode/settings.json) both run, from source/,
+# The VS Code recipes (.vscode/settings.json) run, from source/,
 #     latexmk -r ../latexmkrc <document>.tex
-# and nothing else, so they run the same commands and neither forces the other to recompile.
+# and 4_paper/make.sh the same with FIGURE_CACHE=off (and -g, to compile even if up to date).
 #   source/Writeup.tex   ->   output/Writeup.pdf (and Writeup.synctex.gz)
-# with the auxiliary files in output/aux/Writeup/. Each document has its own aux folder:
-# Writeup.tex and Writeup_format.tex both \include Appendix.tex, and a shared Appendix.aux
-# would force each to recompile after the other.
+# Each document is built in its own folder, output/aux/Writeup/, and the finished PDF is copied to
+# output/. (Writeup.tex and Writeup_format.tex both \include Appendix.tex, and a shared
+# Appendix.aux would force each to recompile after the other.)
+#
+# Figure cache: drawing the TikZ figures takes most of a compilation, so the memoize package,
+# loaded in the preamble of the documents when \figurecache is defined, keeps each drawn figure in
+# output/aux/<document>/ and redraws it only when its file or the document's preamble changes
+# (\figurecache holds the MD5 sum of the preamble). Delete output/aux/ to redraw everything.
+# memoize cuts the figures out of the PDF by running TeX, hence -shell-escape, and needs the PDF
+# and the auxiliary files in the same folder, hence the copy. Overleaf does not read this file:
+# there \figurecache is undefined and the figures are drawn every time. So they are with
+# FIGURE_CACHE=off: every cached figure carries its own copy of the fonts, which makes the PDF
+# about four times larger, so make.sh, which makes the PDFs to commit and share, does without.
+use Digest::MD5 qw(md5_hex);
+
+my ($main) = grep { /\.tex$/ } @ARGV;       # the document named after -r on the command line
+my $doc = defined $main ? ($main =~ s{.*/}{}r) =~ s/\.tex$//r : 'Writeup';
+
+my $preamble = '';
+if (open(my $tex, '<', "$doc.tex")) {
+    while (<$tex>) { last if /^\\begin\{document\}/; $preamble .= $_; }
+    close $tex;
+}
 
 $pdf_mode = 1;            # pdflatex
-set_tex_cmds('-synctex=1 -interaction=nonstopmode -file-line-error %O %S');
-$out_dir = '../output';
-my ($main) = grep { /\.tex$/ } @ARGV;       # the document named after -r on the command line
-$aux_dir = '../output/aux/' . (defined $main ? ($main =~ s{.*/}{}r) =~ s/\.tex$//r : 'Writeup');
+if (($ENV{FIGURE_CACHE} // '') eq 'off') {
+    set_tex_cmds('-synctex=1 -interaction=nonstopmode -file-line-error %O %S');
+} else {
+    $pre_tex_code = '\def\figurecache{' . md5_hex($preamble) . '}';
+    set_tex_cmds('-shell-escape -synctex=1 -interaction=nonstopmode -file-line-error %O %P');
+}
+$out_dir = $aux_dir = "../output/aux/$doc";
+$success_cmd = "cp ../output/aux/$doc/$doc.pdf ../output/aux/$doc/$doc.synctex.gz ../output/";
+$failure_cmd = "$success_cmd 2>/dev/null";   # on an error too, show what LaTeX could typeset

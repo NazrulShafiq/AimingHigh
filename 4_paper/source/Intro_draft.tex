@@ -1,0 +1,186 @@
+% !LW recipe = latexmk (this file)
+\documentclass[12pt,reqno]{amsart}
+\usepackage{graphicx}
+\usepackage{indentfirst,csquotes}
+\usepackage{etoolbox}
+\usepackage{amssymb,amsthm,amsmath}
+\usepackage{xcolor,paralist,titlesec,fancyhdr,etoolbox}
+% define a dark green used across Figures
+\definecolor{darkgreen}{rgb}{0.0,0.45,0.13}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{bbm}
+\usepackage{etoolbox}
+\usepackage{thmtools}
+\usepackage{stmaryrd} % for \bigtimes
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{decorations.markings}
+\usetikzlibrary{arrows.meta}
+\usepackage{marginnote}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{needspace}
+\usepackage[authoryear,round]{natbib} % author-year citations; load before hyperref
+\usepackage{xr}
+\usepackage{hyperref} % Load hyperref last
+% The multifield section is in the full paper, outside this standalone introduction.
+\externaldocument[paper-][nocite]{../output/aux/Writeup/Writeup}[Writeup.pdf]
+
+%%%%%%%%%%%%%%%%%%%%%%% Margins
+\usepackage[a4paper, top = 2cm, bottom = 2cm, left = 2cm, right = 2cm]{geometry}
+
+%%%%%%%%%%%%%%%%%%%%%%% Environments
+\newtheorem{theorem}{Theorem}[]
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\theoremstyle{plain} % restated results (customprop, customlemma) in the italic style of the other propositions
+\newtheorem{innercustomprop}{Proposition}
+\newenvironment{customprop}[1]{\renewcommand\theinnercustomprop{#1}\innercustomprop}{\endinnercustomprop}
+\newtheorem{innercustomlemma}{Lemma}
+\newenvironment{customlemma}[1]{\renewcommand\theinnercustomlemma{#1}\innercustomlemma}{\endinnercustomlemma}
+
+
+%%%%%%%%%%%%%%%%%%%%%%% Footnotes
+\hypersetup{colorlinks=true, linkcolor=blue, filecolor=black, urlcolor=black, citecolor=blue}
+
+%%%%%%%%%%%%%%%%%%%%%%% Line-Spacing + Spacing Between Paragraphs
+\linespread{1} 
+\setlength{\parskip}{0.5em}
+\newcommand{\Hquad}{\hspace{0.5em}} 
+
+%%%%%%%%%%%%%%%%%%%%%%% Equation Spacing
+\setlength{\abovedisplayskip}{6pt}  
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+%%%%%%%%%%%%%%%%%%%%%%% Sections
+\makeatletter
+\providecommand{\@secnumpunct}{\quad} % Section title formatting
+\renewcommand{\l@section}{\@tocline{1}{0pt}{1.5em}{2.3em}{}} % Table of Content Formatting
+\renewcommand{\@secnumfont}{\bfseries} % Force amsart to display section numbers
+\makeatother
+\titleformat{\section}
+  [block]
+  {\normalfont\Large\bfseries}
+  {\thesection}
+  {1em}
+  {}
+\titleformat{\subsection}
+  [block]
+  {\normalfont\large\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+\titleformat{\subsubsection}
+  [runin]
+  {\normalfont}
+  {\bfseries\thesubsubsection.}
+  {0.5em}
+  {\itshape}
+\titlespacing*{\subsubsection}{0pt}{1.5ex plus 0.5ex minus 0.2ex}{0pt} % no gap before the ":" that follows each title
+\raggedbottom % do not stretch vertical space to fill pages
+
+%%%%%%%%%%%%%%%%%%%%%%% Figure Placement
+% Every figure goes at the top of a page (or on a page of figures if too tall),
+% whatever placement option its own file specifies.
+\let\origfigure\figure
+\let\endorigfigure\endfigure
+\renewenvironment{figure}[1][]{\origfigure[tp]}{\endorigfigure}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\floatpagefraction}{0.8}
+
+%%%%%%%%%%%%%%%%%%%%%%% Page Number Formatting
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}  % Page number at bottom center
+\renewcommand{\headrulewidth}{0pt}  % Remove header rule line
+\setlength{\footskip}{14pt}
+
+
+
+\begin{document}
+
+\section{Introduction}
+
+Public funding agencies routinely face the challenge of allocating scarce resources across seemingly unrelated fields of research. For instance, the NSF’s small business innovation research program has to allocate its budget across startups developing technologies as diverse as infrared imaging for early breast cancer detection to autonomous drones for environmental monitoring. Similarly, the ERC must divide its research budget across disciplines as disparate as the social sciences and chemistry. One approach to this allocation problem is proportional allocation (PA), in which a field receives a proportion of the total budget equal to its share of total applicants. 
+
+There are three reasons why PA is appealing: First, it is a simple rule with minimal informational requirements. The administrator only needs to observe application counts by field, and does not need to elicit the underlying distribution of scientific merit, or the exact value that applicants place on receiving a grant. Second, PA is responsive to changes in demand for research funding. As a field attracts a growing share of applications, it automatically receives a larger share of the available budget, without requiring the administrator to periodically reassess the relative funding needs of different scientific disciplines. Finally, PA satisfies a natural notion of fairness across scientific fields. It is the unique rule that equalizes average acceptance rates across fields (henceforth let this common acceptance rate be the payline), thereby ensuring that no field is systematically favored over another in its access to funding.
+
+In the presence of a single funding program, equalizing average acceptance rates across fields is mechanically equivalent to requiring that each field receives a share of the available grants equal to its share of the total application pool. For instance, a field accounting for 20\% of all incoming applicants is entitled to exactly 20\% of all grants. In this sense, single program PA guarantees that no scientific field enjoys a disproportionate advantage in its access to scarce research funding. However, many funding institutions operate multiple vertically ranked programs, involving a program specific budget that is split across fields by applying PA separately within each program. Does the extension of PA to such environments cause certain fields to gain a disproportionate advantage in its access to the most valuable grants? 
+
+To motivate this question, let us consider a case study. The EU's flagship funding initiative for researcher training, the Marie Sk\l{}odowska-Curie Actions (MSCA), offered two postdoctoral fellowship programs with a combined budget of \texteuro 404 million in 2025 \citep[p.~39]{ec2025mscawp}: the regular European Fellowship (EF), which funds 12 to 24 months of research at a host institution in an EU Member State or an associated country, and the top Global Fellowship (GF), which adds an outgoing phase of 12 to 24 months at an institution in a non-associated third country before a 12-month return phase in Europe \citep[p.~131]{ec2025mscawp}. Importantly, the MSCA allocates each program's budget using PA. Two empirical patterns stand out.
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+  \item In 2025, 14.2\% of applicants to the social sciences and humanities panel applied to the GF rather than the EF, against only 2.8\% in chemistry, with environment and geosciences in between at 6.1\% \citep{ecpercentiles2025}. As Figure \ref{fig:msca_gf_share} shows, this ranking of fields has persisted for almost a decade.
+  \item In 2025, the social sciences and humanities accounted for 22.2\% of eligible applicants across both programs but received 47.0\% of GF awards and 20.7\% of EF awards. Chemistry accounted for 14.4\% of applicants but received only 5.5\% of GF awards and 15.1\% of EF awards. Figure~\ref{fig:msca_award_shares} shows that these opposite patterns of over- and underrepresentation persisted from 2016 to 2025.
+\end{enumerate}
+
+\input{../../2_analysis/2.2_descriptives/output/msca_gf_share}
+
+\begin{figure}
+\centering
+\input{../../2_analysis/2.2_descriptives/output/msca_award_shares}
+\caption{\footnotesize Share of all Global Fellowship awards ($B_i^T/B^T$), of all eligible applicants to either fellowship, and of all European Fellowship awards ($B_i^R/B^R$) received by each field, 2016--2025.}
+\label{fig:msca_award_shares}
+\end{figure}
+
+\Needspace{4\baselineskip}
+These patterns provide suggestive evidence that certain fields enjoy a disproportionate advantage in its access to the top program's funding, while other fields instead face a disadvantage. A natural question is which field specific characteristics determine whether it faces an advantage or disadvantage in access to the most valuable grants?
+
+To answer this question, we build on the model of grantmaking in \citet{adda2024grantmaking} to allow researchers to choose between a regular program $R$ and a top program $T$. Candidates are privately informed of their merit and must choose whether to make a costly application knowing that their merit will be evaluated with noise. As in the MSCA, each candidate submits at most one application, and, within each program, grants are allocated across different scientific fields according to PA. Within this framework, our headline result is the following:
+
+\Needspace{17\baselineskip}
+\begin{proposition}[Cross-Field Sorting to the Top Program]\label{prop:intro}
+Suppose that each program allocates its budget across fields by PA, that fields differ only in their evaluation noise, and that the latent distribution of researcher merit has a log-concave density and a strictly decreasing, convex (concave) Mills ratio. Then, under regularity conditions stated in Section~\ref{paper-section:multifield}, the following holds for stable equilibria:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=(\arabic*)]
+  \item \label{prop:1} The share of applicants who apply to the top program rather than the regular program is weakly larger (smaller) in the field with higher evaluation noise.
+  \item \label{prop:2} The opportunity cost of the marginal top applicant is weakly smaller (larger) in the field with higher evaluation noise.
+  \item \label{prop:3} Together, \ref{prop:1} and \ref{prop:2} imply that, in equilibrium, the field with higher evaluation noise receives a disproportionately large (small) share of top awards and a disproportionately small (large) share of regular awards relative to its share of applicants across both programs. The reverse holds for the field with lower evaluation noise. 
+\end{enumerate}
+\end{proposition}
+
+We now present some suggestive empirical evidence for this assertion. Using data from \cite{pina2021retrospective} on reviewer scores for each MSCA submission between 2014 and 2018, we compute a chance-corrected measure of evaluation noise in each field based on the disagreement in scores among different reviewers ($1-{}$Gwet's AC). Figure \ref{fig:msca_noise_share} plots, for each field, the computed measure of evaluation noise against the percent of total applicants who applied to the GF program rather than the EF program averaged across the years 2016-2020\footnote{Application counts by program are missing for the years 2014/2015. Moreover, in 2021, the EF/GF programs underwent two major reforms: (1) The MSCA made major changes to the eligibility criteria for the EF/GF programs (e.g., imposing a new rule limiting applicants to at most 8 years post PhD) \citep[p.~86]{ec2021mscawp}, and (2) the total budget allocated to the EF/GF programs was substantially reduced from \texteuro 328 million in 2020 to \texteuro 242 million in 2021 (\citealp[p.~5]{ec2020ifguide}; \citealp[p.~21]{ec2021mscawp}). The UK was the largest beneficiary of the MSCA, and its exit from the EU in 2020 contributed towards a funding shortfall for the MSCA that had to be resolved through budget cuts across all the programs it offered \citep{rpn2021msca}. For these reasons, we focus on GF/EF application counts in the years 2016-2020 in the construction of Figure \ref{fig:msca_noise_share}.}. We observe that, as predicted by \ref{prop:1} above, panels whose reviewers disagree more send a larger share of their total applicants to the GF rather than the EF. Moreover, in Figure \ref{fig:msca_noise_awards}, we also plot the share of GF awards relative to the share of eligible applicants against the field's measure of reviewer disagreement. Indeed, fields with more reliable peer evaluation are disproportionately underrepresented in terms of the most valuable GF awards relative to their representation in the aggregate applicant pool, which aligns with what is predicted by \ref{prop:3}. 
+
+The intuition for the main result is as follows: Since chemistry and the humanities face the payline in equilibrium under PA and differ in their evaluation noise, comparing them amounts to raising the evaluation noise in chemistry to that of humanities while holding both paylines fixed, the comparative static that we study in Section \ref{section:increase_noise}. We trace this change in two steps, starting from the equilibrium of chemistry. In the first step, noise rises and the top program still funds its payline share of applicants, but the regular program sets its score cutoff to hold fixed the opportunity cost of the marginal top applicant, allowing its regular program success rate to move above/below the equilibrium payline. In the second step, the regular program adjusts its score cutoff to restore a success rate equal to the equilibrium payline. 
+
+
+\noindent As we will show, the curvature of the merit distribution's mills ratio resolves this ambiguity: The intensive margin effect dominates when the mills ratio is convex, while the effect on the extensive margin dominates when the mills ratio is concave. The key idea lies in our central theoretical contribution (Theorem \ref{lemma:millsratio_curvature}): The mills ratio of the merit distribution is convex (concave) if and only if its left truncations are ordered in the convex transform order of \cite{vanzwet1964convex}, so that merit above a threshold becomes more (less) right-skewed as the left truncation rises:
+\begin{align*}
+    \forall \hat{\theta}_1<\hat{\theta}_2 \quad \theta|\theta>\hat{\theta}_1 \,\substack{\leq_{ct}\\ (\geq_{ct})}\,\theta|\theta>\hat{\theta}_2
+\end{align*}
+Under a convex mills ratio, the regular program ends the first step funding a larger share of its applicants than the equilibrium payline. Restoring the payline in the second step requires a more stringent score cutoff, thereby reducing the marginal top applicant's chance at a regular award (and thus his opportunity cost). Thus, in equilibrium, the marginal top applicant in the higher-noise field (sociology) has a lower opportunity cost than in the lower-noise field (chemistry). 
+
+\input{../../2_analysis/2.2_descriptives/output/msca_noise_share}
+
+\begin{figure}
+\centering
+\input{../../2_analysis/2.2_descriptives/output/msca_noise_awards}
+\caption{\footnotesize Share of Global Fellowship awards relative to share of eligible applicants to either fellowship, pooled over 2016--2020, against reviewer disagreement ($1-{}$Gwet's AC), by MSCA panel, with 90 percent confidence intervals.}
+\label{fig:msca_noise_awards}
+\end{figure}
+
+\noindent It is precisely this fall in the opportunity cost of the marginal top applicant that encourages individuals to apply to the top rather than the regular program. The consequence is that the field with higher noise (sociology) will have a higher share of its total applicants applying to the more desirable top program than the field with lower evaluation noise (chemistry). Hence, the share of funded researchers who receive an award from the GF rather than the EF is higher in sociology than in chemistry because, within each program, the MSCA allocates budget to a field in proportion to the number of applicants from that field (PA). 
+
+
+\noindent Although our headline result is motivated by the MSCA, our framework is applicable to any funding institution that runs a top and regular program, and where each program's budget is allocated across fields according to PA. Apart from the MSCA, there are many national scientific funding institutions that admit two programs with overlapping eligibility, where each program commits to PA as its budget allocation mechanism\footnote{Success rate equalization is appealing because it is perceived as fair from the perspective of the individual scientific fields, and spares the funder from the need to compare merit across potentially incommensurable fields.}. For instance, the European Research Council and the National Natural Science Foundation of China both run pairs of programs that mechanically divide their budgets according to PA\footnote{For the ERC, there is overlapping eligibility between the Consolidator (regular) and Advanced (top) programs. The National Natural Science Foundation of China offers multiple programs with overlapping eligibility: For instance, the Young Scientists Fund A, B, and C, with program A offering more funding over a longer time period. For each program, budget is first administratively allocated to institutes representing different fields of STEM research (e.g., Physics I, Mechanics, Physics II, Chemistry, Engineering, Earth Sciences).  Within each institute and for each program, budget is allocated across subfields using PA.}. There are also funding institutions that have no explicitly stated allocation rule but nonetheless implement success rate equalization in practice. Examples include Japan's flagship scientific funding program (KAKENHI) and Canada's Social Sciences and Humanities Research Council\footnote{Japan's KAKENHI offers multiple programs with overlapping eligibility: Scientific Research A/B/C, with program A offering more grant funding per project. Canada's SSHRC offers two programs: The Insight Grants program and the Insight Development Grants program. The former offers more funding over a longer time period.}. Neither states a formal commitment to using PA, yet recorded success rates across fields remain practically identical each year. 
+
+\noindent The remainder of this paper is structured as follows: Section \ref{section:litreview} presents our contribution to the literature, Section \ref{section:model} describes our model in the single field case, and Section \ref{section:increase_noise} explores what happens to stable equilibria following a rise in evaluation noise. Using these results, Section \ref{section:multifield} completes the proof of our headline result when there are multiple academic fields. Proofs and technical results are relegated to the Appendix. 
+
+
+
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

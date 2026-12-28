@@ -1,0 +1,619 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
+\usepackage{indentfirst,csquotes}
+\usepackage{etoolbox}
+\usepackage{amssymb,amsthm,amsmath}
+\usepackage{xcolor,paralist,hyperref,titlesec,fancyhdr,etoolbox}
+% define a dark green used across figures
+\definecolor{darkgreen}{rgb}{0.0,0.45,0.13}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{bbm}
+\usepackage{etoolbox}
+\usepackage{thmtools}
+\usepackage{stmaryrd} % for \bigtimes
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{decorations.markings}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\usepackage{marginnote}
+\usepackage{enumitem}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+
+%%%%%%%%%%%%%%%%%%%%%%% Margins
+\usepackage[a4paper, top = 1cm, bottom = 2cm, left = 2cm, right = 2cm]{geometry}
+
+%%%%%%%%%%%%%%%%%%%%%%% Environments
+\newtheorem{theorem}{Theorem}[]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+%%%%%%%%%%%%%%%%%%%%%%% Footnotes
+\hypersetup{colorlinks=true, linkcolor=blue, filecolor=black, urlcolor=black }
+
+%%%%%%%%%%%%%%%%%%%%%%% Line-Spacing + Spacing Between Paragraphs
+\linespread{1.0}
+\setlength{\parskip}{0.5em}
+\newcommand{\Hquad}{\hspace{0.5em}}
+
+%%%%%%%%%%%%%%%%%%%%%%% Equation Spacing
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+%%%%%%%%%%%%%%%%%%%%%%% Sections
+\makeatletter
+\providecommand{\@secnumpunct}{\quad} % Section title formatting
+\renewcommand{\l@section}{\@tocline{1}{0pt}{1.5em}{2.3em}{}} % Table of Content Formatting
+\renewcommand{\@secnumfont}{\bfseries} % Force amsart to display section numbers
+\makeatother
+\titleformat{\section}
+  [block]
+  {\normalfont\Large\bfseries}
+  {\thesection}
+  {1em}
+  {}
+\titleformat{\subsection}
+  [block]
+  {\normalfont\large\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+%%%%%%%%%%%%%%%%%%%%%%% Page Number Formatting
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}  % Page number at bottom center
+\renewcommand{\headrulewidth}{0pt}  % Remove header rule line
+\setlength{\footskip}{13.0pt}
+
+\begin{document}
+\tableofcontents
+\newpage
+
+\section{Optimality}
+
+% \begin{assumption}\label{assumption_main}
+% Henceforth let $G$ be a distribution where we assume that it admits a lebesgue density $g$ with connected support $(\underline{\theta},\bar{\theta})$. Moreover, assume that $g$ is continuous on this connected support and that $1-G$ is strictly log-concave on $(\underline{\theta},\bar{\theta})$. Let $F$ be a distribution that admits a lebesgue density $f$ with connected support $(-\infty,\bar{\varepsilon})$ (so that no candidate has probability 1 of winning). Assume that $f$ is log-concave and continuously differentiable on this connected support. Finally, suppose that $f$ is common across all fields.
+% \end{assumption}
+
+% \subsubsection{The Setting}: Consider an central administrator (ERC). It has a budget $B$ of grants and must allocate this budget across two scientific fields $i=1,2$. The idea is that it delegates evaluation of prospective applicants to field specific panels. These panels receive a batch of applicants, and design an experiment to evaluate the merit of each applicant. Specifically, consider the following class of location scale experiments satisfying MLRP:
+% \begin{align*}
+%     \Pi = \left\{\pi_{\sigma} = (\pi_{\sigma}(\cdot|\theta))_{\theta\in (\underline{\theta},\bar{\theta})}\in \Delta(\mathcal{X})^{(\underline{\theta},\bar{\theta})}: \dfrac{d\pi_{\sigma}(\cdot|\theta)}{d\lambda}(x) = f\left(\dfrac{x - \theta}{\sigma}\right) \, \sigma>0 \right\}
+% \end{align*}
+% Where $\mathcal{X}$ is the space of scores. Assume that the panel in field $i$ is restricted to choosing experiments in this class, but is free to choose the evaluation noise $\sigma_i\in [\underline{\sigma}_i,\infty)$ with which it evaluates propsective applicants. Thus, if field $i$ chooses evaluation noise $\sigma_i\in [\underline{\sigma}_i,\infty)$, then it evaluates applicants with signal $\pi_{\sigma_i}\in \Pi$. There is a minimum noise threshold $\underline{\sigma}_i$ that is assumed to be field specific. Once an experiment has been chosen and scores have been assigned to each applicant according to the panel's chosen experiment, the batch of scores are returned to the ERC, who decides which applicant will be awarded a grant, taking into account that it can only award at most $B$ grants. 
+
+% \noindent We consider a setting where, prior to the choice of the experiment by the field panels, the ERC is able to commit to a field specific acceptance rule that maps the evaluation noise chosen by the field and an observed applicant score to a probability of acceptance:
+% \begin{align*}
+%     \kappa_i:[\underline{\sigma}_i, \bar{\sigma_i}]\times \mathcal{X} \rightarrow [0,1]
+% \end{align*}
+% That is, if the panel in field $i$ evaluates applicants with noise $\sigma_i$ and the ERC receives an applicant from the panel with score $x$, then the ERC will accept this applicant with probability $\kappa_i(\sigma_i,x)$. 
+
+% \noindent Moreover, applicants in field $i$ observe the acceptance rule $\kappa_i$ chosen by the ERC and the evaluation noise $\sigma_i$ chosen by the panel of evaluators of their field. An applicant with merit $\theta\in(\underline{\theta},\bar{\theta})$ faces probability of acceptance given by:
+% \begin{align*}
+%     \rho(\theta|\kappa_i, \sigma_i) := \int_{\mathcal{X}} \kappa_i(\sigma_i,x) \,\pi_{\sigma_i}(dx|\theta) = \int_{\mathcal{X}}\kappa_i(\sigma_i,x) f\left(\dfrac{x-\theta}{\sigma_i}\right)\,dx
+% \end{align*}
+% He chooses to apply if and only if his probability of acceptance exceeds his cost benefit ratio $c/v$. Thus, the merit types of prospective applicants are given by:
+% \begin{align*}
+%     \mathcal{A}(\kappa_i,\sigma_i) := \{\theta\in(\underline{\theta},\bar{\theta}): \rho(\theta|\kappa_i,\sigma_i) \geq c/v\}
+% \end{align*}
+% The total number of applicants is given by:
+% \begin{align*}
+%     a(\kappa_i,\sigma_i) = \int_{\mathcal{A}(\kappa_i,\sigma_i)} 1\,dG(\theta)
+% \end{align*}
+% And the total number of grants awarded to field $i$ is given by:
+% \begin{align*}
+%     A(\kappa_i,\sigma_i):= \int_{\mathcal{A}(\kappa_i,\sigma_i)} \rho(\theta|\kappa_i,\sigma_i) \,dG(\theta)
+% \end{align*}
+
+% \subsubsection{The Budget Constraint of the ERC}: In addition to choosing acceptance rules $\kappa_1,\kappa_2$, the ERC is also allowed to commit to a budget allocation rule $\mathcal{B}_i$ that maps the evaluation noise chosen by the panel in both fields, and the number of applicants in both fields to a budget allocation for field $i$:
+% \begin{align*}
+%     \mathcal{B}_i:[0,\infty)^2\times [0,1]^2 \rightarrow [0,B]
+% \end{align*}
+% Thus, the ERC can only choose acceptance rules and a budget allocation rule such that, for any choise of evaluation noise chosen by the panels in both fields, total grants awarded in field $i$ equals total budget allocated to that field. Formally, the constraint set of the ERC is given by:
+% \begin{align*}
+%     \Sigma = \left\{(\kappa_1,\kappa_2,\mathcal{B}_1,\mathcal{B}_2): \forall (\sigma_1,\sigma_2)\in \times_{i=1,2}[\underline{\sigma}_i,\bar{\sigma}_i], \, \substack{A(\sigma_i,\kappa_i) = \mathcal{B}_i(\sigma_1,\sigma_2,a(\kappa_1,\sigma_1),a(\kappa_2,\sigma_2)), i=1,2 \\ \sum_{i=1,2}\mathcal{B}_i(\sigma_1,\sigma_2,a(\kappa_1,\sigma_1),a(\kappa_2,\sigma_2)) = B}\right\}
+% \end{align*}
+% Without loss of generality, we write $(\kappa_1,\kappa_2,\mathcal{B}_1)$ as a typical element of $\Sigma$ since $\mathcal{B}_2 = B - \mathcal{B}_1$. 
+
+% \begin{example} Note that $\Sigma$ includes the proportional allocation rule. To see this, define:
+% \begin{align*}
+%     Aw(a|\sigma) = \int_{G^{-1}(1-a)}^{\bar{\theta}}\bar{F}\left(-\dfrac{\theta - G^{-1}(1-a)}{\sigma}\right) \,dG(\theta)
+% \end{align*}
+% Fix $\sigma_1,\sigma_2$. Let $(a^*_{1, \sigma_1,\sigma_2},a^*_{2, \sigma_1,\sigma_2})$ be the unique solution to:
+% \begin{gather*}
+%     \dfrac{Aw(a^*_{1, \sigma_1,\sigma_2}|\sigma_1)}{a^*_{1, \sigma_1,\sigma_2}} = \dfrac{Aw(a^*_{2, \sigma_1,\sigma_2}|\sigma_2)}{a^*_{2, \sigma_1,\sigma_2}} \\
+%     Aw(a^*_{1, \sigma_1,\sigma_2}|\sigma_1) + Aw(a^*_{2, \sigma_1,\sigma_2}|\sigma_2) = B
+% \end{gather*}
+% Define $\kappa_i(\sigma_i,x) := 1(x\geq \hat{x}_{\sigma_i})$ where $\hat{x}_{\sigma_i} = G^{-1}(1-a_{1, \sigma_1,\sigma_2}^*) + \sigma_iF^{-1}(1-c/v)$ and define $\mathcal{B}_1(\sigma_1,\sigma_2,a_1,a_2) = B\cdot a_1/(a_1+a_2)$. Notice that $a(\sigma_i,\kappa_i) = a^*_{i,\sigma_1,\sigma_2}$ and $Aw(a_i^*|\sigma_1) = A(\sigma_i,\kappa_i)$. It follows that $(\kappa_1,\kappa_2,\mathcal{B}_1)\in \Sigma$.
+% \end{example}
+
+
+% \subsubsection{Payoffs}: If the ERC chooses acceptance rule $\kappa_i\in [0,1]^{[\underline{\sigma}_i,\bar{\sigma}_i]\times \mathcal{X}}$ for field $i$ and the panel of evaluators in field $i$ chooses evaluation noise $\sigma_i$, the payoff the ERC earns from awarding grants to field $i$ is given by:
+% \begin{align*}
+%     U_i(\kappa_i,\sigma_i) = \int_{\mathcal{A}(\kappa_i,\sigma_i)}w(\theta)\rho(\theta|\kappa_i,\sigma_i) \,dG(\theta)
+% \end{align*}
+% Where $\theta\mapsto w(\theta)$ is assumed to be strictly increasing. The payoff of the panel in field $i$ is partially aligned with that of the ERC:
+% \begin{align*}
+%     V_i(\kappa_i,\sigma_i) = \Phi_i\left(U_i(\kappa_i,\sigma_i), \dfrac{W_i(\kappa_i,\sigma_i)}{W_{-i}(\kappa_{-i},\sigma_{-i})}\right)
+% \end{align*}
+% Where $\Phi_i$ is assumed to be strictly increasing in its first argument and $W_i(\kappa_i,\sigma_i)$ represents the average welfare of applicants in field $i$:
+% \begin{align*}
+%     W_i(\kappa_i,\sigma_i) := \dfrac{1}{a(\kappa_i,\sigma_i)}\int_{\mathcal{A}(\kappa_i,\sigma_i)}\left[v\cdot \rho(\theta|\kappa_i,\sigma_i)-c\right] \,dG(\theta) 
+% \end{align*}
+% A panel $i$ may have goals that are misaligned with those of the ERC because it also cares about the average welfare of its applicants \textbf{relative} to the average welfare of applicants in a competing field. 
+
+% \subsubsection{The Problem for the Evaluation Panel}: Given acceptance and budget allocation rules chose by the ERC $(\kappa_1,\kappa_2,\mathcal{B}_1)\in \Sigma$, the evaluation panel in field $i$ chooses a level of evaluation noise to maximize its payoff:
+% \begin{align*}
+%     \sigma_i^*(\kappa_1,\kappa_2,\mathcal{B}_1) \in \argmax_{\tilde{\sigma}\in [\underline{\sigma}_i,\bar{\sigma_i}]} V_i(\kappa_i,\sigma_i)
+% \end{align*}
+
+% \subsubsection{The problem of the ERC}: Anticipating the response of the evaluation panel(s) to the ERC's choice of $\kappa_1,\kappa_2,\mathcal{B}_1$, the ERC chooses acceptance and budget rules to maximize its aggregate payoff:
+% \begin{align*}
+%     (\kappa_1^*,\kappa_2^*,\mathcal{B}_1^*) \in \argmax_{(\kappa_1,\kappa_2,\mathcal{B}_1)\in \Sigma} \sum_{i=1,2}U_i(\kappa_i,\sigma_i(\kappa_1,\kappa_2,\mathcal{B}_1))
+% \end{align*}
+
+
+% \subsection{Problem Setup}
+
+
+% \begin{assumption}\label{assumption2}
+% Henceforth, let $G$ be a distribution where we assume that it admits a lebesgue density $g$ with connected support $(\underline{\theta},\bar{\theta})$. Moreover, assume that $g$ is continuous on this connected support and that $1-G$ is strictly log-concave on $(\underline{\theta},\bar{\theta})$ (equivalently, the hazard rate of $G$ is strictly increasing on $(\underline{\theta},\bar{\theta})$).Let $F$ be a distribution that admits a lebesgue density $f$ with connected support $(-\infty,\bar{\varepsilon})$ (so that no candidate has probability 1 of winning). Assume that $f$ is log-concave and continuously differentiable on this connected support. Finally, let $c<v$. 
+% \end{assumption}
+
+% \subsubsection{The Setting}: Consider an central administrator (ERC). It has a budget $B$ of grants and must allocate this budget across two scientific fields $i=1,2$. The idea is that it delegates evaluation of prospective applicants to field specific panels. These panels receive a batch of applicants, and design an experiment to evaluate the merit of each applicant. Specifically, consider the following class of location scale experiments satisfying MLRP:
+% \begin{align*}
+%     \Pi = \left\{\pi_{\sigma} = (\pi_{\sigma}(\cdot|\theta))_{\theta\in (\underline{\theta},\bar{\theta})}\in \Delta(\mathcal{X})^{(\underline{\theta},\bar{\theta})}: \dfrac{d\pi_{\sigma}(\cdot|\theta)}{d\lambda}(x) = f\left(\dfrac{x - \theta}{\sigma}\right) \, \sigma>0 \right\}
+% \end{align*}
+% Where $\mathcal{X}$ is the space of scores. Assume that the panel in field $i$ is restricted to choosing experiments in this class, but is free to choose the evaluation noise $\sigma_i\in \Sigma_i$ with which it evaluates propsective applicants. Thus, if field $i$ chooses evaluation noise $\sigma_i\in\Sigma_i$, then it evaluates applicants with signal $\pi_{\sigma_i}\in \Pi$. There is a minimum and maximum noise threshold $\underline{\sigma}_i, \bar{\sigma}_i$ that is assumed to be field specific. Once an experiment has been chosen and scores have been assigned to each applicant according to the panel's chosen experiment, the batch of scores are returned to the ERC, who decides which applicant will be awarded a grant, taking into account that it can only award at most $B$ grants. 
+
+% \noindent We consider a setting where, prior to the choice of evaluation noise by the field panels, the ERC is able to commit to a budget allocation rule $\mathcal{B}$ that maps the number of applicants in both fields, to a budget split between field 1 and 2:
+% \begin{align*}
+%     \mathcal{B} = (\mathcal{B}_1, \mathcal{B}_2): [0,1]^2 \rightarrow [0,B]^2 \quad \mathcal{B}_1 + \mathcal{B}_2 = B
+% \end{align*}
+% We assume for the moment that the ERC can only pick amongst subproportional budget rules $\Sigma^{SPA}$ (defined below). 
+
+% \noindent After a budget allocation rule $\mathcal{B}$ has been specified and both evaluation panels have chosen their preferred evaluation noise $\sigma_1,\sigma_2$, equilibrium number of applicants is the unique $a^*_1(\sigma_1,\sigma_2, \mathcal{B}),a^*_2(\sigma_1,\sigma_2, \mathcal{B})$ that solves:
+% \begin{gather*}
+%     A(a_1|\sigma_1) = \mathcal{B}_1(a_1,a_2,\sigma_1,\sigma_2) \\
+%     A(a_2|\sigma_2) = \mathcal{B}_2(a_1,a_2,\sigma_1,\sigma_2)
+% \end{gather*}
+% Where:
+% \begin{align*}
+%     A(a|\sigma) := \int_{G^{-1}(1-a)}^{\bar{\theta}}\bar{F}\left(-\dfrac{\theta-\hat{x}_{\sigma}(a)}{\sigma}\right) \,dG(\theta) \quad \hat{x}_{\sigma}(a) = G^{-1}(1-a)+\sigma F^{-1}(1-c/v)
+% \end{align*}
+% To see the derivation of the award function $A$ and the score cutoff $\hat{x}$, see the QJE paper on Grantmaking. The key idea is that applicants know their merit and apply if their probability of success (under score cutoff rule $\hat{x}$) is at least as large as the cost benefit ratio $c/v$. Thus, $\hat{x}_{\sigma}(a)$ is the score cutoff that is consistent with $a$ applicants, and $G^{-1}(1-a)$ is the applicant that is indifferent between applying or not (marginal applicant). All applicants with merit type at least as large as $G^{-1}(1-a)$ will apply. 
+
+% \subsubsection{Payoffs}: If the ERC chooses budget allocation rule $\mathcal{B}$ and the panel of evaluators choose evaluation noise $\sigma_1,\sigma_2$, The payoff of the panel in field $i$ is given by:
+% \begin{align*}
+%     V_i(\sigma_1,\sigma_2,\mathcal{B}) = \int_{G^{-1}(1-a_i^*(\sigma_1,\sigma_2,\mathcal{B}))}^{\bar{\theta}} [\theta - \mu]\bar{F}\left(-\dfrac{\theta-\hat{x}_{\sigma_i}(a_i^*(\sigma_1,\sigma_2,\mathcal{B}))}{\sigma_i}\right) \,dG(\theta) 
+% \end{align*}
+% With $\mu\in (\underline{\theta},\bar{\theta})$ and $\theta\mapsto w(\theta)$ is assumed to be strictly increasing. That is, the payoff of the panel is total quality of accepted individuals in panel $i$, with a (partial) penalty equal to $\mu$ for each unit of budget allocated to that panel. The ERC's payoff is equal to the sum of panel payoffs:
+% \begin{align*}
+%     U_{ERC}(\sigma_1,\sigma_2,\mathcal{B}) = V_1(\sigma_1,\sigma_2,\mathcal{B}) +  V_2(\sigma_1,\sigma_2,\mathcal{B})
+% \end{align*}
+
+% \subsubsection{The Problem of the Evaluation Panel(s)}: Given a budget allocation rule $\mathcal{B}$, this induces a static game of complete information $\Gamma(\mathcal{B})$ where panel $i$ has action set $[\underline{\sigma}_i,\bar{\sigma}_i]$ and payoffs $V_i(\sigma_1,\sigma_2,\mathcal{B})$. Denote $\mathcal{E}(\mathcal{B})$ the collection of 
+
+
+% Suppose for simplicity, that only panel 2 can modify its evaluation noise. Fix the noise in panel 1 to $\sigma_1$. Given a budget allocation rule $\mathcal{B}$ chosen by the ERC the panel in field 2 chooses a level of noise $\sigma_2$ to maximize his payoff:
+% \begin{align*}
+%     \sigma_2^*(\mathcal{B})\in \argmax_{\sigma_2\in [\underline{\sigma}_2, \bar{\sigma}_2]} V_2(\sigma_1,\sigma_2, \mathcal{B})
+% \end{align*}
+
+% \subsubsection{The problem of the ERC}: Anticipating the equilibrium response of the evaluation panels to the ERC's choise of a budget allocation rule $\mathcal{B}_1$, the ERC chooses a budget allocation rule to maximize its aggregate payoff:
+% \begin{align*}
+%     \mathcal{B}^* \in \argmax_{\mathcal{B}_1\in [0,B]^{[0,1]^2}} U_1(\sigma_1,\sigma_2^*(\mathcal{B}), \mathcal{B}) + U_2(\sigma_1,\sigma_2^*(\mathcal{B}), \mathcal{B})
+% \end{align*}
+
+% \subsection{Miscellaneous Results}
+
+% \begin{definition}[Subproportional Budget Allocation Rule]\label{}
+% A budget allocation rule $\mathcal{B}=(\mathcal{B}_1,\mathcal{B}_2):[0,1]^2\rightarrow [0,B]^2$ with $\mathcal{B}_1 + \mathcal{B}_2 = B$ is said to be subproportional iff the following are satisfied:
+% \vspace{-5pt}
+% \begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+%    \item The map $(a_1,a_2)\mapsto \mathcal{B}(a_1,a_2)$ is twice continously differentiable. 
+%    \item Budget per applicant in field $i$ is strictly decreasing in the number of applicants to field $i$:
+%    \begin{align*}
+%         \dfrac{\partial }{\partial a_i}\left(\dfrac{\mathcal{B}_i(a_1,a_2)}{a_i}\right) < 0\quad \forall (a_1,a_2)\in[0,1]^2, i=1,2
+%    \end{align*} 
+%    \item Budget per applicant in field $i$ is non-decreasing in the number of applicants to the other field $-i$:
+%    \begin{align*}
+%         \dfrac{\partial}{\partial a_{-i}}\left(\dfrac{\mathcal{B}_i(a_1,a_2)}{a_i}\right) \leq 0 \quad \forall (a_1,a_2)\in[0,1]^2, i=1,2
+%    \end{align*}
+%    \item Own field effects dominate cross-field effects:
+%    \begin{align*}
+%         \dfrac{\partial }{\partial a_1}\left(\dfrac{\mathcal{B}_1(a_1,a_2)}{a_1}\right)\dfrac{\partial }{\partial a_2}\left(\dfrac{\mathcal{B}_2(a_1,a_2)}{a_2}\right) - \dfrac{\partial }{\partial a_1}\left(\dfrac{\mathcal{B}_2(a_1,a_2)}{a_2}\right)\dfrac{\partial }{\partial a_2}\left(\dfrac{\mathcal{B}_1(a_1,a_2)}{a_1}\right) \geq 0 \quad \forall (a_1,a_2)\in[0,1]^2
+%    \end{align*}
+% \end{enumerate}
+% Denote the collection of all subproportional budget allocation rules by $\Sigma^{SPA}$. Moreover, we say that a subproportional rule $\mathcal{B}$ is \textbf{symmetric} iff, for all $(a_1,a_2)\in[0,1]^2$, we have that:
+% \begin{align*}
+%     \mathcal{B}_1(a_1,a_2) = \mathcal{B}_2(a_2,a_1) \quad \mathcal{B}_2(a_1,a_2) = \mathcal{B}_1(a_2,a_1)
+% \end{align*}
+% Denote the collection of symmetric subproportional rules by $\Sigma^{SPA}_{0}\subseteq \Sigma^{SPA}$. 
+% \end{definition}
+
+% \begin{example} Some examples of symmetric SPA rules:
+% \vspace{-5pt}
+% \begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+%    \item (Quasi-Proportional Allocation): For $\rho\in [0,1]$, define:
+%    \begin{align*}
+%         \mathcal{B}_i(a_1,a_2) = \dfrac{a_i^{\rho}}{a_1^{\rho} + a_2^{\rho}}B \quad i=1,2
+%    \end{align*}
+%    When $\rho=1$, we have proportional allocation.
+%    \item (Proportional Allocation with Floor): For $\lambda\in[0,1]$, define:
+%    \begin{align*}
+%     \mathcal{B}_i(a_1,a_2) = B\left[\dfrac{1-\lambda}{2} + \lambda \dfrac{a_i}{a_1+a_2}\right] \quad i=1,2
+%    \end{align*}
+%    \item (Log-Score Proportional Rule): Define:
+%    \begin{align*}
+%         \mathcal{B}_i(a_1,a_2) = \dfrac{\log(1+a_i)}{\log(1+a_1) + \log(1+a_2)}B \quad i=1,2
+%    \end{align*}
+% \end{enumerate}
+% An example of a SPA but not symmetric budget allocation rule is:
+% \begin{align*}
+%     \mathcal{B}_1(a_1,a_2) = \left[0.5 + \varepsilon \tanh(a_1-a_2)\right] \quad \mathcal{B}_2(a_1,a_2) = \left[0.5 - \varepsilon \tanh(a_1-a_2)\right]
+% \end{align*}
+% For $\varepsilon\in(0,0.1]$. 
+% \end{example}
+
+\subsection{Model Setup}
+
+\begin{assumption}\label{assumption2}
+Henceforth, let $G_i$ be a distribution where we assume that it admits a lebesgue density $g_i$ with connected support $(\underline{\theta}_i,\bar{\theta}_i)$. Moreover, assume that $g_i$ is continuous on this connected support and that $1-G_i$ is strictly log-concave on $(\underline{\theta},\bar{\theta})$ (equivalently, the hazard rate of $G_i$ is strictly increasing on $(\underline{\theta},\bar{\theta})$).
+\end{assumption}
+
+\subsubsection{ERC Budget Allocation Rules}: A central administrator (the ERC) has a budget of $B$ grants and must allocate this budget across two scientific fields $i=1,2$. The idea is that it delegates evaluation of prospective applicants to these field specific panels. These panels design an experiment to evaluate the merit of prospective applicants, and after observing this evaluation scheme, applicants choose whether to apply or not. 
+
+\noindent Specifically, the ERC can commit to a budget allocation rule $\mathcal{B}=(\mathcal{B}_1,\mathcal{B}_2):[0,1]^2 \rightarrow [0,B]^2$ with $\mathcal{B}_1 + \mathcal{B}_2 = B$ that automatically allocates a budget to each field based on the observed number of applicants $(a_1,a_2)$ in each field. A special class of budget allocation rules are the subproportional allocation rules, defined below.
+
+\begin{definition}[Subproportional Budget Allocation Rule]\label{}
+A budget allocation rule $\mathcal{B}=(\mathcal{B}_1,\mathcal{B}_2):[0,1]^2\rightarrow [0,B]^2$ with $\mathcal{B}_1 + \mathcal{B}_2 = B$ is said to be subproportional iff the following are satisfied:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item The map $(a_1,a_2)\mapsto \mathcal{B}(a_1,a_2)$ is twice continously differentiable. 
+   \item Budget per applicant in field $i$ is strictly decreasing in the number of applicants to field $i$:
+   \begin{align*}
+        \dfrac{\partial }{\partial a_i}\left(\dfrac{\mathcal{B}_i(a_1,a_2)}{a_i}\right) < 0\quad \forall (a_1,a_2)\in[0,1]^2, i=1,2
+   \end{align*} 
+   \item Budget per applicant in field $i$ is non-increasing in the number of applicants to the other field $-i$:
+   \begin{align*}
+        \dfrac{\partial}{\partial a_{-i}}\left(\dfrac{\mathcal{B}_i(a_1,a_2)}{a_i}\right) \leq 0 \quad \forall (a_1,a_2)\in[0,1]^2, i=1,2
+   \end{align*}
+   \item Own field effects dominate cross-field effects:
+   \begin{align*}
+        \dfrac{\partial }{\partial a_1}\left(\dfrac{\mathcal{B}_1(a_1,a_2)}{a_1}\right)\dfrac{\partial }{\partial a_2}\left(\dfrac{\mathcal{B}_2(a_1,a_2)}{a_2}\right) - \dfrac{\partial }{\partial a_1}\left(\dfrac{\mathcal{B}_2(a_1,a_2)}{a_2}\right)\dfrac{\partial }{\partial a_2}\left(\dfrac{\mathcal{B}_1(a_1,a_2)}{a_1}\right) \geq 0 \quad \forall (a_1,a_2)\in[0,1]^2
+   \end{align*}
+\end{enumerate}
+Denote the collection of all subproportional budget allocation rules by $\Sigma^{SPA}$. Moreover, we say that a subproportional rule $\mathcal{B}$ is \textbf{symmetric} iff, for all $(a_1,a_2)\in[0,1]^2$, we have that:
+\begin{align*}
+    \mathcal{B}_1(a_1,a_2) = \mathcal{B}_2(a_2,a_1) \quad \mathcal{B}_2(a_1,a_2) = \mathcal{B}_1(a_2,a_1)
+\end{align*}
+Denote the collection of symmetric subproportional rules by $\Sigma^{SPA}_{0}\subseteq \Sigma^{SPA}$. 
+\end{definition}
+
+
+\begin{example} Some examples of symmetric SPA rules:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item (Quasi-Proportional Allocation): For $\rho\in [0,1]$, define:
+   \begin{align*}
+        \mathcal{B}_i(a_1,a_2) = \dfrac{a_i^{\rho}}{a_1^{\rho} + a_2^{\rho}}B \quad i=1,2
+   \end{align*}
+   When $\rho=1$, we have proportional allocation.
+   \item (Proportional Allocation with Floor): For $\lambda\in[0,1]$, define:
+   \begin{align*}
+    \mathcal{B}_i(a_1,a_2) = B\left[\dfrac{1-\lambda}{2} + \lambda \dfrac{a_i}{a_1+a_2}\right] \quad i=1,2
+   \end{align*}
+   \item (Log-Score Proportional Rule): Define:
+   \begin{align*}
+        \mathcal{B}_i(a_1,a_2) = \dfrac{\log(1+a_i)}{\log(1+a_1) + \log(1+a_2)}B \quad i=1,2
+   \end{align*}
+\end{enumerate}
+An example of a SPA but not symmetric budget allocation rule is:
+\begin{align*}
+    \mathcal{B}_1(a_1,a_2) = \left[0.5 + \varepsilon \tanh(a_1-a_2)\right] \quad \mathcal{B}_2(a_1,a_2) = \left[0.5 - \varepsilon \tanh(a_1-a_2)\right]
+\end{align*}
+For $\varepsilon\in(0,0.1]$. 
+\end{example}
+
+\subsubsection{Evaluation Structure chosen by Panels}: After observing a budget allocation rule $\mathcal{B}$, each evaluation panel must commit to a signal structure to evaluate the merit of prospective applicants. In particular, we assume that panel $i$ is restricted to choosing a signal structure that is a subset of the class of location signals satisfying MLRP:
+\begin{align*}
+    \left\{\pi_{f} \in \Delta(\mathcal{X})^{(\underline{\theta},\bar{\theta})}: \forall \theta\in(\underline{\theta},\bar{\theta}) \, \dfrac{d\pi_{f}(\cdot|\theta)}{d\lambda}(x) = f(x-\theta)\, f\in \bar{D}_i  \right\}
+\end{align*}
+Where $\mathcal{X}\subseteq \mathbb{R}$ is the space of scores, and $\bar{D}_i\subseteq \mathcal{D}(\mathcal{X})$ is the domain of all possible error densities that are available to field $i$, where $\mathcal{D}(\mathcal{X})$ is space of log-concave lebesgue densities endowed with the $L^1$ metric. An \textbf{evaluation technology} is a compact subset $D_i\subseteq \bar{D}$, representing all possible signals that panel $i$ may choose from. Henceforth, we let $\Pi_i$ denote the collection of all evaluation technologies (i.e. all compact subsets of $\bar{D}$). The evaluation technology of each panel is common knowledge amongst themselves, but is not known to the ERC. Instead, the ERC only knows some technology $D^0_i, i=1,2$ known as the \textbf{known evaluation technology}. The ERC believes that the true evaluation technology is any technology $D_i\in \Pi_i,i=1,2$ such that $D_i^0\subseteq D_i,i=1,2$. That is, the true evaluation technology contains possible signal structures known to the principal, but may possible contain more. 
+
+\noindent As a special case, one might consider the case where each panel may only modify the evaluation noise with which it evaluates applicants. In this case, we specify some arbitrary common lebesgue density $f\in D(\mathcal{X})$ and take:
+\begin{align*}
+    \bar{D}_i = \left\{h\in \mathcal{D}(\mathcal{X}): h(x) = \dfrac{1}{\sigma}f\left(\dfrac{x}{\sigma}\right), \sigma>0 \right\}
+\end{align*}
+Thus, we may assume that the true evaluation technology $D_i$ specifies all noise levels that the panel may possible choose from, and without loss of generality, we may assume that $D_i$ is some compact subset of $R_{++}$. 
+
+\subsubsection{Equilibrium in the Market for Applicants}: After the ERC has committed to a budget allocation rule $\mathcal{B}$ and, the evaluation structure $f_i\in D_i,i=1,2$ have been chosen by evaluation panels, equilibrium number of applicants is any $(a_i^*(f_1,f_2,\mathcal{B}))_{i=1,2}$ that solves:
+\begin{gather}\label{eq:equilibrium}
+    A_1(a_1|f_1) = \mathcal{B}_1(a_1,a_2,f_1,f_2) \\
+    A_2(a_2|f_2) = \mathcal{B}_2(a_1,a_2,f_1,f_2)
+\end{gather}
+Where:
+\begin{align}\label{eq:award_function}
+    A_i(a_i|f_i) := \int_{G^{-1}(1-a_i)}^{\bar{\theta}_i}\int_{\hat{x}_{f_i}(a_i)}^{\infty}f_i\left(x-\theta\right)\,dx\,dG_i(\theta) \quad \hat{x}_{f_i}(a_i) := G_i^{-1}(1-a_i) + F_i^{-1}(1-a_i)
+\end{align}
+To see the derivation of the award function $A$ and the score cutoff $\hat{x}$, see Adda and Ottaviani (2024). The key idea is that applicants know their merit and apply if their probability of success (under score cutoff rule $\hat{x}$) is at least as large as the cost benefit ratio $c/v$. Thus, $\hat{x}_{\sigma}(a)$ is the score cutoff that is consistent with $a$ applicants, and $G^{-1}(1-a)$ is the applicant that is indifferent between applying or not (marginal applicant). All applicants with merit type at least as large as $G^{-1}(1-a)$ will apply. Uniqueness and stability of equilibria are guaranteed by the assumption that each $g_i$ has strictly increasing hazard rate and that the ERC chooses a subproportional allocation rule. In particular, Adda and Ottaviani (2024) show that:
+
+\begin{proposition}[Adda \& Ottaviani (2024)]\label{}
+If $\mathcal{B}\in \Sigma^{SPA}$, then for any $f_1,f_2$, there is a unique equilibrium number of applicants in both fields (i.e. there is a unique solution to the equations \eqref{eq:equilibrium}). Moreover, this unique equilibrium is globally stable. Henceforth, denote $a_i^*(f_1,f_2,\mathcal{B})$ the unique equilibrium number of applicants.  
+\end{proposition}
+
+\subsubsection{Payoffs}: If the ERC chooses budget allocation rule $\mathcal{B}$ and the panel of evaluators choose evaluation structure $f_i,i=1,2$, The payoff of the panel in field $i$ is given by:
+\begin{align*}
+    V_i(f_1,f_2,\mathcal{B}) = \int_{G^{-1}(1-a_i^*(f_1,f_2,\mathcal{B}))}^{\bar{\theta}} \gamma(\theta)\bar{F}_i\left[\theta - \hat{x}_{f_i}(a_i^*(f_1,f_2,\mathcal{B}))\right] \,dG_i(\theta) 
+\end{align*}
+With $\theta\mapsto \gamma(\theta)$ being continuous and strictly increasing. When $\gamma(\theta) = \theta-\mu$, the payoff of the panel is total quality of accepted individuals in panel $i$, with a (partial) penalty equal to $\mu$ for each unit of budget allocated to that panel. The ERC's payoff is equal to the sum of panel payoffs:
+\begin{align*}
+    U_{ERC}(f_1,f_2,\mathcal{B}) = V_1(f_1,f_2,\mathcal{B}) +  V_2(f_1,f_2,\mathcal{B})
+\end{align*}
+We verify that the payoff functions of the panels are indeed jointly continuous in $f_1,f_2$:
+
+\begin{lemma}\label{lemma:payoff_function_continuity}
+Suppose that assumption \ref{assumption2} holds. Then for each fixed $\mathcal{B}\in \Sigma^{SPA}$ and $i\in\{1,2\}$, the map $(f_1,f_2)\mapsto V_i(f_1,f_2, \mathcal{B})$ is continuous on $D(\mathcal{X})\times D(\mathcal{X})$, endowed with the usual product metric. 
+\end{lemma}
+
+\subsubsection{The Problem of the Evaluation Panel(s)}: Given a budget allocation rule $\mathcal{B}$ and sets of feasible evaluation structures $D_i\in\Pi_i,i=1,2$, this induces a static game of complete information $\Gamma(B,D)$ with 2 players (the 2 panels), and where panel $i$ has action set $D_i$ and payoff $V_i(D_1,D_2,\mathcal{B})$. Denote $\mathcal{E}(\mathcal{B},D)$ as the collection of mixed strategy equilibria of this game. Indeed, each $D_i$ being compact and continuity of the panel payoff functions ensures that the set of mixed strategy equilibria are always non-empty. 
+
+\subsubsection{The Problem of the ERC (Maxmin Payoff)}: The ERC faces fundamental uncertainty on the feasible evaluation structures $D_i,i=1,2$ available to both panels and thus does know the game being played by the evaluation panels. It only knows a compact subset $D_i^0\subseteq D_i$ of the actions available to each panel. The ERC takes a pessimistic approach, and chooses a subproportional budget allocation rule that maximizes his worst case payoff:
+\begin{align*}
+    \mathcal{B}^*\in \argmax_{\mathcal{B}\in \Sigma^{SPA}} \inf_{\substack{D_i\supseteq D^0_i, \\D_i\in \Pi_i}} \max_{(\nu_1,\nu_2) \in \mathcal{E}(\mathcal{B},D)} \int_{D_1\times D_2} U_{ERC}(f_1,f_2,\mathcal{B}) \,(\nu_1\otimes, \nu_2)(df_1,df_2)
+\end{align*}
+Where in the case of multiple mixed equilibria, we assume that the one that maximizes ERC payoffs is chosen. 
+
+\subsubsection{The Problem of the ERC (Minmax Regret)}: The ERC faces fundamental uncertainty on the feasible evaluation structures $D_i,i=1,2$ available to both panels and thus does know the game being played by the evaluation panels.  It only knows a compact subset $D_i^0\subseteq D_i$ of the actions available to each panel. Denote:
+\begin{align*}
+    U^*_{ERC}(D) = \max_{\mathcal{B}\in \Sigma^{SPA}} \max_{(\nu_1,\nu_2)\in \mathcal{E}(D,\mathcal{B})} \int_{D_1\times D_2} U_{ERC}(f_1,f_2,\mathcal{B}) \,(\nu_1\otimes \nu_2)(df_1,df_2)
+\end{align*}
+The payoff of the ERC if he knew the true feasible evaluation structures available to each panel. The ERC commits to a (subproportional) budget allocation rule that minimizes her maximum regret:
+\begin{align*}
+    \mathcal{B}^*\in \argmin_{\mathcal{B}\in \Sigma^{SPA}} \sup_{\substack{D_i\supseteq D_i^0 \\ D_i\in \Pi_i}} \left[U^*_{ERC}(D) - \max_{(\nu_1,\nu_2)\in \mathcal{E}(D,\mathcal{B})} \int_{D_1\times D_2} U_{ERC}(f_1,f_2,\mathcal{B}) \,(\nu_1\otimes \nu_2)(df_1,df_2)\right]
+\end{align*}
+
+\subsection{Maxmin Payoff}
+
+\subsubsection{} We first show that fixed share allocation rules are optimal for the ERC with a maxmin payoff function. 
+
+\begin{proposition}
+Suppose that assumption \ref{assumption2} holds. For each $D_i\in \Pi_i$, define:
+\begin{align*}
+    U_{ERC}(D,\mathcal{B}) := \max_{(\nu_1,\nu_2)\times \mathcal{E}(D, \mathcal{B})} \int_{D_1\times D_2}U_{ERC}(f_1,f_2,\mathcal{B}) \,(\nu_1\otimes \nu_2)d(df_1,df_2)
+\end{align*}
+the ERC payoff if the true feasible evaluation available to panels structure was $D$. Denote $\mathcal{B}^{\lambda}$ the allocation rule that gives a fixed share $\lambda\in[0,1]$ of the total budget $B$ to field 1, regardless of the number of applicants in both fields. We have that:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+    \item\label{prop:maxmin_importantproperty} For each $D_i,D'_i\in \Pi_i$ with $D_i\subseteq D_i'$, we have that $U_{ERC}(D,\mathcal{B}^{\lambda}) \leq U_{ERC}(D',\mathcal{B}^{\lambda})$. 
+    \item \label{prop:maxmin_fixedshareoptimality} For each $D_i\in \Pi_i$, Define:
+    \begin{align*}
+            \lambda^*\in \argmax_{\lambda\in[0,1]} \left[\max_{f_1\in D_1^0}\Psi_1(f_1,\lambda B) + \max_{f_2\in D_2^0} \Psi_2(f_2,(1-\lambda)B)\right]
+    \end{align*} 
+    Then we have that, for all $\mathcal{B}\in \Sigma^{SPA}$:
+    \begin{align*}
+            \inf_{\substack{D_i\supseteq D_i^0 \\ D_i\in \Pi_i}} U_{ERC}(D,\mathcal{B}) \leq \inf_{\substack{D_i\supseteq D_i^0 \\ D_i\in \Pi_i}} U_{ERC}(D,\mathcal{B}^{\lambda^*})
+    \end{align*}
+    Thus, the allocation rule $\mathcal{B}^{\lambda^*}$ is optimal for an ERC with maxmin payoff. 
+\end{enumerate}
+\end{proposition}
+
+\newpage
+\section{Miscellaneous Results}
+
+\begin{proposition}\label{}
+Fix some SPA budget allocation rule $\mathcal{B}\in \Sigma^{SPA}$. Let $f,g$ be the unique solution to:
+\begin{align*}
+    A_1(a_1|\sigma_1) = \mathcal{B}_1(a_1, f(a_1)) \quad A_2(g(a_1)|\sigma_2) = \mathcal{B}_2(a_1,g(a_1))
+\end{align*}
+At the unique $a_1^*$ such that $g(a_1^*) = f(a_1^*) = a_2*$, we have that:
+\begin{align*}
+    g'(a_1^*) - f'(a_1^*) \geq \dfrac{\kappa_{11}\kappa_{22} - \kappa_{12}\kappa_{12}}{\kappa_{22}\kappa_{12}} \geq 0
+\end{align*}
+Where:
+\begin{align*}
+    \kappa_{ij} = \dfrac{\partial (\mathcal{B}_i(a_1^*,a_2^*)/a_i) }{\partial a_j}
+\end{align*}
+Thus, we have that $a_1\mapsto g(a_1)$ single crosses $a_1\mapsto f(a_1)$ from below. 
+\end{proposition}
+
+\begin{remark} If the goal is to understand the impact of noise, one will need two ingredients:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item First, the curvature of the best response curves needs to be pinned down. Unfortunately, the SPA rules do not say anything about the curvature of the BR curves. It only guarantees equilibria stability. Although the issue as well is that this also depends on properties of the average acceptance rate. 
+   \item Second, how much each curve shifts needs to be pinned down needs to be understood.
+\end{enumerate}
+The above two ingredients determine how applications (and in particular own field applicants) change according based on manipulation of the noise in ones own field. 
+\end{remark}
+
+
+\begin{proposition}
+Suppose that assumption \ref{assumption2} holds. Let $a(\sigma,B)$ be the unique solution to $A(a|\sigma) = B$\footnote{Where $A(a|\sigma) = \int_{G^{-1}(1-a)}^{\bar{\theta}}\bar{F}\left(-\dfrac{\theta - G^{-1}(1-a)}{\sigma} + F^{-1}(1-c/v)\right) \,dG(\theta)$}. Define $\Phi$ by:
+\begin{align*}
+    \Phi(\sigma,B) = \int_{G^{-1}(1-a(\sigma,B))}^{\bar{\theta}}\gamma(\theta)\bar{F}\left(-\dfrac{\theta - G^{-1}(1-a(\sigma,B))}{\sigma} + F^{-1}(1-c/v)\right) \,dG(\theta)
+\end{align*}
+Where $\theta \mapsto \gamma(\theta)$ is weakly increasing. We have that:
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+   \item For fixed $B$, the map $\sigma\mapsto \Phi(\sigma,B)$ is weakly decreasing.
+   \item \label{prop:payoff_sigma} For fixed $\sigma$, the map $B \mapsto \Phi(\sigma,B)$ is weakly increasing.
+\end{enumerate}
+\end{proposition}
+
+\begin{conjecture}
+Suppose that assumption \ref{assumption2} holds. For a fixed SPA budget rule $\mathcal{B}\in \Sigma^{SPA}$, define:
+\begin{align*}
+    A_i(a_i|\sigma_i) = \int_{G^{-1}_i(1-a_i)}^{\bar{\theta}_i}\bar{F}_i\left(-\dfrac{\theta - G_i^{-1}(1-a_i)}{\sigma_i} + F^{-1}_i(1-c/v)\right) \,dG_i(\theta)
+\end{align*}
+Where $F_i$ has continously differentiable lebesgue density $f_i$ with connected support $(-\infty,\bar{\varepsilon}_i)$, where $\varepsilon_i\in (0, +\infty]$. Let $(a_i^*(\sigma_1,\sigma_2|\mathcal{B}))$ be the unique solution\footnote{See proposition 3} to:
+\begin{align*}
+    A_1(a_1|\sigma_1) = \mathcal{B}_1(a_1,a_2) \quad A_2(a_2|\sigma_2) = \mathcal{B}_2(a_1,a_2)
+\end{align*}
+Define for $\mu\in[0,1)$:
+\begin{align*}
+    V_1(\sigma_1,\sigma_2|\mathcal{B}) = \int_{G_1^{-1}(1-a_1^*(\sigma_1,\sigma_2|\mathcal{B}))}^{\bar{\theta}_1} [G_1(\theta) - \mu]\bar{F}_1\left(-\dfrac{\theta - G_1^{-1}(1-a_1^*(\sigma_1,\sigma_2|\mathcal{B}))}{\sigma_1} + F^{-1}_1(1-c/v)\right) \,dG_1(\theta)
+\end{align*}
+For each fixed $\sigma_2\in (0,\infty)$, the map $\sigma_1\mapsto V_1(\sigma_1,\sigma_2|\mathcal{B})$ is strictly quasiconcave. 
+\end{conjecture}
+
+\begin{remark} Under assumption \ref{assumption2}, consider the following:
+\begin{align*}
+    H(\sigma, \lambda) := \int_{G^{-1}(1-a_{\lambda,\sigma})}^{\bar{\theta}}[\theta-\mu]\bar{F}\left(-\dfrac{\theta-G^{-1}(1-a_{\lambda,\sigma})}{\sigma} + F^{-1}(1-c/v)\right)g(\theta) \,d\theta
+\end{align*}
+where $a_{\lambda,\sigma}$ is the solution to $A(a|\sigma)/a = \lambda$. The key idea is to consider the following problem:
+\begin{align*}
+    \sigma^*(\lambda) := \argmax_{\sigma\in I} H(\sigma, \lambda)
+\end{align*}
+The interesting idea is that when $G$ has linear mills ratio, the distribution of winning probabilities for $\sigma_1<\sigma_2$ on the same $\lambda$ is exactly the same. One wonders if there is an implication in this case?
+\end{remark}
+
+
+
+\newpage
+\section{Proofs}
+
+\begin{lemma}\label{}
+Suppose that assumption \ref{assumption2} holds. 
+\vspace{-5pt}
+\begin{enumerate}[label=(\arabic*),ref=\thelemma(\arabic*)]
+    \item \label{lemma:award_continuity} The map $A_i:[0,1]\times D(\mathcal{X}) \rightarrow \mathbb{R}$ defined in \eqref{eq:award_function} is jointly continuous in $(a_i,f_i)$, with the convention that $G^{-1}(0) = \underline{\theta}$ and $G^{-1}(1) = \bar{\theta}$. 
+   \item \label{lemma:maxmin_continuity} Let $\Psi_i:\mathcal{D}(\mathcal{X})\times [0,B]\rightarrow \mathbb{R}$ be defined as:
+    \begin{gather*}
+        \Psi_i(f,b) = \int^{\bar{\theta}}_{G^{-1}(1-a_i(b,f))} \int_{\hat{x}_{f_i}(a_i(b,f))}^{\infty} \gamma(\theta)f\left(x - \theta\right) \,dx \,dG_i(\theta) \\ \hat{x}_{f_i}(a) = G^{-1}_i(1-a) + F_i^{-1}(1-c/v)
+    \end{gather*}
+    Where $a_i(b,f)$ is the unique solution to $A_i(a_i|f) = b$. Then the map $(f,b)\mapsto \Psi(f,b)$ is continuous. 
+    \item \label{lemma:budget_continuity} For some $\mathcal{B}\in \Sigma^{SPA}$ and $i\in\{1,2\}$, the map $(f_1,f_2)\mapsto B_i(f_1,f_2|\mathcal{B}) =: A_i(a_i^*(f_1,f_2,\mathcal{B})|f_i)$ is jointly continuous on $D(\mathcal{X}) \times D(\mathcal{X})$ endowed with the usual product metric. 
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}{[\textbf{Proof} ~\ref{lemma:award_continuity}]}
+Fix some $(a_n,f_n)\rightarrow (a,f)$ with $a_n,a\in [0,1]$ and $f_n,f\in \mathcal{D}(\mathcal{X})$ for all $n\in \mathbb{N}$. First, note that $F_n \rightarrow F$ uniformly:
+\begin{align*}
+    \sup_{x\in \mathcal{X}}|F_n(x) - F(x)| = \sup_{x\in \mathcal{X}}\left|\int_{-\infty}^{x}(f_n(t)-f(t))\,dt\right| \leq \sup_{x\in \mathcal{X}}\int_{-\infty}^{x}\left|f_n(t)-f(t)\right| \,dt \leq ||f_n-f||_1 \rightarrow 0
+\end{align*}
+Next, notice that $G_i$ having lebesgue density implies continuity of its quantile function. Thus, we have that $1(G_i^{-1}(1-a_n)<\theta <\bar{\theta})\rightarrow 1(G_i^{-1}(1-a)<\theta<\bar{\theta})$ almost everywhere (in $\theta$). Letting $t_n = G_i^{-1(1-a_n) + F_n^{-1}(1-c/v)}$ and $t = G_i^{-1}(1-a) + F^{-1}(1-c/v)$, we have that:
+\begin{align*}
+    |F_n(t_n - \theta) - F(t - \theta)| &\leq |F_n(t_n - \theta) - F(t_n-\theta)| + |F(t_n-\theta) - F(t-\theta)| \\ 
+    &\leq \sup_{x\in \mathcal{X}}|F_n(x) - F(x)| + |F(t_n-\theta) - F(t-\theta)| \\
+    &\rightarrow 0
+\end{align*}
+The first term converges to 0 by uniform convergence of $F_n$ to $F$. The second term converges to 0 by continuity of $F$. Lastly, an immediate application of dominated convergence yields:
+\begin{align*}
+    \lim_{n\rightarrow \infty}A_i(a_n|f_n) &= \int_{\mathbb{R}} \lim_{n\rightarrow \infty}1(G_i^{-1}(1-a_n)<\theta<\bar{\theta})F_n(G_i^{-1}(1-a_n) + F_n^{-1}(1-c/v)-\theta) \,dG_i(\theta) \\
+    &= \int_{\mathbb{R}}1(G^{-1}(1-a)<\theta<\bar{\theta})F(G^{-1}(1-a) + F^{-1}(1-c/v)-\theta) \,dG_i(\theta) \\ 
+    &= A_i(a|f)
+\end{align*}
+This establishes the result. 
+\end{proof}
+
+\begin{proof}{[\textbf{Proof} ~\ref{lemma:maxmin_continuity}]} 
+First, note that the map $(a,f,b)\mapsto A_i(a|f)-b$ is jointly continuous on $[0,1]\times D(\mathcal{X})\times [0,B]$. Moreover, $a\mapsto A_i(a|f)$ being strictly increasing implies that there is always a unique solution $a_i(b,f)$ to the equation $A_i(a|f)=b$. Continuity of $(b,f)\mapsto a_i(b,f)$ follows since $a_i(b,f)\in [0,1]$ for all $b,f$. 
+
+\noindent Define the auxiliary function $\phi_i:[0,1]\times D(\mathcal{X})$ by:
+\begin{align*}
+    \phi_i(a,f) := \int^{\bar{\theta}}_{G^{-1}(1-a)} \int_{\hat{x}_{f}(a)}^{\infty} \gamma(\theta)f\left(x - \theta\right) \,dx \,dG_i(\theta)
+\end{align*}
+A similair proof to lemma \ref{lemma:award_continuity} shows that $(a,f)\mapsto \phi_i(a,f)$ is jointly continuous. It thus follows that $(f,b)\mapsto \Psi_i(f,b) = \phi_i(a_i(b,f), f)$ is jointly continuous.
+\end{proof}
+
+\begin{proof}{[\textbf{Proof} ~\ref{lemma:payoff_function_continuity}]}
+Notice that $V_i(f_1,f_2,\mathcal{B}) = \Psi_i(f_i, B_i(f_1,f_2|\mathcal{B}))$. Continuity of $\Phi_i$ in both its arguments, and continuity of $(f_1,f_2)\mapsto B_i(f_1,f_2|\mathcal{B})$ establishes the result. 
+\end{proof}
+
+\begin{proof}{[\textbf{Proposition} ~\ref{prop:maxmin_importantproperty}]}
+Fix some $\lambda\in[0,1]$. Notice that under a fixed share rule, we have that:
+\begin{gather*}
+    V_1(f_1,f_2,\mathcal{B}^{\lambda}) = \Phi_1(f_1, B_1(f_1,f_2|\mathcal{B}^{\lambda})) = \Phi_1(f_1,\lambda B) \\ V_2(f_1,f_2,\mathcal{B}^{\lambda}) = \Phi_2(f_2, B_2(f_1,f_2|\mathcal{B}^{\lambda})) = \Phi_2(f_2,(1-\lambda) B)
+\end{gather*}
+Thus, it then follows that:
+\begin{align*}
+    \mathcal{E}(D,\mathcal{B}^{\lambda}) = \left(\argmax_{f_1\in D_1} \Psi_1(f_1,\lambda B) \right) \times \left(\argmax_{f_2\in D_2} \Psi_2(f_2,(1-\lambda)B)\right)
+\end{align*}
+We thus have that:
+\begin{align*}
+    U_{ERC}(D, \mathcal{B}^{\lambda}) = \max_{f_1\in D_1}\Psi_1(f_1,\lambda B) + \max_{f_2\in D_2}  \Psi_2(f_2,(1-\lambda)B)
+\end{align*}
+It immediately follows that $D_i\subseteq D_i'$ with $D_i,D_i'\in \Pi$ implies $U_{ERC}(D,\mathcal{B}^{\lambda})\leq U_{ERC}(D',\mathcal{B}^{\lambda})$. 
+\end{proof}
+
+\begin{proof}{[\textbf{Proposition} ~\ref{prop:maxmin_fixedshareoptimality}]}
+Fix some arbitrary SPA allocation rule $\mathcal{B}\in \Sigma^{SPA}$. First, note that we can write:
+\begin{align*}
+    U_{ERC}(D^0,\mathcal{B}) = \max_{(\nu_1,\nu_2)\times \mathcal{E}(D^0, \mathcal{B})} \int_{D_1^0\times D_2^0} \left[\Phi_1(f_1, B_1(f_1,f_2|\mathcal{B})) + \Phi_2(f_2, B_2(f_1,f_2|\mathcal{B}))\right] \,(\nu_1\otimes \nu_2)d(df_1,df_2)
+\end{align*}
+Moreover, from the proof of proposition \ref{prop:maxmin_importantproperty}, we have that:
+\begin{align*}
+    U_{ERC}(D^0,\mathcal{B}^{\lambda^*}) = \max_{\substack{f_i\in D_i,i=1,2 \\ \lambda\in [0,1]}} \left[\Psi_1(f_1,\lambda B) +  \Psi_2(f_2,(1-\lambda)B) \right]
+\end{align*}
+It immediately follows that $U_{ERC}(D^0, \mathcal{B}) \leq U_{ERC}(D^0,\mathcal{B}^{\lambda^*})$. By proposition \ref{prop:maxmin_importantproperty}, we have that $U_{ERC}(D^0,\mathcal{B}^{\lambda^*}) \leq U_{ERC}(D,\mathcal{B}^{\lambda^*}) $ for all $D_i\in \Pi$ with $D_i\supseteq D_i^0$. It immediately follows that:
+\begin{align*}
+    \inf_{\substack{D_i\supseteq D_i^0 \\ D_i\in \Pi_i}} U_{ERC}(D,\mathcal{B})  \leq U_{ERC}(D^0, \mathcal{B}) \leq \inf_{\substack{D_i\supseteq D_i^0 \\ D_i\in \Pi_i}} U_{ERC}(D,\mathcal{B}^{\lambda^*})
+\end{align*}
+\end{proof}
+
+
+\begin{proof}{[\textbf{Proposition} ~\ref{prop:payoff_sigma}]}
+Fix some $B$. Define:
+\begin{align*}
+    \mu(\theta|a,B,\sigma) = \dfrac{\bar{F}\left(-\dfrac{\theta - G^{-1}(1-a)}{\sigma} + F^{-1}(1-c/v)\right)g(\theta)}{\int_{G^{-1}(1-a)}^{\bar{\theta}}\bar{F}\left(-\dfrac{\theta - G^{-1}(1-a)}{\sigma} + F^{-1}(1-c/v)\right) \,dG(\theta)}\cdot 1(G^{-1}(1-a)<\theta<\bar{\theta})
+\end{align*}
+Notice that:
+\begin{align*}
+    \Phi(\sigma,B) 
+    &= B \int_{\mathbb{R}}\gamma(\theta)\mu(\theta|a(\sigma,B),B,\sigma) \,d\theta
+\end{align*}
+Fix some $\sigma'<\sigma$. Notice that $a(\sigma',B)\leq a(\sigma,B)$. Thus, log-concavity of $f$ implies log-concavity of its survival function. It then follows that the map:
+\begin{align*}
+    \theta \mapsto \dfrac{\mu(\theta|a(\sigma',B),B,\sigma)}{\mu(\theta|a(\sigma,B),B,\sigma)}
+\end{align*}
+Is weakly increasing on $(G^{-1}(1-a(\sigma,B)), \bar{\theta})$. We thus have that $\mu(\cdot|a(\sigma',B), \sigma, B) \geq_{MLR} \mu(\cdot|a(\sigma,B),\sigma,B)$ and:
+\begin{align*}
+    \Phi(\sigma,B) 
+    &= B \int_{\mathbb{R}}\gamma(\theta)\mu(\theta|a(\sigma,B),B,\sigma) \,d\theta \\
+    &\leq B  \int_{\mathbb{R}}\gamma(\theta)\mu(\theta|a(\sigma',B),B,\sigma) \,d\theta \\
+    &\leq B  \int_{\mathbb{R}}\gamma(\theta)\mu(\theta|a(\sigma',B),B,\sigma') \,d\theta \\
+    &= \Phi(\sigma', B)
+\end{align*}
+This establishes the result. 
+\end{proof}
+
+\begin{proof}{[\textbf{Proposition} ~\ref{prop:strict_concavity}]}
+Fix some $\sigma>0$. By definition, we have that:
+\begin{align*}
+    B = \int_{G^{-1}(1-a(\sigma,B))}^{\bar{\theta}}\bar{F}\left(-\dfrac{\theta - G^{-1}(1-a(\sigma,B))}{\sigma} + F^{-1}(1-c/v)\right) \,dG(\theta)
+\end{align*}
+For all $B\in (0,1)$. Differentiating both sides, we obtain (for $\gamma(\theta) = G(\theta) - \mu$):
+\begin{align*}
+    \dfrac{\partial \ln a(\sigma,B)}{\partial B} = \dfrac{\sigma[1-c/v]}{r(G^{-1}(1-a(\sigma,B))) \int_{G^{-1}(1-a(\sigma,B))}^{\bar{\theta}}f\left(-\dfrac{\theta - G^{-1}(1-a(\sigma,B))}{\sigma} + F^{-1}(1-c/v)\right) \,dG(\theta)}
+\end{align*}
+Let $H(\theta,a(\sigma,B)) = -(\theta-G^{-1}(1-a(\sigma,B)))/\sigma + F^{-1}(1-c/v)$. We obtain:
+\begin{align*}
+    &\dfrac{\partial \Phi(\sigma,B)}{\partial B} \\
+    &= \dfrac{\partial \ln a(\sigma,B)}{\partial B} \left[\dfrac{r(G^{-1}(1-a(\sigma,B)))}{\sigma} \int_{G^{-1}(1-a(\sigma,B))}^{\bar{\theta}}[G(\theta)-\mu] f\left(H(\theta,a(\sigma,B))\right) \,dG(\theta) + \dfrac{G^{-1}(1-a(\sigma,B))}{a(\sigma,B)}\dfrac{c}{v}\right]
+\end{align*}
+Plugging and rearranging, we obtain:
+\begin{align*}
+    \dfrac{\partial \Phi(\sigma,B)}{\partial B} = \left(1-\dfrac{c}{v}\right)\int_{\mathbb{R}}[G(\theta)-\mu]\mu(\theta|a(\sigma,B)) \,d\theta + 
+\end{align*}
+\end{proof}
+
+
+\end{document}
+

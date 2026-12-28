@@ -1,4 +1,14 @@
-Making 1_data: started 2026-11-19 19:49:33
+Making 1_data: started 2026-12-13 12:50:01
   wrote 1_data/output/msca_applications.csv (80 rows)
   wrote 1_data/output/msca_reviewer_scores.csv (43164 rows)
-Making 1_data: finished 2026-11-19 19:49:41
+  wrote output/sshrc_ig_committees.csv (606 rows)
+  2017: AB 22 committees, 1514 apps, 605 awards
+  2018: AB 23 committees, 1536 apps, 727 awards  A 23 committees, 729 apps, 376 awards  B 23 committees, 807 apps, 351 awards
+  2019: AB 22 committees, 1365 apps, 626 awards  A 22 committees, 615 apps, 313 awards  B 22 committees, 750 apps, 313 awards
+  2020: AB 22 committees, 1425 apps, 580 awards  A 22 committees, 602 apps, 274 awards  B 22 committees, 823 apps, 306 awards
+  2021: AB 24 committees, 1213 apps, 637 awards  A 24 committees, 496 apps, 281 awards  B 24 committees, 717 apps, 356 awards
+  2022: AB 26 committees, 1084 apps, 560 awards  A 25 committees, 427 apps, 241 awards  B 26 committees, 657 apps, 319 awards
+  2023: AB 26 committees, 1145 apps, 510 awards  A 26 committees, 413 apps, 209 awards  B 26 committees, 732 apps, 301 awards
+  2024: AB 26 committees, 1477 apps, 503 awards  A 26 committees, 508 apps, 207 awards  B 26 committees, 969 apps, 296 awards
+  2025: AB 26 committees, 1720 apps, 693 awards  A 26 committees, 642 apps, 288 awards  B 26 committees, 1078 apps, 405 awards
+Making 1_data: finished 2026-12-13 12:50:11

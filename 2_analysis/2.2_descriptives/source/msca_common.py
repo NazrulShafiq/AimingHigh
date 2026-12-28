@@ -1,7 +1,8 @@
 """Data, constants and helpers shared by the MSCA figure scripts of 2.2_descriptives.
 
 Inputs (1_data/output, built by 1_data/source/build_msca_data.py):
-  msca_applications.csv      eligible EF and GF proposals by call year and panel, 2016-2025
+  msca_applications.csv      eligible EF and GF proposals, and the EF and GF proposals on the
+                             initial main list (the awards), by call year and panel, 2016-2025
   msca_reviewer_scores.csv   the three reviewer scores (0-100) of each Individual Fellowship
                              proposal in the 2014-2018 calls (Pina et al. 2021)
 """
@@ -26,6 +27,13 @@ def counts():
     """{(year, panel): (EF, GF)} eligible proposals."""
     with open(DATA / "msca_applications.csv", newline="") as f:
         return {(int(r["year"]), r["panel"]): (int(r["ef_eligible"]), int(r["gf_eligible"]))
+                for r in csv.DictReader(f)}
+
+
+def awards():
+    """{(year, panel): (EF, GF)} proposals on the initial main list."""
+    with open(DATA / "msca_applications.csv", newline="") as f:
+        return {(int(r["year"]), r["panel"]): (int(r["ef_main_list"]), int(r["gf_main_list"]))
                 for r in csv.DictReader(f)}
 
 
@@ -66,13 +74,16 @@ def agreement(codes, q=N_GRADES, power=0.25):
 
 
 # ---------------------------------------------------------------- point labels
-def place_labels_clear(pts, xbars, ybars, line, legend, w_cm, h_cm, names, char_w=0.23, lab_h=0.32):
+def place_labels_clear(pts, xbars, ybars, line, legend, w_cm, h_cm, names, char_w=0.23, lab_h=0.32,
+                       extra_lines=(), pinned=None):
     """Label centre for each point, chosen to keep the label clear of every confidence interval
-    (bars and caps), every marker, the fitted line, the legend and the other labels.
+    (bars and caps), every marker, the fitted line, any extra lines, the legend and the other labels.
 
     All positions are in normalised axis units: pts {name: (u, v)}; xbars, ybars {name: half-width
-    of the 95% interval}; line ((u0, v0), (u1, v1)); legend (u0, v0, u1, v1) or None. w_cm, h_cm:
-    plot-area size; char_w, lab_h: label size in cm. Returns {name: (u, v)} label centres."""
+    of the confidence interval}; line and each of extra_lines ((u0, v0), (u1, v1)); legend (u0, v0, u1, v1)
+    or None. w_cm, h_cm: plot-area size; char_w, lab_h: label size in cm. pinned {name: (dx, dy)}:
+    labels placed by hand, as offsets in cm from the point, which the others avoid. Returns
+    {name: (u, v)} label centres."""
     P = {f: (u * w_cm, v * h_cm) for f, (u, v) in pts.items()}
     segs = []                                                # (x0, y0, x1, y1, weight, owner)
     for f, (x, y) in P.items():
@@ -80,8 +91,8 @@ def place_labels_clear(pts, xbars, ybars, line, legend, w_cm, h_cm, names, char_
         segs += [(x - hx, y, x + hx, y, 1.0, f), (x, y - hy, x, y + hy, 1.0, f),
                  (x - hx, y - cap, x - hx, y + cap, 1.0, f), (x + hx, y - cap, x + hx, y + cap, 1.0, f),
                  (x - cap, y - hy, x + cap, y - hy, 1.0, f), (x - cap, y + hy, x + cap, y + hy, 1.0, f)]
-    (a0, b0), (a1, b1) = line
-    segs.append((a0 * w_cm, b0 * h_cm, a1 * w_cm, b1 * h_cm, 0.6, None))
+    for (a0, b0), (a1, b1) in (line, *extra_lines):
+        segs.append((a0 * w_cm, b0 * h_cm, a1 * w_cm, b1 * h_cm, 0.6, None))
     boxes = [(x - 0.1, y - 0.1, x + 0.1, y + 0.1, 3.0, f) for f, (x, y) in P.items()]       # markers
     if legend:
         boxes.append((legend[0] * w_cm, legend[1] * h_cm, legend[2] * w_cm, legend[3] * h_cm, 4.0, None))
@@ -119,11 +130,15 @@ def place_labels_clear(pts, xbars, ybars, line, legend, w_cm, h_cm, names, char_
 
     placed, out, todo = {}, {}, set(P)
     box = lambda cd: (cd[0] - cd[2] / 2, cd[1] - cd[3] / 2, cd[0] + cd[2] / 2, cd[1] + cd[3] / 2)
+    pinned = pinned or {}
+    for f, (dx, dy) in pinned.items():
+        out[f] = (P[f][0] + dx, P[f][1] + dy, char_w * len(names[f]), lab_h)
+        placed[f] = box(out[f]); todo.remove(f)
     while todo:                                              # most constrained label first
         best = {f: min(candidates(f), key=lambda cd: penalty(f, cd, placed)) for f in todo}
         f = max(sorted(todo), key=lambda f: penalty(f, best[f], placed))
         placed[f] = box(best[f]); out[f] = best[f]; todo.remove(f)
-    for f in sorted(P):                                      # one pass with every other label fixed
+    for f in sorted(set(P) - set(pinned)):                   # one pass with every other label fixed
         others = {k: v for k, v in placed.items() if k != f}
         cd = min(candidates(f), key=lambda cd: penalty(f, cd, others))
         placed[f] = box(cd); out[f] = cd

@@ -1,23 +1,40 @@
 {
-    // LaTeX Workshop. Two recipes:
+    // LaTeX Workshop. Four recipes:
     //   "latexmk (this file)", the default (first in the list), compiles the root file it is run
     //       from, e.g. -1_Issues/issue1/source/issue1_writeup.tex, into the output/ folder next to
     //       its source/ folder, with the auxiliary files in output/aux/.
     //   "latexmk (Output folder)", named in the first line of the paper sources
-    //       (% !LW recipe = latexmk (Output folder)). Compiling Writeup.tex or Writeup_format.tex
-    //       compiles both documents into 4_paper/output with the settings in 4_paper/latexmkrc,
-    //       exactly as 4_paper/make.sh does.
+    //       (% !LW recipe = latexmk (Output folder)), compiles Writeup_format.pdf into
+    //       4_paper/output with the settings in 4_paper/latexmkrc, which also cache the figures.
+    //       It does so whichever paper file is saved: it names the document rather than use the
+    //       extension's root file, which is only looked up when another LaTeX file is opened.
+    //   "paper: both versions" does so for Writeup.pdf and Writeup_format.pdf; run it from the
+    //       LaTeX Workshop side bar. (4_paper/make.sh compiles both without the figure cache,
+    //       which gives smaller PDFs, to commit and share.)
+    //   "slides: with and without notes", named in the first line of
+    //       3_slides/source/slides_thesis_15min.tex, compiles the deck twice, at the same time, into
+    //       3_slides/output: <deck>.pdf, the audience version, and <deck>_notes.pdf, with
+    //       \withnotes defined, which the deck's preamble reads as: put the notes on the right
+    //       half of each page.
     // The tools run in the root file's folder (for the paper, 4_paper/source).
     "latex-workshop.latex.tools": [
         { "name": "latexmk: this file", "command": "latexmk",
           "args": ["-pdf", "-synctex=1", "-interaction=nonstopmode", "-file-line-error",
                    "-outdir=%OUTDIR%", "-auxdir=%OUTDIR%/aux", "%DOCFILE%"] },
+        // both versions at the same time ($1 the output folder, $2 the document), failing if either
+        // fails: one after the other, the viewer would wait for both builds
+        { "name": "latexmk: this file, with and without notes", "command": "sh",
+          "args": ["-c",
+                   "latexmk -pdf -synctex=1 -interaction=nonstopmode -file-line-error -outdir=\"$1\" -auxdir=\"$1/aux\" \"$2\" & a=$!; latexmk -pdf -synctex=1 -interaction=nonstopmode -file-line-error -outdir=\"$1\" -auxdir=\"$1/aux\" -jobname=\"$2_notes\" '-usepretex=\\def\\withnotes{}' \"$2\" & b=$!; wait $a; ra=$?; wait $b; rb=$?; exit $(( ra != 0 || rb != 0 ))",
+                   "sh", "%OUTDIR%", "%DOCFILE%"] },
         { "name": "paper: Writeup", "command": "latexmk", "args": ["-r", "../latexmkrc", "Writeup.tex"] },
         { "name": "paper: Writeup_format", "command": "latexmk", "args": ["-r", "../latexmkrc", "Writeup_format.tex"] }
     ],
     "latex-workshop.latex.recipes": [
         { "name": "latexmk (this file)", "tools": ["latexmk: this file"] },
-        { "name": "latexmk (Output folder)", "tools": ["paper: Writeup", "paper: Writeup_format"] }
+        { "name": "latexmk (Output folder)", "tools": ["paper: Writeup_format"] },
+        { "name": "paper: both versions", "tools": ["paper: Writeup", "paper: Writeup_format"] },
+        { "name": "slides: with and without notes", "tools": ["latexmk: this file, with and without notes"] }
     ],
     // where latexmk writes, and the viewer and SyncTeX find, the PDF and .synctex.gz
     "latex-workshop.latex.outDir": "%DIR%/../output"

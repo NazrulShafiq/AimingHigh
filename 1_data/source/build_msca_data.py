@@ -2,13 +2,15 @@
 """Build the clean MSCA tables used by the analysis from the raw workbooks in 0_raw.
 
 Writes to 1_data/output:
-  msca_applications.csv      eligible EF and GF proposals by call year and panel, 2016-2025
+  msca_applications.csv      eligible EF and GF proposals, and the EF and GF proposals on the
+                             initial main list (the awards), by call year and panel, 2016-2025
   msca_reviewer_scores.csv   the three reviewer scores (0-100) of each Individual Fellowship
                              proposal in the 2014-2018 calls (Pina et al. 2021), in workbook order
 
 Sources (0_raw):
   MSCA_Data_and_Institutional_Changes.xlsx
-      sheet "Data": eligible EF and GF proposals by panel, 2017-2025
+      sheet "Data": eligible EF and GF proposals by panel, 2017-2025, and main-list awards
+      by panel, 2015-2025
       sheet "Reviewer scores": the reviewer scores of each IF proposal, 2014-2018
   Percentiles_MSCA.xlsx
       sheet "<year>", row "Number of eligible proposals": the 2016 counts, which the main
@@ -38,6 +40,16 @@ def main_counts(wb):
     for r in wb["Data"].iter_rows(values_only=True):
         if r and len(r) > 4 and isinstance(r[0], int) and r[3] and r[4]:
             out[(r[0], r[1])] = (int(r[3]), int(r[4]))
+    return out
+
+
+def main_list_awards(wb):
+    """{(year, panel): (EF, GF)} proposals on the initial main list, from sheet "Data", rows
+    with both counts only."""
+    out = {}
+    for r in wb["Data"].iter_rows(values_only=True):
+        if r and len(r) > 6 and isinstance(r[0], int) and r[5] and r[6]:
+            out[(r[0], r[1])] = (int(r[5]), int(r[6]))
     return out
 
 
@@ -92,9 +104,14 @@ def main():
     pct_wb = openpyxl.load_workbook(PCT, data_only=True, read_only=True)
 
     counts = application_counts(main_wb, pct_wb)
+    awards = main_list_awards(main_wb)
+    missing = sorted(set(counts) - set(awards))
+    if missing:
+        raise ValueError(f"no main-list awards for {missing}")
     order = sorted(counts, key=lambda k: (k[0], PANELS.index(k[1])))
-    write_csv("msca_applications.csv", ["year", "panel", "ef_eligible", "gf_eligible"],
-              [(y, p, *counts[(y, p)]) for y, p in order])
+    write_csv("msca_applications.csv",
+              ["year", "panel", "ef_eligible", "gf_eligible", "ef_main_list", "gf_main_list"],
+              [(y, p, *counts[(y, p)], *awards[(y, p)]) for y, p in order])
 
     write_csv("msca_reviewer_scores.csv", ["panel", "call_year", "reviewer1", "reviewer2", "reviewer3"],
               reviewer_scores(main_wb))

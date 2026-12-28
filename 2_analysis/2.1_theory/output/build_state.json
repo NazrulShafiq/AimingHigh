@@ -18,6 +18,18 @@
     ],
     "fingerprint": "d6001a2bf6147109"
   },
+  "dists_psi_slide": {
+    "files": [
+      "dists_psi_slide.tex"
+    ],
+    "fingerprint": "16a5fac28af735b0"
+  },
+  "dists_unbounded_slide": {
+    "files": [
+      "dists_unbounded_slide.tex"
+    ],
+    "fingerprint": "8134d3c299c9b862"
+  },
   "field_pair": {
     "files": [
       "field_pair.tex"
@@ -58,9 +70,14 @@
     "files": [
       "noise_rotation_a.tex",
       "noise_rotation_b.tex",
-      "noise_rotation_c.tex"
+      "noise_rotation_c.tex",
+      "regular_inframarginal_slide.tex",
+      "regular_noise_slide.tex",
+      "regular_only_slide.tex",
+      "regular_probability_slide.tex",
+      "regular_switchers_slide.tex"
     ],
-    "fingerprint": "bf8e7651a0987369"
+    "fingerprint": "6388839bb137efe8"
   },
   "oc_acceptance": {
     "files": [
@@ -92,6 +109,12 @@
     ],
     "fingerprint": "c11a5be6b6bb4a37"
   },
+  "qq_mills_slide": {
+    "files": [
+      "qq_mills_slide.tex"
+    ],
+    "fingerprint": "59ed515b260e3985"
+  },
   "qq_orders": {
     "files": [
       "qq_orders.tex"
@@ -120,10 +143,11 @@
     "files": [
       "payline_restore.tex",
       "qq_diagonal.tex",
+      "qq_diagonal_slide.tex",
       "qq_pair.tex",
       "qq_residual.tex"
     ],
-    "fingerprint": "4c711f2fd005c9a6"
+    "fingerprint": "3d26b5832efefc94"
   },
   "regular_eq": {
     "files": [
