@@ -87,11 +87,9 @@
   },
   "oc_noise_shift": {
     "files": [
-      "oc_both_fields_slide.tex",
-      "oc_noise_shift.tex",
-      "oc_noise_shift_slide.tex"
+      "oc_noise_shift.tex"
     ],
-    "fingerprint": "9c461a0e5e8d6105"
+    "fingerprint": "e37b9752f0e47c12"
   },
   "partial_eq": {
     "files": [

@@ -1685,45 +1685,6 @@ def figure_oc_noise_shift(m: Model, sigma_2=0.665, fname="oc_noise_shift.tex"):
               f"% sigma_2={sigma_2:g}: OC_2={oc_2:.4f} (dR/dOC={s2[0]:+.4f}), "
               f"Definition 3 conditions (regular {st_2[0]}, top {st_2[1]})\n")
     write(fname, header + env)
-    # Build both frames from Figure 12. The field labels are illustrative.
-    # Overlay the end labels so their different widths never move the axes.
-    social = rf"""  \draw[regprog,dashed,thick] (axis cs:{oc_2:.5f},{ylo:.4f}) -- (axis cs:{oc_2:.5f},{lam:.5f});
-  \addplot[regprog,line width=1.8pt,smooth] coordinates {{{coords(x2, y2)}}};
-  \node[overlay,anchor=west,font=\small,text=regprog] at (axis cs:{lx:.4f},{y2[-1]:.4f}) {{Social Sciences}};
-  \draw[black!75,thick,-Stealth,shorten <=4pt,shorten >=4pt]
-    (axis cs:{oc_1:.5f},{lam:.5f}) -- (axis cs:{oc_1:.5f},{top_1:.5f});
-  \addplot[only marks,mark=*,mark size=2.8pt,mark options={{fill=white,draw=regprog,very thick}}]
-    coordinates {{({oc_1:.5f},{top_1:.5f})}};
-  \addplot[only marks,mark=*,mark size=3.5pt,mark options={{fill=regprog,draw=white,thick}}]
-    coordinates {{({oc_2:.5f},{lam:.5f})}};
-"""
-    for name, both in (("oc_noise_shift_slide", False), ("oc_both_fields_slide", True)):
-        extra_tick = f"{oc_2:.5f}," if both else ""
-        extra_label = r"\textcolor{regprog}{$OC_2$}," if both else ""
-        slide = rf"""{PAYOFF_BEFORE}
-\begin{{tikzpicture}}
-\begin{{axis}}[
-  scale only axis, width=11.6cm, height=4.65cm, clip=false,
-  xmin={xmin:.4f}, xmax={xmax:.4f}, ymin={ylo:.4f}, ymax={yhi:.4f},
-  axis lines=left, axis on top, axis line style={{black!75,-Stealth}},
-  tick style={{black!65}}, tick align=outside, ticklabel style={{font=\small}},
-  xtick={{{cost:.5f},{extra_tick}{oc_1:.5f}}},
-  xticklabels={{$c$,{extra_label}\textcolor{{payoffbefore}}{{$OC$}}}},
-  ytick={{{lam:.5f}}}, yticklabels={{$\lambda^R$}}
-]
-  \node[anchor=south west,inner sep=2pt,font=\small] at (rel axis cs:0,1)
-    {{$\mathcal{{R}}(OC,\sigma)$}};
-  \node[anchor=north east,inner sep=0pt,yshift=-5pt,font=\small] at (rel axis cs:1,0) {{$OC$}};
-  \draw[black!60,dashed] (axis cs:{xmin:.4f},{lam:.5f}) -- (axis cs:{xmax:.4f},{lam:.5f});
-  \draw[payoffbefore,dashed,thick] (axis cs:{oc_1:.5f},{ylo:.4f}) -- (axis cs:{oc_1:.5f},{lam:.5f});
-  \addplot[payoffbefore,line width=1.8pt,smooth] coordinates {{{coords(x1, y1)}}};
-  \node[overlay,anchor=west,font=\small,text=payoffbefore!80!black] at (axis cs:{lx:.4f},{y1[-1]:.4f}) {{Chemistry}};
-{social if both else ""}  \addplot[only marks,mark=*,mark size=3.5pt,mark options={{fill=payoffbefore,draw=white,thick}}]
-    coordinates {{({oc_1:.5f},{lam:.5f})}};
-\end{{axis}}
-\end{{tikzpicture}}%
-"""
-        write(f"{name}.tex", header + slide)
     print(f"    OC_1={oc_1:.4f} (stable) -> OC_2={oc_2:.4f}")
     return oc_1, oc_2, oc_unstable
 

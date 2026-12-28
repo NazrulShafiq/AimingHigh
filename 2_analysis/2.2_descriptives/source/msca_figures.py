@@ -29,14 +29,8 @@ Writes to output/:
                         in terms of the top and regular programs: the Empirical Fact #2 slide.
   msca_award_snapshot_slide.tex, msca_award_snapshot_soc_slide.tex  the same shares for 2025 only,
                         as grouped bars, with and without the CHE bars: the Empirical Fact #1 slides.
-  msca_field_distributions_slide.tex  the three 2025 shares for all eight panels, ordered by
-                        reviewer disagreement, for the slide introducing the distributions.
-  msca_gf_share_slide.tex  msca_gf_share.tex as only the picture, sized for a slide, with the
-                        field names at the line ends: the Empirical Fact #2 slide.
   msca_noise_share_slide.tex, msca_noise_awards_slide.tex  the two noise figures as only the
                         picture, sized for a slide: the Suggestive Evidence #1 and #2 slides.
-  msca_noise_awards_ef_slide.tex  msca_noise_awards_slide.tex for the EF awards (EF award share
-                        relative to applicant share): the Evidence #3 slide.
   msca_upper_tail_{top,regular,sorting}_slide.tex  two of the three curves of msca_upper_tail.tex at
                         a time, on the same axes, sized for a slide: GF awards and applicants (slide
                         16), applicants and EF awards (slide 17), GF and EF awards (slide 18).
@@ -80,9 +74,8 @@ SLIDE_TAIL = (12.0, 5.6)                # the same, for the survival functions (
 PAIR_PANEL = (12.9, 6.9)                # the same, for each panel of the paper's full-page pair
 
 
-def figure_gf_share(c, series=SERIES, slide=False, name="msca_gf_share"):
-    """Figure 1 of the paper, with its figure environment and caption; with slide=True, only the
-    picture, sized for a 16:9 beamer slide, with the field names rather than codes at the line ends."""
+def figure_gf_share(c, series=SERIES, name="msca_gf_share"):
+    """Figure 1 of the paper, with its figure environment and caption."""
     share = {(y, p): 100 * c[(y, p)][1] / sum(c[(y, p)]) for y in YEARS for p, *_ in series}
     ymax = 5 * (int(max(share.values()) // 5) + 1)
     lines = [
@@ -91,15 +84,12 @@ def figure_gf_share(c, series=SERIES, slide=False, name="msca_gf_share"):
         "% Eligible proposals (EF/GF): " + "; ".join(
             f"{p} " + " ".join(f"{y}:{c[(y, p)][0]}/{c[(y, p)][1]}" for y in YEARS) for p, *_ in series),
     ]
-    if slide:
-        lines.append("% Only the picture: no figure environment and no caption.")
     lines += [f"\\definecolor{{msca{p}}}{{HTML}}{{{col}}}" for p, _, col, _ in series]
-    if not slide:
-        lines += ["\\begin{figure}[htbp]", "\\centering"]
     lines += [
+        "\\begin{figure}[htbp]", "\\centering",
         "\\begin{tikzpicture}",
         "\\begin{axis}[",
-        "  width=11.5cm, height=6.5cm," if slide else "  width=13cm, height=7cm,",
+        "  width=13cm, height=7cm,",
         f"  xmin=2015.6, xmax=2025.4, ymin=0, ymax={ymax},",
         "  xtick={" + ",".join(map(str, YEARS)) + "}, xticklabel style={/pgf/number format/1000 sep={}},",
         "  ytick distance=5, yticklabel={\\pgfmathprintnumber{\\tick}\\%},",
@@ -113,13 +103,10 @@ def figure_gf_share(c, series=SERIES, slide=False, name="msca_gf_share"):
     for p, _, _, mark in series:
         pts = " ".join(f"({y},{share[(y, p)]:.2f})" for y in YEARS)
         lines.append(f"\\addplot[color=msca{p}, line width=1.2pt, mark={mark}, mark size=2pt] coordinates {{{pts}}};")
-    for p, field, *_ in series:   # direct labels at the right end, in text ink (no legend)
-        label = field.replace(" \\& ", "\\\\\\& ") if slide else p      # slide: names, broken at the &
-        opts = "font=\\footnotesize, anchor=west" + (", align=left" if slide else "")
-        lines.append(f"\\node[{opts}] at (axis cs:2025.15,{share[(2025, p)]:.2f}) {{{label}}};")
-    lines += ["\\end{axis}", "\\end{tikzpicture}"]
-    if not slide:
-        lines += [
+    for p, *_ in series:   # direct labels (the panel codes) at the right end, in text ink (no legend)
+        lines.append(f"\\node[font=\\footnotesize, anchor=west] at (axis cs:2025.15,{share[(2025, p)]:.2f}) {{{p}}};")
+    lines += [
+        "\\end{axis}", "\\end{tikzpicture}",
         "\\caption{\\footnotesize Share of eligible applicants to the Marie Sk\\l{}odowska-Curie Actions postdoctoral",
         "fellowships who applied to the Global rather than the European Fellowship, by panel, 2016--2025.",
         "SOC: social sciences and humanities; ENV: environment and geosciences; CHE: chemistry. Both EF and GF were introduced in 2014. However, 2016 "
@@ -566,11 +553,6 @@ def figure_award_shares(c, series=SERIES, panel=AWARD_PANEL, name="msca_award_sh
               f"GF < applicants < EF in {below}")
 
 
-def figure_gf_share_slide(c):
-    """Figure 1, picture only, for a slide."""
-    figure_gf_share(c, slide=True, name="msca_gf_share_slide")
-
-
 def figure_noise_share_slide(c):
     """Figure 2 of the paper (Figure 3 of the draft), picture only, for a slide."""
     figure_noise_share(c, slide=True, name="msca_noise_share_slide")
@@ -579,11 +561,6 @@ def figure_noise_share_slide(c):
 def figure_noise_awards_slide(c):
     """Figure 4 of the draft, sized for a slide."""
     figure_noise_awards(c, slide=True, name="msca_noise_awards_slide")
-
-
-def figure_noise_awards_ef_slide(c):
-    """The noise-awards figure for the European Fellowship, sized for a slide."""
-    figure_noise_awards(c, slide=True, name="msca_noise_awards_ef_slide", program="EF")
 
 
 def figure_award_snapshot_slide(c, year=YEARS[-1], series=SLIDE_SERIES, hidden=(),
@@ -638,50 +615,6 @@ def figure_award_snapshot_slide(c, year=YEARS[-1], series=SLIDE_SERIES, hidden=(
 def figure_award_snapshot_soc_slide(c):
     """The slide before msca_award_snapshot_slide: the same figure without the Chemistry bars."""
     figure_award_snapshot_slide(c, hidden=("CHE",), name="msca_award_snapshot_soc_slide")
-
-
-def figure_field_distributions_slide(c, year=2025):
-    """Extend the snapshot to every panel. Each colour is one probability mass function."""
-    noise, _ = disagreement()
-    panels = sorted(PANELS, key=noise.get)
-    labels = {"PHY": "Physics", "CHE": "Chemistry", "LIF": r"Life\\sciences",
-              "MAT": "Maths", "ENV": "Environment", "ENG": "Engineering",
-              "ECO": "Economics", "SOC": r"Social sciences\\\& humanities"}
-    shares = award_share_table(c, panels)
-    rows = np.array([shares[year, p] for p in panels])
-    assert np.allclose(rows.sum(axis=0), 100)
-    ticks = ",".join(rf"{{$\sigma_{{{i}}}$\\{labels[p]}}}" for i, p in enumerate(panels, 1))
-    lines = [
-        "% GENERATED BY msca_figures.py - edit that file, not this one.",
-        f"% {year} shares by field, ranked by reviewer disagreement in 2014-2018.",
-        "% " + ", ".join(f"{p} {noise[p]:.5f}" for p in panels),
-        r"\begin{tikzpicture}",
-        r"\begin{axis}[",
-        r"  ybar=1pt, bar width=0.40cm, scale only axis, width=13.2cm, height=3.65cm,",
-        r"  xmin=0.5, xmax=8.5, ymin=0, ymax=54, xtick={1,...,8}, ytick distance=10,",
-        rf"  xticklabels={{{ticks}}}, xticklabel style={{align=center,font=\scriptsize}},",
-        r"  yticklabel={\pgfmathprintnumber{\tick}\%}, yticklabel style={font=\footnotesize},",
-        rf"  ylabel={{Share in {year}}}, ylabel style={{font=\footnotesize}},",
-        r"  axis x line=bottom, axis y line=left, axis line style={gray!70},",
-        r"  x tick style={draw=none}, ymajorgrids, grid style={gray!20},",
-        r"  legend style={at={(0.5,1.02)},anchor=south,legend columns=3,draw=none,",
-        r"    font=\small,/tikz/every even column/.append style={column sep=10pt}},",
-        r"  legend cell align=left, area legend, clip=false,",
-        rf"  nodes near coords={{\ifnum\coordindex={panels.index('SOC')}\relax",
-        r"    \pgfmathprintnumber[fixed,precision=1]{\pgfplotspointmeta}\%\fi},",
-        r"  nodes near coords style={font=\scriptsize\bfseries,rotate=90,anchor=east,inner sep=2pt},",
-        r"]",
-    ]
-    for values, style, legend in zip(rows.T,
-            ("fill=topprog,draw=none,text=white", "fill=gray!25,draw=gray!60,text=black",
-             "fill=regprog,draw=none,text=white"),
-            (r"$Q^T$ Top awards", r"$Q^A$ All applicants", r"$Q^R$ Regular awards")):
-        coords = " ".join(f"({i},{v:.6f})" for i, v in enumerate(values, 1))
-        lines += [rf"\addplot[{style}] coordinates {{{coords}}};", rf"\addlegendentry{{{legend}}}"]
-    lines += [r"\end{axis}", r"\end{tikzpicture}", ""]
-    path = OUTDIR / "msca_field_distributions_slide.tex"
-    path.write_text("\n".join(lines))
-    print(f"  wrote output/{path.name}")
 
 
 PANEL_NAMES = {"CHE": "Chemistry", "ECO": "Economic sciences",
@@ -756,13 +689,10 @@ TARGETS = {"msca_gf_share": figure_gf_share, "msca_noise_share": figure_noise_sh
            "msca_noise_pair": figure_noise_pair,
            "msca_upper_tail": figure_upper_tail,
            "msca_award_shares_slide": figure_award_shares_slide,
-           "msca_gf_share_slide": figure_gf_share_slide,
            "msca_noise_share_slide": figure_noise_share_slide,
            "msca_noise_awards_slide": figure_noise_awards_slide,
-           "msca_noise_awards_ef_slide": figure_noise_awards_ef_slide,
            "msca_award_snapshot_slide": figure_award_snapshot_slide,
            "msca_award_snapshot_soc_slide": figure_award_snapshot_soc_slide,
-           "msca_field_distributions_slide": figure_field_distributions_slide,
            "msca_noise_ranking_slide": table_noise_ranking_slide,
            "msca_descriptives_slide": table_descriptives_slide,
            **{name: upper_tail_slide(name) for name in SLIDE_TAILS}}

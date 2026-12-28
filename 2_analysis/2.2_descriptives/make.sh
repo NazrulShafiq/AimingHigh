@@ -3,7 +3,7 @@
 #   - source/msca_figures.py      Figures 1 and 2 and the full-page noise figure of the paper,
 #                                 the two award figures of
 #                                 4_paper/source/Intro_draft.tex, and slide versions of
-#                                 Figures 1 and 2, the award-share, the noise-award and the
+#                                 Figure 2, the award-share, the noise-award and the
 #                                 survival-function figures (and their CDFs), the noise-ranking table and the
 #                                 descriptives table for the slides
 #   - source/msca_noise_pages.py  robustness of Figure 2 to the measure of reviewer noise
